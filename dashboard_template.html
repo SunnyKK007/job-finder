@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Finder</title>
+<style>
+  :root{--ink:#16151a;--muted:#6b6872;--line:#e6e2da;--paper:#f7f5f0;--card:#fff;--accent:#d9482b;--good:#1f7a4d;--mid:#b7791f;--low:#8a8792;--warn:#a6402b}
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
+  header{padding:28px 32px 8px;max-width:1180px;margin:auto}
+  h1{margin:0;font-size:26px;letter-spacing:-.02em}
+  .sub{color:var(--muted);margin:4px 0 0}
+  .stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:110px}
+  .stat b{display:block;font-size:22px}
+  .stat span{color:var(--muted);font-size:13px}
+  .stat.alert b{color:var(--accent)}
+  .bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+  .filters{max-width:1180px;margin:auto;padding:12px 32px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  select,input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+  input[type=search]{min-width:220px}
+  label.chk{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:14px}
+  main{max-width:1180px;margin:auto;padding:16px 32px 40px}
+  .job{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:64px 1fr auto;gap:16px}
+  .score{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff}
+  .t{font-weight:650;font-size:16px}
+  .co{color:var(--muted)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
+  .chip{font-size:12px;padding:2px 8px;border-radius:99px;background:#f0ede6;color:#45424b}
+  .chip.new{background:var(--accent);color:#fff}
+  .chip.good{background:#e5f2ea;color:var(--good)}
+  .chip.warn{background:#fbe9e4;color:var(--warn)}
+  ul.why{margin:4px 0 0;padding-left:18px;color:#45424b;font-size:13.5px}
+  .side{display:flex;flex-direction:column;gap:8px;align-items:flex-end;min-width:180px}
+  a.btn,button{font:inherit;font-size:13.5px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;text-decoration:none}
+  a.ghostlink{background:#fff;color:var(--ink);border-color:var(--line)}
+  button.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
+  .res,.since{font-size:12px;color:var(--muted);text-align:right}
+  .remind{font-size:12.5px;color:var(--accent);font-weight:600;text-align:right}
+  details{grid-column:2 / 4;margin-top:4px}
+  summary{cursor:pointer;color:var(--accent);font-size:13.5px}
+  .drafts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:10px}
+  .draft{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fcfbf8}
+  .draft h4{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .draft h4 small{color:var(--muted);font-weight:400}
+  .draft pre{white-space:pre-wrap;font:12.5px/1.45 inherit;margin:0;max-height:260px;overflow:auto}
+  .empty{color:var(--muted);text-align:center;padding:40px}
+  footer{max-width:1180px;margin:auto;padding:0 32px 60px;color:var(--muted);font-size:13px}
+  footer .tools{display:flex;gap:8px;margin:10px 0}
+  footer table{border-collapse:collapse;margin-top:8px}
+  footer td{padding:2px 12px 2px 0}
+  @media (max-width:800px){.job{grid-template-columns:1fr}.side{align-items:flex-start}details{grid-column:1}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Job Finder</h1>
+  <p class="sub" id="updated"></p>
+  <div class="stats" id="stats"></div>
+</header>
+<div class="bar"><div class="filters">
+  <input type="search" id="q" placeholder="Search company or title">
+  <select id="track"><option value="">All tracks</option></select>
+  <select id="region"><option value="">All regions</option></select>
+  <select id="status"><option value="">Any status</option><option value="__due">Follow-up due</option></select>
+  <select id="min"><option value="0">Any score</option><option value="30" selected>Score 30+</option><option value="40">Score 40+</option><option value="55">Score 55+</option></select>
+  <select id="group"><option value="">All fresher-open roles</option><option value="fresher">Confirmed for freshers</option><option value="likely">Likely (entry title, no years asked)</option><option value="stretch">Stretch (asks 1 year)</option></select>
+  <label class="chk"><input type="checkbox" id="onlyBig"> Big companies only</label>
+  <label class="chk"><input type="checkbox" id="onlyNew"> New only</label>
+  <label class="chk"><input type="checkbox" id="hideSkip" checked> Hide skipped and closed</label>
+</div></div>
+<main id="list"></main>
+<footer>
+  <div class="tools">
+    <button class="ghost" id="exportBtn">Export my tracker</button>
+    <button class="ghost" id="importBtn">Import tracker</button>
+    <input type="file" id="importFile" accept="application/json" hidden>
+  </div>
+  <div id="sources"></div>
+</footer>
+<script>
+const DATA = /*__DATA__*/null;
+const STATUSES = ["To review","Saved","Referral asked","Applied","Followed up","Interview","Offer","Rejected","Skip"];
+const CLOSED = ["Rejected","Skip"];
+// Follow-up reminders: referral asks after 6 days, applications after 14 days.
+const FOLLOW = {"Referral asked": 6, "Applied": 14, "Followed up": 10};
+const KEY = "jobfinder-tracker-v2";
+let ls = null;
+try { ls = window.localStorage; ls.getItem(KEY); } catch (e) { ls = null; }
+let store = {};
+try { store = ls ? JSON.parse(ls.getItem(KEY) || "{}") : {}; } catch (e) { store = {}; }
+const save = () => { if (ls) ls.setItem(KEY, JSON.stringify(store)); };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https?:\/\//i.test(u || "") ? u : "#";
+const jobs = DATA.jobs;
+const byUrl = Object.fromEntries(jobs.map(j => [j.url, j]));
+
+$("updated").textContent = `Updated ${DATA.updated}. ${jobs.length} matching jobs. Nothing is applied or sent automatically.`;
+[...new Set(jobs.map(j => j.track))].forEach(t => $("track").add(new Option(t, t)));
+[...new Set(jobs.flatMap(j => j.regions))].sort().forEach(r => $("region").add(new Option(r, r)));
+STATUSES.forEach(s => $("status").add(new Option(s, s)));
+
+const color = s => s >= 55 ? "var(--good)" : s >= 40 ? "var(--mid)" : "var(--low)";
+const rec = j => store[j.url] || {status: "To review"};
+const status = j => rec(j).status;
+const daysSince = d => d ? Math.floor((Date.now() - new Date(d).getTime()) / 864e5) : null;
+function due(j){
+  const r = rec(j), wait = FOLLOW[r.status], d = daysSince(r.date);
+  return wait && d !== null && d >= wait;
+}
+
+function stats(){
+  const c = s => jobs.filter(j => status(j) === s).length;
+  const items = [
+    ["New since last run", jobs.filter(j => j.new).length], ["Score 55+", jobs.filter(j => j.score >= 55).length],
+    ["Confirmed for freshers", jobs.filter(j => j.group === "fresher").length], ["Likely open", jobs.filter(j => j.group === "likely").length], ["Stretch (1 yr)", jobs.filter(j => j.group === "stretch").length],
+    ["Big companies", jobs.filter(j => j.big).length],
+    ["Follow-ups due", jobs.filter(due).length, "alert"], ["Referral asked", c("Referral asked")],
+    ["Applied", c("Applied") + c("Followed up")], ["Interviews", c("Interview")], ["Offers", c("Offer")]
+  ];
+  $("stats").innerHTML = items.map(([k, v, cls]) => `<div class="stat ${cls && v ? cls : ""}"><b>${v}</b><span>${k}</span></div>`).join("");
+}
+
+function render(){
+  const q = $("q").value.toLowerCase(), tr = $("track").value, rg = $("region").value, st = $("status").value;
+  const min = +$("min").value, onlyNew = $("onlyNew").checked, hide = $("hideSkip").checked;
+  const grp = $("group").value, onlyBig = $("onlyBig").checked;
+  const rows = jobs.filter(j =>
+    (!q || (j.company + " " + j.title).toLowerCase().includes(q)) && (!tr || j.track === tr) &&
+    (!rg || j.regions.includes(rg)) && (!st || (st === "__due" ? due(j) : status(j) === st)) &&
+    (j.score >= min || status(j) !== "To review") && (!onlyNew || j.new) &&
+    (!grp || j.group === grp) && (!onlyBig || j.big) &&
+    !(hide && CLOSED.includes(status(j)) && !CLOSED.includes(st)));
+  $("list").innerHTML = rows.length ? rows.map(card).join("") : `<p class="empty">No jobs match these filters.</p>`;
+  stats();
+}
+
+const VISA = {"offered": ["good", "Visa / relocation offered"], "known sponsor": ["good", "Known visa sponsor"],
+              "unclear": ["warn", "Visa not mentioned"]};
+const DRAFTS = [["referral","1. Referral request","under 150 words"],["connect_note","2. LinkedIn connect note","max 300 characters"],
+                ["follow_up","3. Follow-up","send after 5-7 days"],["cold_email","4. Cold email","one question only"],["cover","5. Cover note",""]];
+
+function card(j){
+  const r = rec(j), d = j.drafts, v = VISA[j.visa];
+  const chips = [
+    j.new ? `<span class="chip new">New</span>` : "",
+    j.big ? `<span class="chip good">Big company</span>` : "",
+    j.ctc ? `<span class="chip good">About ${esc(j.ctc)} (converted)</span>` : `<span class="chip">Pay not listed</span>`,
+    j.group === "fresher" ? `<span class="chip good">${esc(j.fit || "Open to freshers")}</span>` : j.group === "likely" ? `<span class="chip">Likely open: no years asked</span>` : `<span class="chip warn">Stretch: ${esc(j.fit || "asks 1 year")}</span>`,
+    `<span class="chip">${esc(j.track)}</span>`,
+    ...j.regions.map(x => `<span class="chip">${esc(x)}</span>`),
+    j.remote ? `<span class="chip">Remote</span>` : "",
+    v ? `<span class="chip ${v[0]}">${v[1]}</span>` : "",
+    j.japanese === "required" ? `<span class="chip warn">Japanese required</span>` : "",
+    j.japanese === "not required" ? `<span class="chip good">No Japanese needed</span>` : "",
+    "",
+    j.pay ? `<span class="chip">${esc(j.pay)}</span>` : "",
+    j.age != null ? `<span class="chip ${j.age > 45 ? "warn" : ""}">Posted ${j.age}d ago</span>` : "",
+    `<span class="chip">${esc(j.source)}</span>`
+  ].join("");
+  const opts = STATUSES.map(s => `<option ${s === r.status ? "selected" : ""}>${s}</option>`).join("");
+  const since = r.date && r.status !== "To review" ? `<span class="since">${esc(r.status)} ${daysSince(r.date)}d ago</span>` : "";
+  const remind = due(j) ? `<span class="remind">Follow-up due</span>` : "";
+  const box = ([k, label, hint]) => d[k] ? `<div class="draft"><h4><span>${label} <small>${hint}</small></span><button class="ghost" data-copy>Copy</button></h4><pre>${esc(d[k])}</pre></div>` : "";
+  return `<article class="job">
+    <div class="score" style="background:${color(j.score)}">${j.score}</div>
+    <div>
+      <div class="t">${esc(j.title)}</div>
+      <div class="co">${esc(j.company)} · ${esc(j.location)}</div>
+      <div class="chips">${chips}</div>
+      <ul class="why">${j.why.map(w => `<li>${esc(w)}</li>`).join("")}</ul>
+    </div>
+    <div class="side">
+      <a class="btn" href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer">Open and apply</a>
+      <select data-url="${esc(j.url)}" class="st">${opts}</select>
+      ${since}${remind}
+      ${j.pdf ? `<a class="btn ghostlink" href="${esc(j.pdf)}" target="_blank" rel="noopener">Cover letter PDF${j.pdf_edited ? " (your edit)" : ""}</a>` : ""}
+      <span class="res">Send: ${esc(j.resume)}</span>
+    </div>
+    ${d ? `<details><summary>Drafts: referral, connect note, follow-up, cold email, cover note</summary><div class="drafts">${DRAFTS.map(box).join("")}</div></details>` : ""}
+  </article>`;
+}
+
+$("list").addEventListener("change", e => {
+  if (!e.target.matches("select.st")) return;
+  store[e.target.dataset.url] = {status: e.target.value, date: new Date().toISOString()};
+  save(); render();
+});
+$("list").addEventListener("click", e => {
+  const btn = e.target.closest("[data-copy]");
+  if (!btn) return;
+  const text = btn.closest(".draft").querySelector("pre").textContent;
+  (navigator.clipboard ? navigator.clipboard.writeText(text) : Promise.reject()).then(
+    () => { btn.textContent = "Copied"; setTimeout(() => btn.textContent = "Copy", 1200); },
+    () => { btn.textContent = "Select and copy"; });
+});
+$("exportBtn").onclick = () => {
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([JSON.stringify(store, null, 1)], {type: "application/json"}));
+  a.download = "job-tracker.json"; a.click();
+};
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").onchange = async e => {
+  try { Object.assign(store, JSON.parse(await e.target.files[0].text())); save(); render(); }
+  catch (err) { alert("That file is not a tracker export."); }
+};
+["q","track","region","status","min","group","onlyBig","onlyNew","hideSkip"].forEach(id => $(id).addEventListener("input", render));
+
+const src = Object.entries(DATA.sources || {});
+const bad = src.filter(([, v]) => v.errors.length || !v.scanned);
+$("sources").innerHTML = `<p>Sources: ${src.length - bad.length} of ${src.length} working.${ls ? "" : " Tracker is not saved in this view; use Export."}</p>` +
+  (bad.length ? `<table>${bad.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.scanned} postings</td><td>${esc(v.errors.join("; ") || "no postings returned")}</td></tr>`).join("")}</table>` : "");
+render();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# personal details and run output stay local
+profile.json
+output/
+__pycache__/
+.DS_Store
+*.log

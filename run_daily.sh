@@ -1,0 +1,19 @@
+#!/bin/zsh
+# Daily job-finder run (started by launchd at 8:00). Logs to output/run.log.
+cd "$(dirname "$0")" || exit 1
+mkdir -p output
+{
+  echo "=== $(date '+%Y-%m-%d %H:%M') ==="
+  /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 finder.py
+} >> output/run.log 2>&1
+rc=$?
+
+# Keep the log short.
+tail -n 400 output/run.log > output/run.log.tmp && mv output/run.log.tmp output/run.log
+
+if [ $rc -eq 0 ]; then
+  msg=$(grep -E "with drafts" output/run.log | tail -1 | sed 's/^ *//')
+  osascript -e "display notification \"$msg\" with title \"Job Finder\" subtitle \"New jobs are ready\""
+else
+  osascript -e 'display notification "The run failed. See ~/job-finder/output/run.log" with title "Job Finder"'
+fi
