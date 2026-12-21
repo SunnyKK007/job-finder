@@ -84,3 +84,46 @@ Every dropped job and its reason is listed in `output/dropped.json`.
 
 New sources: the SimplifyJobs New-Grad list (live postings are read for each role) and about 50
 company boards that run graduate programmes (see `config.py`).
+
+## Internship screener (semester internships)
+
+`intern_finder.py` looks for **paid, remote internships of about 6 months that someone in India can take alongside classes**. It reuses every source above and adds Himalayas' public remote-jobs API (internships open to India).
+
+```
+python3 intern_finder.py
+open output/internships.html
+```
+
+A run takes about 3 to 4 minutes. `run_daily.sh` runs it after `finder.py`.
+
+**Dropped** (reasons are counted on the page; the full list is in `output/internships_dropped.json`):
+- the job is not an internship, or is outside data / AI / software / product / research (marketing, sales, HR, content and data entry are dropped)
+- it is on-site or hybrid, or remote only inside another country (US work authorisation, "must be based in the UK", and so on)
+- it is unpaid
+- it is shorter than 3 months, or a summer-only internship
+- it is for Master's or PhD students, for graduates only, or its graduation window excludes 2027
+- it needs a language other than English
+
+**Scored** (0 to 100):
+- field fit
+- pay: an amount stated scores highest, and a stipend of ₹8k a month or less is flagged
+- length: about 6 months scores highest
+- remote in India, then remote anywhere
+- part-time or flexible hours that fit around classes
+- open to current students
+- skills match
+- older postings lose points
+
+"Paid, amount not stated" counts as paid. "Potential stipend based on performance" is marked *not guaranteed* and never counts as a best fit.
+
+**Groups:**
+- **Best fit:** pay is stated or the posting says it is paid, and the length is 4 to 12 months.
+- **Check details:** everything else that passed.
+
+Only AI/ML, data science and software engineering internships are kept. Stated stipends under ₹18k a month (`MIN_STIPEND`) are dropped, and the rest are grouped as **Pays ₹20k+** or **Stipend not stated**.
+
+Both pages share one design (`ui.css`, inlined at build time): Jobs and Internships tabs, light and dark theme, a sticky filter bar with result counts and sorting, and `/` to search.
+
+The top of the Internships page lists **trusted companies and programs**, each checked by hand on its own page. They come from `research/startups.json`, `research/global.json` and `research/programs.json`; past deadlines are hidden automatically. `research/boards.json` adds about 120 more company job boards (ClickHouse, Mozilla, Grafana, Supabase, Cerebras, SambaNova and others) to the daily internship scan. After editing a research file, run `python3 intern_finder.py --render` to rebuild the page in seconds.
+
+Internshala, LinkedIn, Wellfound and Unstop carry most Indian work-from-home internships but block automated access, so the page links to filtered searches you can check by hand.

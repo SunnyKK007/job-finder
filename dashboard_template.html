@@ -3,64 +3,24 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Finder</title>
-<style>
-  :root{--ink:#16151a;--muted:#6b6872;--line:#e6e2da;--paper:#f7f5f0;--card:#fff;--accent:#d9482b;--good:#1f7a4d;--mid:#b7791f;--low:#8a8792;--warn:#a6402b}
-  *{box-sizing:border-box}
-  body{margin:0;font:15px/1.5 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",sans-serif;background:var(--paper);color:var(--ink)}
-  header{padding:28px 32px 8px;max-width:1180px;margin:auto}
-  h1{margin:0;font-size:26px;letter-spacing:-.02em}
-  .sub{color:var(--muted);margin:4px 0 0}
-  .stats{display:flex;gap:12px;flex-wrap:wrap;margin:18px 0 6px}
-  .stat{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 16px;min-width:110px}
-  .stat b{display:block;font-size:22px}
-  .stat span{color:var(--muted);font-size:13px}
-  .stat.alert b{color:var(--accent)}
-  .bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
-  .filters{max-width:1180px;margin:auto;padding:12px 32px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
-  select,input{font:inherit;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
-  input[type=search]{min-width:220px}
-  label.chk{display:flex;gap:6px;align-items:center;color:var(--muted);font-size:14px}
-  main{max-width:1180px;margin:auto;padding:16px 32px 40px}
-  .job{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin-bottom:12px;display:grid;grid-template-columns:64px 1fr auto;gap:16px}
-  .score{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:18px;color:#fff}
-  .t{font-weight:650;font-size:16px}
-  .co{color:var(--muted)}
-  .chips{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0}
-  .chip{font-size:12px;padding:2px 8px;border-radius:99px;background:#f0ede6;color:#45424b}
-  .chip.new{background:var(--accent);color:#fff}
-  .chip.good{background:#e5f2ea;color:var(--good)}
-  .chip.warn{background:#fbe9e4;color:var(--warn)}
-  ul.why{margin:4px 0 0;padding-left:18px;color:#45424b;font-size:13.5px}
-  .side{display:flex;flex-direction:column;gap:8px;align-items:flex-end;min-width:180px}
-  a.btn,button{font:inherit;font-size:13.5px;border:1px solid var(--ink);background:var(--ink);color:#fff;border-radius:8px;padding:6px 12px;cursor:pointer;text-decoration:none}
-  a.ghostlink{background:#fff;color:var(--ink);border-color:var(--line)}
-  button.ghost{background:#fff;color:var(--ink);border-color:var(--line)}
-  .res,.since{font-size:12px;color:var(--muted);text-align:right}
-  .remind{font-size:12.5px;color:var(--accent);font-weight:600;text-align:right}
-  details{grid-column:2 / 4;margin-top:4px}
-  summary{cursor:pointer;color:var(--accent);font-size:13.5px}
-  .drafts{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:10px;margin-top:10px}
-  .draft{border:1px solid var(--line);border-radius:8px;padding:10px;background:#fcfbf8}
-  .draft h4{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between;align-items:center;gap:8px}
-  .draft h4 small{color:var(--muted);font-weight:400}
-  .draft pre{white-space:pre-wrap;font:12.5px/1.45 inherit;margin:0;max-height:260px;overflow:auto}
-  .empty{color:var(--muted);text-align:center;padding:40px}
-  footer{max-width:1180px;margin:auto;padding:0 32px 60px;color:var(--muted);font-size:13px}
-  footer .tools{display:flex;gap:8px;margin:10px 0}
-  footer table{border-collapse:collapse;margin-top:8px}
-  footer td{padding:2px 12px 2px 0}
-  @media (max-width:800px){.job{grid-template-columns:1fr}.side{align-items:flex-start}details{grid-column:1}}
-</style>
+<title>Jobs | Career Finder</title>
+<style>/*__CSS__*/</style>
+<script>try{const t=localStorage.getItem("cf-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
-<header>
-  <h1>Job Finder</h1>
+<div class="topbar"><div class="wrap">
+  <div class="brand">Career<span>Finder</span></div>
+  <nav class="nav"><a class="on" href="dashboard.html">Jobs</a><a href="internships.html">Internships</a></nav>
+  <div class="spacer"></div>
+  <button class="iconbtn" id="theme">Theme</button>
+</div></div>
+<div class="wrap"><section class="hero">
+  <h1>Fresher jobs</h1>
   <p class="sub" id="updated"></p>
-  <div class="stats" id="stats"></div>
-</header>
-<div class="bar"><div class="filters">
-  <input type="search" id="q" placeholder="Search company or title">
+  <div class="kpis" id="stats"></div>
+</section></div>
+<div class="bar"><div class="wrap"><div class="filters">
+  <input type="search" id="q" placeholder="Search company or title  ( / )">
   <select id="track"><option value="">All tracks</option></select>
   <select id="region"><option value="">All regions</option></select>
   <select id="status"><option value="">Any status</option><option value="__due">Follow-up due</option></select>
@@ -68,8 +28,11 @@
   <select id="group"><option value="">All fresher-open roles</option><option value="fresher">Confirmed for freshers</option><option value="likely">Likely (entry title, no years asked)</option><option value="stretch">Stretch (asks 1 year)</option></select>
   <label class="chk"><input type="checkbox" id="onlyBig"> Big companies only</label>
   <label class="chk"><input type="checkbox" id="onlyNew"> New only</label>
-  <label class="chk"><input type="checkbox" id="hideSkip" checked> Hide skipped and closed</label>
-</div></div>
+  <label class="chk"><input type="checkbox" id="hideSkip" checked> Hide skipped</label>
+  <select id="sort"><option value="score">Sort: best match</option><option value="new">Sort: newest</option></select>
+  <span class="count" id="count"></span>
+</div></div></div>
+<div class="wrap">
 <main id="list"></main>
 <footer>
   <div class="tools">
@@ -79,6 +42,7 @@
   </div>
   <div id="sources"></div>
 </footer>
+</div>
 <script>
 const DATA = /*__DATA__*/null;
 const STATUSES = ["To review","Saved","Referral asked","Applied","Followed up","Interview","Offer","Rejected","Skip"];
@@ -102,7 +66,7 @@ $("updated").textContent = `Updated ${DATA.updated}. ${jobs.length} matching job
 [...new Set(jobs.flatMap(j => j.regions))].sort().forEach(r => $("region").add(new Option(r, r)));
 STATUSES.forEach(s => $("status").add(new Option(s, s)));
 
-const color = s => s >= 55 ? "var(--good)" : s >= 40 ? "var(--mid)" : "var(--low)";
+const color = s => s >= 55 ? "var(--good)" : s >= 40 ? "var(--warn)" : "var(--muted)";
 const rec = j => store[j.url] || {status: "To review"};
 const status = j => rec(j).status;
 const daysSince = d => d ? Math.floor((Date.now() - new Date(d).getTime()) / 864e5) : null;
@@ -120,7 +84,7 @@ function stats(){
     ["Follow-ups due", jobs.filter(due).length, "alert"], ["Referral asked", c("Referral asked")],
     ["Applied", c("Applied") + c("Followed up")], ["Interviews", c("Interview")], ["Offers", c("Offer")]
   ];
-  $("stats").innerHTML = items.map(([k, v, cls]) => `<div class="stat ${cls && v ? cls : ""}"><b>${v}</b><span>${k}</span></div>`).join("");
+  $("stats").innerHTML = items.map(([k, v, cls]) => `<div class="kpi ${cls && v ? cls : ""}"><b>${v}</b><span>${k}</span></div>`).join("");
 }
 
 function render(){
@@ -133,7 +97,9 @@ function render(){
     (j.score >= min || status(j) !== "To review") && (!onlyNew || j.new) &&
     (!grp || j.group === grp) && (!onlyBig || j.big) &&
     !(hide && CLOSED.includes(status(j)) && !CLOSED.includes(st)));
+  if ($("sort").value === "new") rows.sort((a, b) => (a.age ?? 999) - (b.age ?? 999));
   $("list").innerHTML = rows.length ? rows.map(card).join("") : `<p class="empty">No jobs match these filters.</p>`;
+  $("count").textContent = `${rows.length} of ${jobs.length}`;
   stats();
 }
 
@@ -149,7 +115,7 @@ function card(j){
     j.big ? `<span class="chip good">Big company</span>` : "",
     j.ctc ? `<span class="chip good">About ${esc(j.ctc)} (converted)</span>` : `<span class="chip">Pay not listed</span>`,
     j.group === "fresher" ? `<span class="chip good">${esc(j.fit || "Open to freshers")}</span>` : j.group === "likely" ? `<span class="chip">Likely open: no years asked</span>` : `<span class="chip warn">Stretch: ${esc(j.fit || "asks 1 year")}</span>`,
-    `<span class="chip">${esc(j.track)}</span>`,
+    `<span class="chip accent">${esc(j.track)}</span>`,
     ...j.regions.map(x => `<span class="chip">${esc(x)}</span>`),
     j.remote ? `<span class="chip">Remote</span>` : "",
     v ? `<span class="chip ${v[0]}">${v[1]}</span>` : "",
@@ -165,9 +131,9 @@ function card(j){
   const remind = due(j) ? `<span class="remind">Follow-up due</span>` : "";
   const box = ([k, label, hint]) => d[k] ? `<div class="draft"><h4><span>${label} <small>${hint}</small></span><button class="ghost" data-copy>Copy</button></h4><pre>${esc(d[k])}</pre></div>` : "";
   return `<article class="job">
-    <div class="score" style="background:${color(j.score)}">${j.score}</div>
+    <div class="score" style="--p:${j.score};--ring:${color(j.score)}"><i>${j.score}</i></div>
     <div>
-      <div class="t">${esc(j.title)}</div>
+      <div class="t"><a href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer">${esc(j.title)}</a></div>
       <div class="co">${esc(j.company)} · ${esc(j.location)}</div>
       <div class="chips">${chips}</div>
       <ul class="why">${j.why.map(w => `<li>${esc(w)}</li>`).join("")}</ul>
@@ -206,12 +172,17 @@ $("importFile").onchange = async e => {
   try { Object.assign(store, JSON.parse(await e.target.files[0].text())); save(); render(); }
   catch (err) { alert("That file is not a tracker export."); }
 };
-["q","track","region","status","min","group","onlyBig","onlyNew","hideSkip"].forEach(id => $(id).addEventListener("input", render));
+["q","track","region","status","min","group","onlyBig","onlyNew","hideSkip","sort"].forEach(id => $(id).addEventListener("input", render));
 
 const src = Object.entries(DATA.sources || {});
 const bad = src.filter(([, v]) => v.errors.length || !v.scanned);
 $("sources").innerHTML = `<p>Sources: ${src.length - bad.length} of ${src.length} working.${ls ? "" : " Tracker is not saved in this view; use Export."}</p>` +
   (bad.length ? `<table>${bad.map(([k, v]) => `<tr><td>${esc(k)}</td><td>${v.scanned} postings</td><td>${esc(v.errors.join("; ") || "no postings returned")}</td></tr>`).join("")}</table>` : "");
+$("theme").onclick = () => {
+  const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  document.documentElement.dataset.theme = t; try { localStorage.setItem("cf-theme", t); } catch (e) {}
+};
+document.addEventListener("keydown", e => { if (e.key === "/" && !["INPUT","SELECT","TEXTAREA"].includes(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); } });
 render();
 </script>
 </body>

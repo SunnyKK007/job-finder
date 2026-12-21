@@ -1,0 +1,858 @@
+[
+ {
+  "company": "PostHog",
+  "ats": "ashby",
+  "slug": "posthog",
+  "jobs": 5,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 5
+ },
+ {
+  "company": "Supabase",
+  "ats": "ashby",
+  "slug": "supabase",
+  "jobs": 83,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 82
+ },
+ {
+  "company": "Grafana Labs",
+  "ats": "greenhouse",
+  "slug": "grafanalabs",
+  "jobs": 104,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 104
+ },
+ {
+  "company": "Canonical",
+  "ats": "greenhouse",
+  "slug": "canonical",
+  "jobs": 319,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 0
+ },
+ {
+  "company": "Zapier",
+  "ats": "ashby",
+  "slug": "zapier",
+  "jobs": 2,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 2
+ },
+ {
+  "company": "Remote.com",
+  "ats": "greenhouse",
+  "slug": "remote",
+  "jobs": 2,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 0
+ },
+ {
+  "company": "Sourcegraph",
+  "ats": "greenhouse",
+  "slug": "sourcegraph91",
+  "jobs": 8,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 7
+ },
+ {
+  "company": "Temporal",
+  "ats": "ashby",
+  "slug": "temporal",
+  "jobs": 103,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 103
+ },
+ {
+  "company": "Airbyte",
+  "ats": "ashby",
+  "slug": "airbyte",
+  "jobs": 10,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 10
+ },
+ {
+  "company": "Prefect",
+  "ats": "ashby",
+  "slug": "prefect",
+  "jobs": 3,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 2
+ },
+ {
+  "company": "Modal",
+  "ats": "ashby",
+  "slug": "modal",
+  "jobs": 70,
+  "intern_jobs": 1,
+  "india_or_remote_jobs": 1
+ },
+ {
+  "company": "Together AI",
+  "ats": "greenhouse",
+  "slug": "togetherai",
+  "jobs": 80,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 7
+ },
+ {
+  "company": "Anyscale",
+  "ats": "ashby",
+  "slug": "anyscale",
+  "jobs": 21,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 11
+ },
+ {
+  "company": "Pinecone",
+  "ats": "ashby",
+  "slug": "pinecone",
+  "jobs": 9,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 7
+ },
+ {
+  "company": "Weaviate",
+  "ats": "ashby",
+  "slug": "weaviate",
+  "jobs": 1,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 1
+ },
+ {
+  "company": "LangChain",
+  "ats": "ashby",
+  "slug": "langchain",
+  "jobs": 101,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 33
+ },
+ {
+  "company": "LlamaIndex",
+  "ats": "ashby",
+  "slug": "llamaindex",
+  "jobs": 5,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 5
+ },
+ {
+  "company": "Stability AI",
+  "ats": "greenhouse",
+  "slug": "stabilityai",
+  "jobs": 5,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 1
+ },
+ {
+  "company": "Runway",
+  "ats": "ashby",
+  "slug": "runway",
+  "jobs": 3,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 3
+ },
+ {
+  "company": "AssemblyAI",
+  "ats": "greenhouse",
+  "slug": "assemblyai",
+  "jobs": 21,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 0
+ },
+ {
+  "company": "Deepgram",
+  "ats": "ashby",
+  "slug": "deepgram",
+  "jobs": 35,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 31
+ },
+ {
+  "company": "Cerebras",
+  "ats": "ashby",
+  "slug": "cerebras",
+  "jobs": 109,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 90
+ },
+ {
+  "company": "SambaNova Systems",
+  "ats": "greenhouse",
+  "slug": "sambanovasystems",
+  "jobs": 97,
+  "intern_jobs": 12,
+  "india_or_remote_jobs": 12
+ },
+ {
+  "company": "HackerRank",
+  "ats": "greenhouse",
+  "slug": "hackerrank",
+  "jobs": 29,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 20
+ },
+ {
+  "company": "Slice",
+  "ats": "greenhouse",
+  "slug": "slice",
+  "jobs": 8,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 3
+ },
+ {
+  "company": "Fi Money",
+  "ats": "lever",
+  "slug": "fi",
+  "jobs": 5,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 2
+ },
+ {
+  "company": "Scaler",
+  "ats": "ashby",
+  "slug": "scaler",
+  "jobs": 3,
+  "intern_jobs": 1,
+  "india_or_remote_jobs": 1
+ },
+ {
+  "company": "Ema",
+  "ats": "ashby",
+  "slug": "ema",
+  "jobs": 40,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 30
+ },
+ {
+  "company": "Netlify",
+  "ats": "greenhouse",
+  "slug": "netlify",
+  "jobs": 2,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 2
+ },
+ {
+  "company": "Render",
+  "ats": "ashby",
+  "slug": "render",
+  "jobs": 40,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 40
+ },
+ {
+  "company": "Railway",
+  "ats": "ashby",
+  "slug": "railway",
+  "jobs": 7,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 7
+ },
+ {
+  "company": "Fly.io",
+  "ats": "lever",
+  "slug": "fly",
+  "jobs": 1,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 1
+ },
+ {
+  "company": "ClickHouse",
+  "ats": "ashby",
+  "slug": "clickhouse",
+  "jobs": 224,
+  "intern_jobs": 1,
+  "india_or_remote_jobs": 205
+ },
+ {
+  "company": "Cockroach Labs",
+  "ats": "greenhouse",
+  "slug": "cockroachlabs",
+  "jobs": 7,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 1
+ },
+ {
+  "company": "Neon",
+  "ats": "lever",
+  "slug": "neon",
+  "jobs": 6,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 6
+ },
+ {
+  "company": "PlanetScale",
+  "ats": "greenhouse",
+  "slug": "planetscale",
+  "jobs": 4,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 3
+ },
+ {
+  "company": "Redis",
+  "ats": "ashby",
+  "slug": "redis",
+  "jobs": 24,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 21
+ },
+ {
+  "company": "Docker",
+  "ats": "ashby",
+  "slug": "docker",
+  "jobs": 28,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 28
+ },
+ {
+  "company": "Fivetran",
+  "ats": "greenhouse",
+  "slug": "fivetran",
+  "jobs": 166,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 60
+ },
+ {
+  "company": "Hightouch",
+  "ats": "ashby",
+  "slug": "hightouch",
+  "jobs": 1,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 1
+ },
+ {
+  "company": "Vanta",
+  "ats": "ashby",
+  "slug": "vanta",
+  "jobs": 37,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 32
+ },
+ {
+  "company": "Drata",
+  "ats": "ashby",
+  "slug": "drata",
+  "jobs": 5,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 5
+ },
+ {
+  "company": "Snyk",
+  "ats": "ashby",
+  "slug": "snyk",
+  "jobs": 37,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 29
+ },
+ {
+  "company": "Sentry",
+  "ats": "ashby",
+  "slug": "sentry",
+  "jobs": 36,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 35
+ },
+ {
+  "company": "PagerDuty",
+  "ats": "greenhouse",
+  "slug": "pagerduty",
+  "jobs": 43,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 8
+ },
+ {
+  "company": "New Relic",
+  "ats": "greenhouse",
+  "slug": "newrelic",
+  "jobs": 39,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 8
+ },
+ {
+  "company": "Honeycomb",
+  "ats": "greenhouse",
+  "slug": "honeycomb",
+  "jobs": 13,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 13
+ },
+ {
+  "company": "Cognition",
+  "ats": "ashby",
+  "slug": "cognition",
+  "jobs": 181,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 41
+ },
+ {
+  "company": "Snorkel AI",
+  "ats": "greenhouse",
+  "slug": "snorkelai",
+  "jobs": 42,
+  "intern_jobs": 4,
+  "india_or_remote_jobs": 6
+ },
+ {
+  "company": "Astronomer",
+  "ats": "ashby",
+  "slug": "astronomer",
+  "jobs": 17,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 17
+ },
+ {
+  "company": "Lambda",
+  "ats": "ashby",
+  "slug": "lambda",
+  "jobs": 116,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 108
+ },
+ {
+  "company": "Coreweave",
+  "ats": "greenhouse",
+  "slug": "coreweave",
+  "jobs": 330,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 6
+ },
+ {
+  "company": "Fireworks AI",
+  "ats": "ashby",
+  "slug": "fireworks",
+  "jobs": 102,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 94
+ },
+ {
+  "company": "Baseten",
+  "ats": "ashby",
+  "slug": "baseten",
+  "jobs": 111,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 109
+ },
+ {
+  "company": "Lightning AI",
+  "ats": "greenhouse",
+  "slug": "lightningai",
+  "jobs": 50,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 12
+ },
+ {
+  "company": "Typeface",
+  "ats": "greenhouse",
+  "slug": "typeface",
+  "jobs": 16,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 2
+ },
+ {
+  "company": "Gamma",
+  "ats": "ashby",
+  "slug": "gamma",
+  "jobs": 18,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 1
+ },
+ {
+  "company": "Descript",
+  "ats": "greenhouse",
+  "slug": "descript",
+  "jobs": 13,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 10
+ },
+ {
+  "company": "Pika",
+  "ats": "ashby",
+  "slug": "pika",
+  "jobs": 12,
+  "intern_jobs": 1,
+  "india_or_remote_jobs": 6
+ },
+ {
+  "company": "Luma AI",
+  "ats": "ashby",
+  "slug": "lumaai",
+  "jobs": 11,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 9
+ },
+ {
+  "company": "Ideogram",
+  "ats": "ashby",
+  "slug": "ideogram",
+  "jobs": 2,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 1
+ },
+ {
+  "company": "Midjourney",
+  "ats": "ashby",
+  "slug": "midjourney",
+  "jobs": 10,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 5
+ },
+ {
+  "company": "Poolside",
+  "ats": "ashby",
+  "slug": "poolside",
+  "jobs": 4,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 4
+ },
+ {
+  "company": "Magic.dev",
+  "ats": "ashby",
+  "slug": "magic",
+  "jobs": 9,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 0
+ },
+ {
+  "company": "Factory AI",
+  "ats": "ashby",
+  "slug": "factory",
+  "jobs": 81,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 19
+ },
+ {
+  "company": "Cresta",
+  "ats": "greenhouse",
+  "slug": "cresta",
+  "jobs": 59,
+  "intern_jobs": 1,
+  "india_or_remote_jobs": 50
+ },
+ {
+  "company": "Rasa",
+  "ats": "ashby",
+  "slug": "rasa",
+  "jobs": 2,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 2
+ },
+ {
+  "company": "Zilliz",
+  "ats": "ashby",
+  "slug": "zilliz",
+  "jobs": 13,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 2
+ },
+ {
+  "company": "Unstructured",
+  "ats": "ashby",
+  "slug": "unstructured",
+  "jobs": 4,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 4
+ },
+ {
+  "company": "Nomic",
+  "ats": "ashby",
+  "slug": "nomic",
+  "jobs": 5,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 1
+ },
+ {
+  "company": "Mercor",
+  "ats": "ashby",
+  "slug": "mercor",
+  "jobs": 95,
+  "intern_jobs": 4,
+  "india_or_remote_jobs": 0
+ },
+ {
+  "company": "Toptal",
+  "ats": "lever",
+  "slug": "toptal",
+  "jobs": 20,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 20
+ },
+ {
+  "company": "Calendly",
+  "ats": "greenhouse",
+  "slug": "calendly",
+  "jobs": 2,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 2
+ },
+ {
+  "company": "ClickUp",
+  "ats": "ashby",
+  "slug": "clickup",
+  "jobs": 42,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 42
+ },
+ {
+  "company": "Mural",
+  "ats": "ashby",
+  "slug": "mural",
+  "jobs": 9,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 9
+ },
+ {
+  "company": "Mozilla",
+  "ats": "greenhouse",
+  "slug": "mozilla",
+  "jobs": 152,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 152
+ },
+ {
+  "company": "1Password",
+  "ats": "ashby",
+  "slug": "1password",
+  "jobs": 62,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 62
+ },
+ {
+  "company": "Bitwarden",
+  "ats": "greenhouse",
+  "slug": "bitwarden",
+  "jobs": 24,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 22
+ },
+ {
+  "company": "Tailscale",
+  "ats": "greenhouse",
+  "slug": "tailscale",
+  "jobs": 98,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 84
+ },
+ {
+  "company": "Circleci",
+  "ats": "greenhouse",
+  "slug": "circleci",
+  "jobs": 18,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 13
+ },
+ {
+  "company": "Buildkite",
+  "ats": "greenhouse",
+  "slug": "buildkite",
+  "jobs": 19,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 0
+ },
+ {
+  "company": "Harness",
+  "ats": "greenhouse",
+  "slug": "harnessinc",
+  "jobs": 58,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 20
+ },
+ {
+  "company": "LaunchDarkly",
+  "ats": "greenhouse",
+  "slug": "launchdarkly",
+  "jobs": 32,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 23
+ },
+ {
+  "company": "Amplitude",
+  "ats": "ashby",
+  "slug": "amplitude",
+  "jobs": 49,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 38
+ },
+ {
+  "company": "Mixpanel",
+  "ats": "greenhouse",
+  "slug": "mixpanel",
+  "jobs": 37,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 7
+ },
+ {
+  "company": "FullStory",
+  "ats": "ashby",
+  "slug": "fullstory",
+  "jobs": 14,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 13
+ },
+ {
+  "company": "Contentsquare",
+  "ats": "lever",
+  "slug": "contentsquare",
+  "jobs": 18,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 7
+ },
+ {
+  "company": "Braze",
+  "ats": "greenhouse",
+  "slug": "braze",
+  "jobs": 377,
+  "intern_jobs": 3,
+  "india_or_remote_jobs": 12
+ },
+ {
+  "company": "Iterable",
+  "ats": "ashby",
+  "slug": "iterable",
+  "jobs": 23,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 23
+ },
+ {
+  "company": "Customer.io",
+  "ats": "greenhouse",
+  "slug": "customerio",
+  "jobs": 14,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 14
+ },
+ {
+  "company": "Airship",
+  "ats": "greenhouse",
+  "slug": "airship",
+  "jobs": 4,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 4
+ },
+ {
+  "company": "Hevo Data",
+  "ats": "lever",
+  "slug": "hevodata",
+  "jobs": 39,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 39
+ },
+ {
+  "company": "Clear (ClearTax)",
+  "ats": "greenhouse",
+  "slug": "clear",
+  "jobs": 64,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 1
+ },
+ {
+  "company": "Navi",
+  "ats": "ashby",
+  "slug": "navi",
+  "jobs": 5,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 0
+ },
+ {
+  "company": "Consensys",
+  "ats": "greenhouse",
+  "slug": "consensys",
+  "jobs": 9,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 9
+ },
+ {
+  "company": "Alchemy",
+  "ats": "ashby",
+  "slug": "alchemy",
+  "jobs": 14,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 14
+ },
+ {
+  "company": "Fireblocks",
+  "ats": "greenhouse",
+  "slug": "fireblocks",
+  "jobs": 37,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 0
+ },
+ {
+  "company": "Ripple",
+  "ats": "greenhouse",
+  "slug": "ripple",
+  "jobs": 99,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 0
+ },
+ {
+  "company": "Gemini (crypto)",
+  "ats": "greenhouse",
+  "slug": "gemini",
+  "jobs": 5,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 4
+ },
+ {
+  "company": "OKX",
+  "ats": "greenhouse",
+  "slug": "okx",
+  "jobs": 419,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 44
+ },
+ {
+  "company": "BitGo",
+  "ats": "greenhouse",
+  "slug": "bitgo",
+  "jobs": 50,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 7
+ },
+ {
+  "company": "Anchorage",
+  "ats": "lever",
+  "slug": "anchorage",
+  "jobs": 10,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 10
+ },
+ {
+  "company": "Paxos",
+  "ats": "ashby",
+  "slug": "paxos",
+  "jobs": 26,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 26
+ },
+ {
+  "company": "Circle",
+  "ats": "ashby",
+  "slug": "circle",
+  "jobs": 4,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 4
+ },
+ {
+  "company": "OpenSea",
+  "ats": "ashby",
+  "slug": "opensea",
+  "jobs": 2,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 2
+ },
+ {
+  "company": "Aptos Labs",
+  "ats": "greenhouse",
+  "slug": "aptoslabs",
+  "jobs": 7,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 2
+ },
+ {
+  "company": "Mysten Labs",
+  "ats": "ashby",
+  "slug": "mystenlabs",
+  "jobs": 4,
+  "intern_jobs": 0,
+  "india_or_remote_jobs": 4
+ }
+]

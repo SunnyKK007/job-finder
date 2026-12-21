@@ -696,7 +696,7 @@ def main():
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
     payload = {"updated": stamp, "jobs": jobs, "sources": health}
     (OUT / "jobs.json").write_text(json.dumps(payload, indent=1, ensure_ascii=False))
-    tpl = (ROOT / "dashboard_template.html").read_text()
+    tpl = (ROOT / "dashboard_template.html").read_text().replace("/*__CSS__*/", (ROOT / "ui.css").read_text())
     data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     (OUT / "dashboard.html").write_text(tpl.replace("/*__DATA__*/null", data))
 

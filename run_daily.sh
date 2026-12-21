@@ -5,6 +5,7 @@ mkdir -p output
 {
   echo "=== $(date '+%Y-%m-%d %H:%M') ==="
   /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 finder.py
+  /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 intern_finder.py
 } >> output/run.log 2>&1
 rc=$?
 
