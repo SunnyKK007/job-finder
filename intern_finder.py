@@ -74,6 +74,11 @@ TRUSTED = [
 RESEARCH = F.ROOT / "research"
 
 
+# Trusted entries outside AI/ML and mainstream software (blockchain, kernels, browsers, GTM roles).
+OFF_FIELD_TRUSTED = (r"\bgtm\b|founders? office|bitcoin|ethereum|decentralized|hyperledger|summer of nix|nixos|"
+                     r"kernel|igalia|openeuler|\bospp\b")
+
+
 def load_trusted():
     """Base list plus hand-checked research files, newest facts first, one entry per link; past deadlines dropped."""
     rows = []
@@ -94,6 +99,8 @@ def load_trusted():
         if not link.startswith("http") or key in seen:
             continue
         if t.get("deadline") and str(t["deadline"]) < today:
+            continue
+        if re.search(OFF_FIELD_TRUSTED, (t.get("company", "") + " " + t.get("role", "")).lower()):
             continue
         seen.add(key)
         out.append({k: t.get(k) for k in ("company", "role", "kind", "pay", "pay_monthly_inr", "duration", "mode",
@@ -180,6 +187,13 @@ NOT_SWE = (r"\bqa\b|quality assurance|\btest(ing|er)?\b|cyber|security|complianc
            r"civil|hardware|embedded|\bdesign|sales|support|salesforce|\bsap\b|growth hack|seo|marketing|data entry|scraping")
 
 
+# Titles that are not AI/ML or software work even when they mention AI or data.
+OFF_TOPIC = (r"creative|content|copywrit|monitoring|\bm&e\b|analytics|analyst|business|operations|founder|\bgtm\b|"
+             r"go-to-market|growth|community|tinker")
+# Companies that post many near-identical 'internships' that are really training programmes.
+BULK_POSTERS = r"cloud counselage|marketscope|internshiphub|corporate web solutions"
+
+
 def track(title, company=""):
     core = strip_intern(title)
     if re.search(AI_ML, core):
@@ -204,6 +218,8 @@ def title_ok(title):
         return False
     core = strip_intern(title)
     if re.search(r"data entry|marketing|sales|\bhr\b|recruit|content|social media|\blegal\b", core) and not re.search(AI_ML, core):
+        return False
+    if re.search(OFF_TOPIC, core):
         return False
     return track(title) is not None
 
@@ -294,6 +310,8 @@ def screen(job):
     full_l = (title + ". " + text).lower()
     if not title_ok(title):
         return None  # not an internship in a relevant field; not logged, there are thousands
+    if re.search(BULK_POSTERS, company.lower()):
+        return drop(job, "Bulk-posted training programme")
     if E.posting_language(text) != "english":
         return drop(job, "Not written in English")
     lang = E.language_required(text)
@@ -405,7 +423,8 @@ def intern_drafts(j):
 
 def render(payload):
     """Write the HTML page. `python3 intern_finder.py --render` rebuilds it from the last run without fetching."""
-    payload = {**payload, "trusted": load_trusted(), "manual": MANUAL}
+    jobs = [j for j in payload.get("jobs", []) if title_ok(j["title"]) and not re.search(BULK_POSTERS, j["company"].lower())]
+    payload = {**payload, "jobs": jobs, "trusted": load_trusted(), "manual": MANUAL}
     tpl = (F.ROOT / "internships_template.html").read_text().replace("/*__CSS__*/", (F.ROOT / "ui.css").read_text())
     data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     (OUT / "internships.html").write_text(tpl.replace("/*__DATA__*/null", data))
