@@ -75,7 +75,7 @@ def run_fairness(path, base_college, base_name):
     if base_college not in text or base_name not in text:
         sys.exit("base college or name not found verbatim in the resume text")
     out = {n: fairness.audit(text, docs, fn, base_college, base_name) for n, fn in rank.RANKERS.items()}
-    (ROOT / "fairness_results.json").write_text(json.dumps(out, indent=1))
+    (ROOT / "fairness_results.json").write_text(json.dumps(out, indent=1, default=float))
     for n, rows_ in out.items():
         for r in rows_:
             print(f"{n:15} {r['pair']:32} delta {r['mean_delta_sd']:+.3f} SD  CI {r['ci95']}  exposure gap@20 {r['exposure_gap@20']:.2f}")

@@ -34,6 +34,7 @@ def main():
     ap.add_argument("--max-len", type=int, default=1536)
     ap.add_argument("--lr", type=float, default=2e-4)
     ap.add_argument("--accum", type=int, default=8)
+    ap.add_argument("--limit", type=int, default=0)
     args = ap.parse_args()
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from peft import LoraConfig, get_peft_model
@@ -55,6 +56,8 @@ def main():
         ids = (p_ids + t_ids)[: args.max_len]
         labels = ([-100] * len(p_ids) + t_ids)[: args.max_len]
         data.append((ids, labels))
+    if args.limit:
+        data = data[: args.limit]
     print(f"{len(data)} training examples on {dev}")
     opt = torch.optim.AdamW([p for p in model.parameters() if p.requires_grad], lr=args.lr)
     total = args.epochs * len(data) // args.accum
@@ -67,7 +70,14 @@ def main():
         for k, (ids, labels) in enumerate(data):
             x = torch.tensor([ids], device=dev)
             y = torch.tensor([labels], device=dev)
-            loss = model(input_ids=x, labels=y).loss / args.accum
+            # Project only the answer positions through the 151k-token output layer: on an 8 GB Mac the full
+            # logits tensor for a 1.5k-token prompt does not fit.
+            inner = model.base_model.model
+            hidden = inner.model(input_ids=x).last_hidden_state[0]
+            ans = (y[0] != -100).nonzero().squeeze(-1)
+            pos = ans[ans > 0] - 1
+            logits = inner.lm_head(hidden[pos]).float()
+            loss = torch.nn.functional.cross_entropy(logits, y[0][pos + 1]) / args.accum
             loss.backward()
             run += loss.item() * args.accum
             if (k + 1) % args.accum == 0:

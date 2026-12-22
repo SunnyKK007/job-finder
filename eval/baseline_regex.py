@@ -4,8 +4,9 @@ import eligibility as E
 from eval.schema import FIELDS
 
 INDIA = {
-    "cgpa_min": re.compile(r"(?:(?:minimum|min\.?|at least|above|>=?)\s*)?(\d{1,2}(?:\.\d{1,2})?)\s*(%|percent|cgpa|cpi|gpa)"
-                           r"|(?:cgpa|cpi|gpa)\s*(?:of\s*)?(?:minimum|min\.?|at least|above|>=?)?\s*(\d{1,2}(?:\.\d{1,2})?)", re.I),
+    "cgpa_min": re.compile(r"(?:cgpa|cpi|gpa|grade point)\D{0,25}?(\d{1,2}(?:\.\d{1,2})?)\s*(?:/\s*(10|4(?:\.0)?))?"
+                           r"|(\d{1,2}(?:\.\d{1,2})?)\s*(cgpa|cpi|gpa)\b"
+                           r"|(\d{2}(?:\.\d{1,2})?)\s*(?:%|percent)\s*(?:marks|aggregate|throughout|in (?:10th|12th|graduation|b\.?tech|be|degree)|or above|and above)", re.I),
     "batch_years": re.compile(r"(?:batch|year of passing|passing out|pass[- ]?outs?)\D{0,20}((?:20\d\d)(?:\s*(?:,|/|&|and|or|-)\s*20\d\d)*)"
                               r"|((?:20\d\d)(?:\s*(?:,|/|&|and|or|-)\s*20\d\d)*)\s*(?:batch|pass[- ]?outs?)", re.I),
     "backlogs_allowed": re.compile(r"no\s+(?:active\s+|standing\s+)?(?:backlogs?|arrears?)|(?:max(?:imum)?\s*)?(\d)\s+(?:active\s+)?(?:backlogs?|arrears?)", re.I),
@@ -43,9 +44,16 @@ def predict(title, text):
             continue
         span = m.group(0)
         if field == "cgpa_min":
-            num = float(m.group(1) or m.group(3))
-            unit = (m.group(2) or "cgpa").lower()
-            scale = 100 if unit in ("%", "percent") or num > 10 else 10
+            if m.group(1):
+                num = float(m.group(1))
+                scale = 4 if (m.group(2) or "").startswith("4") or num <= 4 else 10
+            elif m.group(3):
+                num = float(m.group(3))
+                scale = 4 if num <= 4 else 10
+            else:
+                num, scale = float(m.group(5)), 100
+            if (scale == 10 and not 5 <= num <= 10) or (scale == 100 and not 40 <= num <= 100) or (scale == 4 and not 2 <= num <= 4):
+                continue
             out[field] = f({"value": num, "scale": scale}, span)
         elif field == "batch_years":
             out[field] = f(sorted({int(y) for y in re.findall(r"20\d\d", span)}), span)

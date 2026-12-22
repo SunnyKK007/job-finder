@@ -4,3 +4,6 @@ output/
 __pycache__/
 .DS_Store
 *.log
+
+# resume text used by experiments (personal details)
+experiments/resume_*.txt

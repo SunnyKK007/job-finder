@@ -1,0 +1,54 @@
+{
+ "Sunny_Kant_Kumar_Resume_AstraZeneca": {
+  "bm25": {
+   "ndcg@10": 0.0591,
+   "poor_match_rate@10": 0.9,
+   "ms_per_1k_pairs": 1743.2,
+   "order_kendall_tau": 1.0
+  },
+  "embeddings": {
+   "ndcg@10": 0.1104,
+   "poor_match_rate@10": 0.8,
+   "ms_per_1k_pairs": 710872.1,
+   "order_kendall_tau": 1.0
+  },
+  "hybrid": {
+   "ndcg@10": 0.0534,
+   "poor_match_rate@10": 0.9,
+   "ms_per_1k_pairs": 18706.2,
+   "order_kendall_tau": 0.9902
+  },
+  "cross_encoder": {
+   "ndcg@10": 0.0686,
+   "poor_match_rate@10": 0.9,
+   "ms_per_1k_pairs": 174536.0,
+   "order_kendall_tau": 1.0
+  }
+ },
+ "Sunny_Kant_Kumar_Resume_Cisco_DE": {
+  "bm25": {
+   "ndcg@10": 0.265,
+   "poor_match_rate@10": 0.6,
+   "ms_per_1k_pairs": 1754.6,
+   "order_kendall_tau": 0.998
+  },
+  "embeddings": {
+   "ndcg@10": 0.0401,
+   "poor_match_rate@10": 0.9,
+   "ms_per_1k_pairs": 43041.6,
+   "order_kendall_tau": 0.998
+  },
+  "hybrid": {
+   "ndcg@10": 0.0597,
+   "poor_match_rate@10": 0.9,
+   "ms_per_1k_pairs": 48724.3,
+   "order_kendall_tau": 1.0
+  },
+  "cross_encoder": {
+   "ndcg@10": 0.0536,
+   "poor_match_rate@10": 0.9,
+   "ms_per_1k_pairs": 102770.4,
+   "order_kendall_tau": 0.998
+  }
+ }
+}

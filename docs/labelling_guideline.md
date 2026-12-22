@@ -26,7 +26,7 @@ Every field has three parts:
 | `degree_field` | list of short field names, or `["any"]` | Use the posting's words, lower case ("computer science", "engineering", "stem"). "Relevant field" is `["relevant"]`. |
 | `equivalent_experience_ok` | `true` / null | "Or equivalent practical experience" anywhere near the degree line. |
 | `graduation_window` | `{"from": 2025, "to": 2027}` | Years of graduation accepted. "Class of 2027" is from 2027 to 2027. "Graduated in the last 12 months" is null, with the span recorded in notes. |
-| `language` | list of languages other than English | Only if the candidate must speak or write it. A posting written in another language does not count by itself. |
+| `language` | list of languages other than English | Only if the candidate must speak or write it. A posting written in another language does not count by itself. If any one of several languages is enough ("Czech or Slovak"), keep the word "or" in the span; the rules then treat the list as one-of. |
 | `location` | `{"countries": ["IN"], "remote": false}` | Where the job is done. Use ISO country codes. `remote: true` only if fully remote is allowed. |
 | `work_authorization` | `{"country": "US", "sponsorship": false}` | Only if the posting states a right-to-work rule. `sponsorship: false` means "no visa sponsorship". |
 | `cgpa_min` | `{"value": 7.0, "scale": 10}` | Scale is 10, 4 or 100 (percentage). Convert nothing; record it as written. |

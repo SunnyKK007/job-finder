@@ -77,3 +77,11 @@ def test_regex_baseline_reads_india_rules():
     assert f["backlogs_allowed"]["value"] == 0
     assert f["bond"]["value"] == {"months": 24}
     assert judge(p, PROFILE)["overall"] == "ineligible"  # 2026 batch only, profile graduates 2027
+
+
+def test_language_either_or():
+    lab = {"fields": {"language": {"value": ["czech", "slovak"], "strictness": "required",
+                                    "span": "Fluent Czech or Slovak"}}}
+    assert judge(lab, {"languages": ["slovak", "english"]})["fields"]["language"] == "met"
+    lab["fields"]["language"]["span"] = "Fluent Czech and Slovak"
+    assert judge(lab, {"languages": ["slovak", "english"]})["fields"]["language"] == "unmet"

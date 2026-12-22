@@ -74,6 +74,7 @@ def history_facts(days=None):
     days = days or snapshot.days()
     if not days:
         return {}
+    last_day = days[-1]
     seen = defaultdict(list)
     rows = {}
     source_last = {}  # last day each source returned anything: a broken connector must not look like closed jobs

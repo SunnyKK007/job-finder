@@ -4,6 +4,8 @@ Verdicts per field: met, unmet, unknown. A requirement the posting does not stat
 unmet: it counts as met and is listed as a reason, so it can never hide a job. Overall: ineligible if any required gating field is unmet,
 unclear if any is unknown, else eligible.
 """
+import re
+
 from eval.schema import GATING, value, strictness
 
 DEGREE_RANK = {"diploma": 0, "bachelor": 1, "any": 0, "master": 2, "mba": 2, "phd": 3}
@@ -61,8 +63,14 @@ def field_verdict(field, req, profile, label):
     if field == "batch_years":
         return "met" if profile.get("graduation_year") in req else "unmet"
     if field == "language":
+        have = {l.lower() for l in profile.get("languages", [])}
+        if isinstance(req, dict):  # {"any": [...]} means one of these is enough
+            return "met" if {l.lower() for l in req.get("any", [])} & have else "unmet"
         need = {l.lower() for l in req}
-        return "met" if need <= set(profile.get("languages", [])) else "unmet"
+        span = ((label or {}).get("fields", {}).get("language") or {}).get("span") or ""
+        if len(need) > 1 and re.search(r"\bor\b", span, re.I):
+            return "met" if need & have else "unmet"
+        return "met" if need <= have else "unmet"
     if field == "location":
         if req.get("remote"):
             return "met"
