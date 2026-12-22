@@ -16,6 +16,7 @@ import eligibility as E
 import pay as PAY
 import drafts
 import pdfs
+import snapshot
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "output"
@@ -587,7 +588,7 @@ def process(raw):
             continue
         y = a["req_min"]
         ctc = PAY.lpa(j.get("pay", ""), j["text"])
-        if ctc and ctc[1] < C.MIN_CTC_LPA:
+        if ctc and C.MIN_CTC_LPA and ctc[1] < C.MIN_CTC_LPA:
             DROPPED[f"Pay below {C.MIN_CTC_LPA} LPA"] += 1
             DROP_LOG.append(dict(company=j["company"], title=title, url=j["url"], reason=f"Pay {ctc[0]}-{ctc[1]} LPA"))
             continue
@@ -664,6 +665,11 @@ def main():
     print("Fetching jobs...")
     raw = fetch_all()
     print(f"  {len(raw)} jobs fetched")
+    try:  # the history must never break the daily run
+        n, new = snapshot.save(raw)
+        print(f"  History: {n} postings saved for today, {new} new texts")
+    except Exception as e:
+        print(f"  History not saved: {type(e).__name__}: {e}")
     jobs = process(raw)
     print(f"  {len(jobs)} open to a fresher ({sum(j['group'] == 'fresher' for j in jobs)} confirmed, "
           f"{sum(j['group'] == 'likely' for j in jobs)} likely, {sum(j['group'] == 'stretch' for j in jobs)} stretch)")

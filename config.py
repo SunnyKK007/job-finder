@@ -188,8 +188,9 @@ EXCLUDE_TITLE = [
 # A "manager" title is dropped unless it is a product or program manager role.
 MANAGER_OK = r"product manager|program manager|programme manager"
 
-# Pay floor in lakh rupees a year. Jobs that state lower pay are dropped; most postings state none.
-MIN_CTC_LPA = 18
+# Pay floor in lakh rupees a year, set per person as "min_ctc_lpa" in profile.json (0 = no floor).
+# Jobs that state lower pay are dropped; most postings state none. The daily history keeps every posting.
+MIN_CTC_LPA = float(PROFILE.get("min_ctc_lpa", 18))
 
 # Fresher eligibility (years asked, languages, Master's/PhD, graduation window, senior wording) lives in
 # eligibility.py. Groups: "fresher" = posting says it is open to new grads; "likely" = entry-level title

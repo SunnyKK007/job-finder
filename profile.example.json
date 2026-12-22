@@ -3,5 +3,6 @@
   "tagline": "B.Tech, Your University  ·  Class of 2027",
   "contact": "you@example.com   ·   +00 00000 00000   ·   github.com/you",
   "resume_ai": "Resume_AI.pdf",
-  "resume_pm": "Resume_PM.pdf"
+  "resume_pm": "Resume_PM.pdf",
+  "min_ctc_lpa": 0
 }
