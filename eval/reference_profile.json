@@ -1,0 +1,14 @@
+{
+  "_comment": "The reference candidate for headline numbers: an Indian B.Tech fresher graduating in 2027. Fairness and multi-resume runs pass other profiles.",
+  "degree_level": "bachelor",
+  "degree_field": "computer science",
+  "graduation_year": 2027,
+  "cgpa": {"value": 8.0, "scale": 10},
+  "active_backlogs": 0,
+  "years_experience": 0,
+  "has_internships": true,
+  "languages": ["english", "hindi"],
+  "country": "IN",
+  "work_authorization": ["IN"],
+  "willing_to_relocate_countries": ["IN"]
+}

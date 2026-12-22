@@ -17,6 +17,8 @@ import pay as PAY
 import drafts
 import pdfs
 import snapshot
+import cards
+import trust
 
 ROOT = Path(__file__).parent
 OUT = ROOT / "output"
@@ -227,14 +229,17 @@ def from_workday(entry):
     src = f"workday:{tenant}"
     base = f"https://{tenant}.wd{wd}.myworkdayjobs.com/wday/cxs/{tenant}/{site}"
     paths, scanned = {}, set()
-    for term in C.WORKDAY_SEARCHES:
-        for page in range(C.WORKDAY_PAGES):
+    searches = [(t, C.WORKDAY_PAGES, True) for t in C.WORKDAY_SEARCHES]
+    if tenant in C.WORKDAY_FRESHER_TENANTS:
+        searches += [(t, 1, False) for t in C.WORKDAY_FRESHER_SEARCHES]
+    for term, pages, filtered in searches:
+        for page in range(pages):
             d = http("POST", base + "/jobs", src,
                      json={"appliedFacets": {}, "limit": 20, "offset": page * 20, "searchText": term})
             posts = (d or {}).get("jobPostings", [])
             for p in posts:
                 scanned.add(p.get("externalPath"))
-                if p.get("externalPath") and title_ok(p.get("title", "")):
+                if p.get("externalPath") and (not filtered or title_ok(p.get("title", ""))):
                     paths[p["externalPath"]] = p
             if len(posts) < 20:
                 break
@@ -246,7 +251,8 @@ def from_workday(entry):
         req = info.get("jobRequisitionLocation") or {}
         code = ((req.get("country") or {}).get("alpha2Code")) or ""
         loc = info.get("location") or p.get("locationsText", "")
-        yield dict(company=display, title=info.get("title", p.get("title", "")), location=loc,
+        title = info.get("title", p.get("title", ""))
+        yield dict(company=display, title=title, location=loc, history_only=not title_ok(title),
                    countries=[code, (info.get("country") or {}).get("descriptor", "")],
                    url=info.get("externalUrl", ""), text=strip_html(info.get("jobDescription")),
                    posted=info.get("startDate", ""), source="Workday")
@@ -614,6 +620,10 @@ def process(raw):
                          default=None), pay=j.get("pay", ""))
         j["visa_ease"], j["visa_note"] = visa_ease(j["location"]) if abroad else (None, None)
         j["score"], j["why"] = score(j, strong, text_l)
+        try:
+            j["reqs"] = cards.requirements(title, j["text"])
+        except Exception:
+            j["reqs"] = []
         j["id"] = re.sub(r"\W+", "", j["url"])[-48:]
         by_key[key] = j
         jobs.append(j)
@@ -670,7 +680,15 @@ def main():
         print(f"  History: {n} postings saved for today, {new} new texts")
     except Exception as e:
         print(f"  History not saved: {type(e).__name__}: {e}")
+    raw = [j for j in raw if not j.pop("history_only", False)]  # kept for the history, not shown on the dashboard
     jobs = process(raw)
+    try:  # facts from the history: provenance, days open, reposts
+        facts = trust.history_facts()
+        for j in jobs:
+            f = facts.get(snapshot.posting_id(j["url"]))
+            j["trust"] = trust.card_line(f) if f else ""
+    except Exception as e:
+        print(f"  Trust facts skipped: {type(e).__name__}: {e}")
     print(f"  {len(jobs)} open to a fresher ({sum(j['group'] == 'fresher' for j in jobs)} confirmed, "
           f"{sum(j['group'] == 'likely' for j in jobs)} likely, {sum(j['group'] == 'stretch' for j in jobs)} stretch)")
     print("  Dropped as not for freshers: " + ", ".join(f"{k} {v}" for k, v in DROPPED.most_common(8)))

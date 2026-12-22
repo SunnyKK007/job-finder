@@ -1,0 +1,79 @@
+import json
+from pathlib import Path
+from eval import metrics as M
+from eval.rules import judge, to_scale10
+from eval.schema import empty_label, validate
+from eval.baseline_regex import predict
+
+PROFILE = json.loads((Path(__file__).parent.parent / "eval" / "reference_profile.json").read_text())
+
+
+def lab(**fields):
+    l = empty_label("x")
+    for k, (v, s) in fields.items():
+        l["fields"][k] = {"value": v, "strictness": s, "span": "span"}
+    return l
+
+
+def test_unstated_requirements_are_met():
+    assert judge(empty_label("x"), PROFILE)["overall"] == "eligible"
+
+
+def test_required_years_hide_preferred_years_do_not():
+    assert judge(lab(years_experience=({"min": 3}, "required")), PROFILE)["overall"] == "ineligible"
+    assert judge(lab(years_experience=({"min": 3}, "preferred")), PROFILE)["overall"] == "eligible"
+
+
+def test_one_year_with_internships_counting_is_met():
+    l = lab(years_experience=({"min": 1}, "required"), internships_count=(True, "required"))
+    assert judge(l, PROFILE)["fields"]["years_experience"] == "met"
+
+
+def test_cgpa_scales():
+    assert abs(to_scale10({"value": 76, "scale": 100}) - 8.0) < 1e-9
+    assert to_scale10({"value": 3.2, "scale": 4}) == 8.0
+    assert judge(lab(cgpa_min=({"value": 7.42, "scale": 10}, "required")), PROFILE)["overall"] == "eligible"
+    assert judge(lab(cgpa_min=({"value": 85, "scale": 100}, "required")), PROFILE)["overall"] == "ineligible"
+
+
+def test_degree_alternatives_are_unknown_not_unmet():
+    l = lab(degree_level=(["master"], "required"), equivalent_experience_ok=(True, "required"))
+    assert judge(l, PROFILE)["overall"] == "unclear"
+    assert judge(lab(degree_level=(["master"], "required")), PROFILE)["overall"] == "ineligible"
+
+
+def test_validate_catches_missing_and_ungrounded_spans():
+    l = lab(backlogs_allowed=(0, "required"))
+    assert validate(l, "No active backlogs at the time of joining.") == ["backlogs_allowed: span not found in the posting"]
+    l["fields"]["backlogs_allowed"]["span"] = "no active backlogs"
+    assert validate(l, "No active  Backlogs at the time of joining.") == []
+
+
+def test_false_drop_and_miss():
+    gold = {"a": "eligible", "b": "unclear", "c": "ineligible", "d": "ineligible"}
+    pred = {"a": "ineligible", "b": "eligible", "c": "ineligible", "d": "eligible"}
+    fdr, miss, keep, bad = M.drop_rates(gold, pred)
+    assert (fdr, miss, keep, bad) == (0.5, 0.5, 2, 2)
+
+
+def test_field_f1_counts_wrong_values_as_both_errors():
+    gold = {"a": lab(cgpa_min=({"value": 7, "scale": 10}, "required")), "b": empty_label("b")}
+    pred = {"a": lab(cgpa_min=({"value": 6, "scale": 10}, "required")), "b": lab(cgpa_min=({"value": 6, "scale": 10}, "required"))}
+    assert M.field_counts(gold, pred, "cgpa_min") == (0, 2, 1)
+
+
+def test_calibration_perfect_and_wrong():
+    ece, brier = M.calibration([1.0, 0.0], [1, 0])
+    assert ece == 0 and brier == 0
+    ece, brier = M.calibration([1.0, 1.0], [0, 0])
+    assert ece == 1 and brier == 1
+
+
+def test_regex_baseline_reads_india_rules():
+    p = predict("Graduate Engineer Trainee", "B.Tech 2026 batch, minimum 7.5 CGPA, no active backlogs, 2 years service agreement.")
+    f = p["fields"]
+    assert f["cgpa_min"]["value"] == {"value": 7.5, "scale": 10}
+    assert f["batch_years"]["value"] == [2026]
+    assert f["backlogs_allowed"]["value"] == 0
+    assert f["bond"]["value"] == {"months": 24}
+    assert judge(p, PROFILE)["overall"] == "ineligible"  # 2026 batch only, profile graduates 2027

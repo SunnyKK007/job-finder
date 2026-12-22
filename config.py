@@ -69,6 +69,11 @@ BOARDS = {
         ("capitalone", 12, "Capital_One", "Capital One"), ("blackrock", 1, "BlackRock_Professional", "BlackRock"),
         ("db", 3, "DBWebSite", "Deutsche Bank"), ("pwc", 3, "Global_Experienced_Careers", "PwC"),
         ("tiaa", 1, "Search", "TIAA"), ("athenahealth", 1, "External", "athenahealth"),
+        # early-career heavy (verified Dec 2026)
+        ("gartner", 5, "EXT", "Gartner"), ("gehc", 5, "GEHC_ExternalSite", "GE HealthCare"),
+        ("geaerospace", 5, "GE_ExternalSite", "GE Aerospace"), ("lowes", 5, "LWS_External_CS", "Lowe's"),
+        ("abbott", 5, "abbottcareers", "Abbott"), ("pfizer", 1, "PfizerCareers", "Pfizer"),
+        ("bakerhughes", 5, "BakerHughes", "Baker Hughes"),
         # graduate programmes (verified Dec 2026)
         ("barclays", 3, "External_Career_Site_Barclays", "Barclays"), ("shell", 3, "ShellCareers", "Shell"),
         ("statestreet", 1, "Global", "State Street"), ("ntrs", 1, "northerntrust", "Northern Trust"),
@@ -94,6 +99,12 @@ WORKDAY_SEARCHES = ["bioinformatics", "computational biology", "data science gra
                     "associate product manager", "product manager", "university graduate", "new grad",
                     "machine learning", "ai engineer", "data scientist", "product analyst", "chief of staff"]
 WORKDAY_PAGES = 2
+
+# Early-career searches run on these Workday sites without the title filter, so the history keeps
+# fresher postings of every kind (the dashboard still applies the title filter when showing jobs).
+WORKDAY_FRESHER_SEARCHES = ["graduate", "fresher", "new associate", "entry level", "trainee", "campus", "2026", "2027"]
+WORKDAY_FRESHER_TENANTS = {"accenture", "citi", "barclays", "mastercard", "visa", "ms", "db", "pwc", "gartner",
+                           "gehc", "geaerospace", "lowes", "abbott", "pfizer", "bakerhughes", "statestreet", "fmr"}
 
 # Display names for slugs that read badly.
 COMPANY_NAMES = {

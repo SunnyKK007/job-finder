@@ -136,6 +136,8 @@ function card(j){
       <div class="t"><a href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer">${esc(j.title)}</a></div>
       <div class="co">${esc(j.company)} · ${esc(j.location)}</div>
       <div class="chips">${chips}</div>
+      ${j.trust ? `<div class="trust">${esc(j.trust)}</div>` : ""}
+      ${(j.reqs || []).length ? `<ul class="reqs">${j.reqs.map(q => `<li class="req ${q.verdict}" title="${esc(q.quote)}"><b>${esc(q.label)}</b> ${esc(q.value)}${q.strictness === "preferred" ? " <small>preferred</small>" : ""}${q.quote ? `<q>${esc(q.quote)}</q>` : ""}</li>`).join("")}</ul>` : ""}
       <ul class="why">${j.why.map(w => `<li>${esc(w)}</li>`).join("")}</ul>
     </div>
     <div class="side">

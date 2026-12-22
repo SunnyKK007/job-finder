@@ -130,3 +130,14 @@ kbd{font:12px ui-monospace,Menlo,monospace;border:1px solid var(--line);border-b
   .filters .count{margin-left:0}
   .nav a{padding:6px 8px}
 }
+
+.trust{font-size:12px;color:var(--ink-2);margin:2px 0 6px}
+.reqs{list-style:none;padding:0;margin:6px 0;display:grid;gap:4px}
+.req{font-size:12.5px;padding:5px 9px;border-radius:8px;border-left:3px solid var(--line, #ccc);background:var(--surface-2)}
+.req b{font-weight:650;margin-right:4px}
+.req small{color:var(--ink-2);margin-left:4px}
+.req q{display:block;color:var(--ink-2);font-style:italic;margin-top:2px;quotes:"\201C" "\201D"}
+.req.met{border-left-color:var(--good)}
+.req.unmet{border-left-color:var(--bad)}
+.req.unknown{border-left-color:var(--warn)}
+.req.preferred{border-left-color:var(--ink-2)}
