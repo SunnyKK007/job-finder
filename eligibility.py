@@ -120,6 +120,9 @@ def experience_asks(text):
                 kind = "preferred" if bare.group(1) in ("preferred", "desired") else "required"
             elif kind == "preferred" and re.search(r"\b(minimum|required|at least|must)\b", seg):
                 kind = "required"
+            if re.search(r"\b(up ?to|or less|no more than|less than|maximum( of)?|max\.?|under|at most)\W*(around|about|approx\.?)?\W*$",
+                         before):
+                lo, hi = 0, (hi or lo)  # "up to around 1 year": a ceiling, open to people with none
             if lo == 0 and hi is None:
                 continue
             out.append((lo, hi, kind, seg[:140]))

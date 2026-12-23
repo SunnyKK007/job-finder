@@ -3,6 +3,7 @@
 The extractor is pluggable: the regex baseline today, the distilled student model once it beats the baseline on the
 frozen test set (see eval/harness.py).
 """
+import re
 import json
 from pathlib import Path
 
@@ -50,5 +51,5 @@ def requirements(title, text, profile=None, extractor=regex_predict):
         if v.get("strictness") == "preferred" and verdict == "met":
             verdict = "preferred"
         out.append({"label": name, "value": describe(field, v["value"]), "verdict": verdict,
-                    "strictness": v.get("strictness", "required"), "quote": (v.get("span") or "")[:200]})
+                    "strictness": v.get("strictness", "required"), "quote": re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", v.get("span") or "")).strip()[:200]})
     return out

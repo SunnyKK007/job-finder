@@ -85,3 +85,10 @@ def test_language_either_or():
     assert judge(lab, {"languages": ["slovak", "english"]})["fields"]["language"] == "met"
     lab["fields"]["language"]["span"] = "Fluent Czech and Slovak"
     assert judge(lab, {"languages": ["slovak", "english"]})["fields"]["language"] == "unmet"
+
+
+def test_up_to_years_is_a_ceiling():
+    import eligibility as E
+    asks = E.experience_asks("Requirements: an internship, a thesis project or up to around 1 year of full-time work.")
+    assert asks and asks[0][:2] == (0, 1)
+    assert E.experience_asks("Requirements: at least 3 years of experience in Python.")[0][:2] == (3, None)
