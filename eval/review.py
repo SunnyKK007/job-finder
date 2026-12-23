@@ -37,7 +37,7 @@ button.primary{background:#1d2128;color:#fff;border-color:#1d2128}
 .muted{color:#777;font-size:12px} .add select{font:inherit}
 </style></head><body>
 <header><b>__TITLE__</b><span id="pos"></span>
-<button onclick="go(-1)">Prev</button><button class="primary" onclick="done();go(1)">Save and next</button>
+<button onclick="go(-1)">Prev</button><button class="primary" onclick="allOk()" title="Shortcut: A">All correct, next (A)</button><button onclick="done();go(1)" title="Shortcut: N">Save and next (N)</button>
 <span class="muted">Annotator</span><input id="who" placeholder="your name">
 <span id="count" class="muted"></span><button onclick="exportAll()">Export</button>
 <span class="muted">Guideline: docs/labelling_guideline.md</span></header>
@@ -72,6 +72,10 @@ function mark(k,m){const s=collect();s.marks[k]=m;saved[DATA[i].id]=s;store();re
 function del(k){const s=collect();s.fields[k]=null;delete s.marks[k];saved[DATA[i].id]=s;store();render()}
 function addField(){const k=document.getElementById("newf").value,s=collect();s.fields[k]={value:null,strictness:"required",span:""};saved[DATA[i].id]=s;store();render()}
 function done(){saved[DATA[i].id]=collect();store()}
+function allOk(){const s=collect();for(const [k,v] of Object.entries(s.fields)){if(v)s.marks[k]="ok"}saved[DATA[i].id]=s;store();go(1)}
+document.addEventListener("keydown",e=>{if(/TEXTAREA|INPUT|SELECT/.test(e.target.tagName))return;
+ const k=e.key.toLowerCase();if(k==="a"){e.preventDefault();allOk()}else if(k==="n"){e.preventDefault();done();go(1)}
+ else if(k==="p"){e.preventDefault();go(-1)}})
 function store(){localStorage.setItem(KEY,JSON.stringify(saved))}
 function go(n){i=Math.max(0,Math.min(DATA.length-1,i+n));render();scrollTo(0,0)}
 function exportAll(){if(!who.value){alert("Enter your name first");return}
