@@ -1,20 +1,21 @@
 /* Shared look for the Job Finder and Internship Finder pages. Inlined into each page at build time. */
+@import url("https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400..700&display=swap");
 :root{
-  --bg:#f6f7f9;--surface:#ffffff;--surface-2:#f1f3f6;--ink:#111827;--ink-2:#374151;--muted:#6b7280;
-  --line:#e5e7eb;--accent:#4f46e5;--accent-ink:#ffffff;--accent-soft:#eef2ff;
-  --good:#047857;--good-soft:#ecfdf5;--warn:#b45309;--warn-soft:#fffbeb;--bad:#b91c1c;--bad-soft:#fef2f2;
-  --shadow:0 1px 2px rgba(16,24,40,.05),0 1px 3px rgba(16,24,40,.06);--shadow-lg:0 8px 24px rgba(16,24,40,.08);
-  --radius:14px;
+  --bg:#f8f7f5;--surface:#ffffff;--surface-2:#f1efec;--ink:#1c1a17;--ink-2:#5f5a53;--muted:#6f6a62;
+  --line:#e7e4df;--accent:#2f5bd3;--accent-ink:#ffffff;--accent-soft:#ebf0fd;
+  --good:#0c6f5a;--good-soft:#e3f3ee;--warn:#9a5a00;--warn-soft:#fbf0dd;--bad:#b93d0b;--bad-soft:#fdece4;
+  --shadow:0 1px 2px rgba(60,45,30,.06);--shadow-lg:0 2px 4px rgba(60,45,30,.05),0 16px 40px -8px rgba(60,45,30,.16);
+  --radius:10px;
 }
 :root[data-theme="dark"]{
-  --bg:#0b0d12;--surface:#141821;--surface-2:#1b2030;--ink:#f3f4f6;--ink-2:#d1d5db;--muted:#9ca3af;
-  --line:#262c3a;--accent:#818cf8;--accent-ink:#0b0d12;--accent-soft:#1e2140;
-  --good:#34d399;--good-soft:#0f2a22;--warn:#fbbf24;--warn-soft:#2b220d;--bad:#f87171;--bad-soft:#2d1414;
-  --shadow:0 1px 2px rgba(0,0,0,.4);--shadow-lg:0 8px 24px rgba(0,0,0,.45);
+  --bg:#121110;--surface:#1a1917;--surface-2:#262421;--ink:#eeece8;--ink-2:#aaa49c;--muted:#958f85;
+  --line:#2f2c29;--accent:#7c9bff;--accent-ink:#121110;--accent-soft:#1c2540;
+  --good:#3cc29d;--good-soft:#0f2923;--warn:#e5a547;--warn-soft:#2c2213;--bad:#f27b55;--bad-soft:#331a12;
+  --shadow:inset 0 1px 0 rgba(255,255,255,.04),0 1px 2px rgba(0,0,0,.4);--shadow-lg:inset 0 1px 0 rgba(255,255,255,.05),0 20px 48px -12px rgba(0,0,0,.6);
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
+body{margin:0;font:14px/1.55 "Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-feature-settings:"cv05","cv11";background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:var(--accent);text-decoration:none}
 a:hover{text-decoration:underline}
 .wrap{max-width:1200px;margin:0 auto;padding:0 28px}

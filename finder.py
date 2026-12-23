@@ -781,9 +781,7 @@ def main():
     stamp = datetime.now().strftime("%Y-%m-%d %H:%M")
     payload = {"updated": stamp, "jobs": jobs, "sources": health}
     (OUT / "jobs.json").write_text(json.dumps(payload, indent=1, ensure_ascii=False))
-    tpl = (ROOT / "dashboard_template.html").read_text().replace("/*__CSS__*/", (ROOT / "ui.css").read_text())
-    data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
-    (OUT / "dashboard.html").write_text(tpl.replace("/*__DATA__*/null", data))
+    write_dashboard(payload)
 
     print(f"  {sum('drafts' in j for j in jobs)} with drafts, {sum(j['new'] for j in jobs)} new since last run")
     print(f"  Sources: {len(health) - len(failed)} OK, {len(failed)} with problems")
@@ -792,5 +790,14 @@ def main():
     print(f"Done in {time.time() - t0:.0f}s. Open output/dashboard.html")
 
 
+def write_dashboard(payload=None):
+    """Render output/dashboard.html from the template; with no payload, from the last output/jobs.json (design changes need no new run)."""
+    payload = payload or json.loads((OUT / "jobs.json").read_text())
+    tpl = (ROOT / "dashboard_template.html").read_text().replace("/*__CSS__*/", (ROOT / "ui.css").read_text())
+    data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
+    (OUT / "dashboard.html").write_text(tpl.replace("/*__DATA__*/null", data))
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    write_dashboard() if sys.argv[1:] == ["--render"] else main()
