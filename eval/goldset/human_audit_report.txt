@@ -1,0 +1,14 @@
+Postings reviewed: 23
+AI field labels correct: 65/66 = 0.985  (95% CI (0.919, 0.997))
+  changed 0, removed as not stated 1; fields the AI missed: 0
+Overall eligibility verdict unchanged: 23/23 = 1.000  (95% CI (0.857, 1.0))
+field                       kept  changed  removed  added
+location                      23        0        0      0
+years_experience              13        0        1      0
+degree_level                  12        0        0      0
+degree_field                   6        0        0      0
+language                       6        0        0      0
+fresher_signal                 2        0        0      0
+internships_count              1        0        0      0
+equivalent_experience_ok       1        0        0      0
+work_authorization             1        0        0      0

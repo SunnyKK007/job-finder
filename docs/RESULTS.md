@@ -36,8 +36,13 @@ These rules mostly appear in once-a-year campus drive notices, which are not on 
 - 800 postings frozen from the 2026-12-23 snapshot: test 300, dev 100, train 400. Split by company (no test company
   in dev or train), stratified by source, seed 2027. Test set fingerprint checked in CI.
 - Labels follow `docs/labelling_guideline.md` (v1.0, frozen before labelling).
-- **All labels so far are silver**: written by an AI model (Claude), every quote checked to appear in the posting, but
-  not yet checked by a person. Numbers below are against silver labels and will be re-run once labels are checked.
+- **Labels are silver, with a human audit.** They were written by an AI model (Claude), and every quote was checked to
+  appear in the posting.
+- **Audit:** a person then checked a fixed random sample of 23 test postings (seed 2027). **65 of 66 AI field labels
+  were correct, 98.5% (95% Wilson interval 91.9% to 99.7%)**. The one error was a years-of-experience line that was
+  not a requirement. The overall eligible/ineligible verdict was unchanged on 23 of 23 (interval 85.7% to 100%).
+- The report is `eval/goldset/human_audit_report.txt`; the 23 checked postings are in `gold_labels.jsonl`.
+- Numbers below are against the silver labels.
 
 ### Baseline: the existing regex rules (test, 300 postings)
 

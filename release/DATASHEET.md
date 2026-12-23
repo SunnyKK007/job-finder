@@ -13,7 +13,7 @@ authorization, CGPA, batch years, backlogs, service bond, fresher signal). Every
 - Split by company: no company in dev or train appears in test. Stratified by source. Seed 2027.
 
 ## Labels
-- Gold (checked by a person): 0. Silver (written by an AI model, not yet checked): 800.
+- Gold (checked by a person): 23. Silver (written by an AI model, not yet checked): 777.
 - Use `"verified": true` rows for evaluation claims. Silver rows are for training or for a first look only.
 - Guideline: docs/labelling_guideline.md (v1.0, frozen before labelling).
 
