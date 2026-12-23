@@ -16,7 +16,7 @@ from pathlib import Path
 import torch
 
 import snapshot
-from student.common import base_path, prompt_messages, parse
+from student.common import chat_ids, base_path, prompt_messages, parse
 
 
 def main():
@@ -46,8 +46,8 @@ def main():
     t0 = time.time()
     with out_path.open("a") as fh:
         for r in todo:
-            ids = tok.apply_chat_template(prompt_messages(r["title"], snapshot.text_of(r["text_hash"]) or "", tok),
-                                          add_generation_prompt=True, return_tensors="pt").to(dev)
+            ids = torch.tensor([chat_ids(tok, prompt_messages(r["title"], snapshot.text_of(r["text_hash"]) or "", tok))],
+                               device=dev)
             with torch.no_grad():
                 p_empty = float(torch.softmax(model(ids).logits[0, -1].float(), -1)[empty_id])
                 full = torch.cat([ids, start], 1)

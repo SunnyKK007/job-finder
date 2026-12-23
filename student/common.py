@@ -13,6 +13,18 @@ def base_path():
     snaps = sorted((Path.home() / ".cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots").glob("*/"))
     full = [s for s in snaps if (s / "model.safetensors").exists() or (s / "pytorch_model.bin").exists()]
     return str(full[-1]) if full else BASE_MODEL  # a folder with only the tokenizer is not a usable local copy
+
+
+def chat_ids(tok, msgs):
+    """Prompt token ids as a plain list. transformers 5 returns a BatchEncoding here, version 4 a list."""
+    out = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True)
+    if not isinstance(out, list):
+        out = out["input_ids"]
+    if hasattr(out, "tolist"):
+        out = out.tolist()
+    return out[0] if out and isinstance(out[0], list) else out
+
+
 MAX_CHARS = 5000
 SYSTEM = ("You extract job eligibility requirements. Reply with one JSON object whose keys are only the stated "
           "requirements among: " + ", ".join(FIELDS) + ". Each value is {\"value\": ..., \"strictness\": \"required\" or "

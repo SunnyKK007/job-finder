@@ -11,7 +11,7 @@ from pathlib import Path
 import torch
 
 import snapshot
-from student.common import BASE_MODEL, base_path, prompt_messages, target_json
+from student.common import chat_ids, BASE_MODEL, base_path, prompt_messages, target_json
 
 
 def examples(labels_path, manifest, tok=None):
@@ -30,7 +30,7 @@ def build(tok, labels_path, max_len):
     manifest = json.loads(Path("eval/goldset/manifest.json").read_text())
     data = []
     for msgs, target in examples(labels_path, manifest, tok):
-        p_ids = tok.apply_chat_template(msgs, add_generation_prompt=True, tokenize=True)
+        p_ids = chat_ids(tok, msgs)
         t_ids = tok(target + tok.eos_token, add_special_tokens=False)["input_ids"]
         if len(p_ids) + len(t_ids) > max_len:  # never cut the prompt (it ends with the answer marker) or the answer
             continue

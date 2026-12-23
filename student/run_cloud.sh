@@ -5,7 +5,7 @@
 # labels, and writes results.zip to download. About 30 to 45 minutes on a T4.
 set -e
 pip -q uninstall -y torchao 2>/dev/null || true  # old preinstalled torchao makes new peft refuse to load; not used here
-pip -q install "peft>=0.12" "transformers>=4.45" accelerate scikit-learn 2>/dev/null
+pip -q install "peft>=0.12" "transformers>=4.45,<5" accelerate scikit-learn 2>/dev/null
 mkdir -p eval/predictions eval/runs
 python3 -m student.train --labels eval/goldset/teacher_train.jsonl --out student/lora --epochs 2 --max-len 1024
 python3 -m student.predict --split dev --adapter student/lora --name student_dev
