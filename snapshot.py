@@ -76,8 +76,28 @@ def load(day):
 
 
 def text_of(th):
+    """Posting text by hash. Also reads copies whose .gz was unpacked on upload (Kaggle does this): a plain
+    <hash>.txt file, or a <hash>.txt.gz folder holding the unpacked file."""
     path = TEXTS / th[:2] / f"{th}.txt.gz"
-    if not path.exists():
-        return ""
-    with gzip.open(path, "rt", encoding="utf-8") as f:
-        return f.read()
+    if path.is_file():
+        with open(path, "rb") as f:
+            gz = f.read(2) == b"\x1f\x8b"
+        if gz:
+            with gzip.open(path, "rt", encoding="utf-8") as f:
+                return f.read()
+        return path.read_text(encoding="utf-8")
+    if path.is_dir():
+        inner = sorted(x for x in path.rglob("*") if x.is_file())
+        return inner[0].read_text(encoding="utf-8") if inner else ""
+    plain = TEXTS / th[:2] / f"{th}.txt"
+    return plain.read_text(encoding="utf-8") if plain.is_file() else ""
+
+
+def require_texts(hashes, max_missing=0.02):
+    """Stop early when posting texts are missing, instead of training or predicting on empty text."""
+    hashes = list(hashes)
+    missing = sum(1 for h in hashes if not text_of(h))
+    if hashes and missing > max_missing * len(hashes):
+        raise SystemExit(f"{missing} of {len(hashes)} posting texts are missing or empty under {TEXTS}. "
+                         "Check that the bundle's output/history/texts folder was copied.")
+    print(f"posting texts found: {len(hashes) - missing}/{len(hashes)}", flush=True)

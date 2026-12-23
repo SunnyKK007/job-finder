@@ -41,6 +41,7 @@ def main():
     out_path.parent.mkdir(exist_ok=True)
     done = {json.loads(l)["id"] for l in out_path.read_text().splitlines()} if out_path.exists() else set()
     todo = [r for r in rows if r["id"] not in done][: args.chunk or None]
+    snapshot.require_texts(r["text_hash"] for r in rows)
     empty_id = tok.convert_tokens_to_ids(tok.tokenize("{}"))[0]
     start = tok('{"', add_special_tokens=False, return_tensors="pt")["input_ids"].to(dev)
     t0 = time.time()

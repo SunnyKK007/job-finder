@@ -28,6 +28,7 @@ def examples(labels_path, manifest, tok=None):
 
 def build(tok, labels_path, max_len):
     manifest = json.loads(Path("eval/goldset/manifest.json").read_text())
+    snapshot.require_texts(r["text_hash"] for k in ("train", "dev", "test") for r in manifest.get(k, []))
     data = []
     for msgs, target in examples(labels_path, manifest, tok):
         p_ids = chat_ids(tok, msgs)
