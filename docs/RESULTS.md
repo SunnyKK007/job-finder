@@ -104,22 +104,40 @@ equivalent experience, language, location, work authorization and graduation win
 - **The bar the student has to clear is now rules v2, not regex v1.**
 - The dashboard's requirement cards use rules v2. Cards only display requirements; they never hide a job.
 
-### Learned model (student): waiting on a cloud GPU run
+### Learned model (student): trained on Kaggle, does not beat the rules
 
-- Qwen2.5-0.5B-Instruct with LoRA, trained to copy the silver labels on the 400 train postings, so it can run on a
-  laptop at inference time without an API.
-- Long postings are cut to the lines that can state a requirement (720-token budget). 79% of the test labels' quotes
-  survive that cut, which caps recall; this is reported, not hidden.
-- Whether a posting states anything comes down to the first token ("{}" or '{"'). The model is near a coin flip
-  there, so the empty-answer threshold is chosen on dev only.
-- **First Kaggle run (2026-12-23) is void.** Kaggle unpacked the bundle's compressed posting texts on upload; the
-  lookup only knew the compressed names and silently returned empty text. The model therefore trained and predicted
-  on job titles alone: only 1 of 185 quotes it wrote on dev appeared in the posting, and on test it hid every
-  eligible job (macro F1 0.095). The lookup now reads unpacked copies too, and training and prediction stop if more
-  than 2% of texts are missing. Those predictions were not imported.
-- Training on the 8 GB M1 was unreliable (half precision gave NaN; the GPU's memory grew until it hung) and is no
-  longer done locally. Run it on Kaggle: see "Running the student on Kaggle" below. Results are imported with one
-  command and scored by the same harness.
+- **Setup:** Qwen2.5-0.5B-Instruct with LoRA (rank 16), trained for 2 epochs on the 400 train postings' silver labels
+  on a Kaggle T4. The final training loss was about 0.2. Long postings are cut to the lines that can state a
+  requirement (720-token budget); 79% of the test labels' quotes survive that cut, which caps recall.
+- **Threshold:** the empty-answer threshold was chosen on dev (0.9). The untrained base model was run the same way as
+  a "no training" reference.
+
+| Test, 300 postings | Eligible jobs wrongly hidden | Ineligible let through | Macro F1 | Quotes found in posting |
+|---|---|---|---|---|
+| Regex v1 | 0.119 | 0.302 | 0.235 | 0.966 |
+| **Rules v2.1** | **0.143** | 0.205 | **0.619** | 0.965 |
+| Student (LoRA) | 0.738 (CI 0.64 to 0.84) | **0.085** | 0.289 | 0.706 |
+| Student + rules-v2 location policy | 0.476 | 0.275 | 0.289 | 0.706 |
+| Base model, no training | 0.000 | 1.000 | 0.000 | 0.000 |
+
+**Reading.**
+- **The rules win.** The student is below rules v2 on every field (years 0.77 vs 0.89, degree level 0.51 vs 0.76,
+  language 0.10 vs 0.74, work authorization 0.04 vs 0.46), and it hides most eligible jobs.
+- **Why it hides so much:** on dev, 10 of its 11 wrong hides came from location. It learned to mark an office city as
+  a requirement, the same mistake rules v2.0 made. Applying the rules-v2 policy ("required only if the posting says
+  must be based in") was chosen on dev and lowers the rate to 0.476 on test, still far above the rules.
+- **It invents quotes:** 29% of its quotes are not in the posting, against 3.5% for the rules. A small model trained
+  on 400 examples copies the shape of an answer better than its content.
+- **Training matters:** the untrained base model ignores the answer format (it writes `"6+ years"` as plain text), so
+  nothing it writes can be scored.
+- **Decision:** the dashboard keeps rules v2. The student would have to beat rules v2 on false-drop without losing
+  macro F1 before it replaces them.
+- **What would most likely help, in order:** more and checked training labels (the plan's teacher step was about
+  5,000, not 400); a larger base model (1.5B); training on the full posting instead of the cut lines; and letting
+  the model abstain field by field.
+- **The first Kaggle run (2026-12-23) is void.** Kaggle unpacked the bundle's compressed posting texts on upload, and
+  the lookup silently returned empty text, so that model saw only job titles. The lookup was fixed, and training and
+  prediction now stop if texts are missing.
 
 ## Ranking (which jobs fit a resume best)
 
@@ -168,7 +186,7 @@ appears in many postings. Keyword rankers reward words in a college's name; that
 
 ## What this is not
 
-- Not a claim that the model beats the rules yet. The student result is pending, and all labels are unchecked.
+- Not a claim that a learned model beats the rules. The trained student does not, and all labels are unchecked.
 - Not an Indian campus-placement benchmark. The data does not support one (kill test).
 - Not a ranking or fairness result that generalises: two resumes, one ranker for fairness.
 
@@ -178,7 +196,6 @@ appears in many postings. Keyword rankers reward words in a college's name; that
 |---|---|---|
 | Check the 300 test labels (gold) | You, about 3 to 4 hours | `python3 -m eval.review`, open `output/review/review_test.html`, Export, then `python3 -m eval.apply_review <file>` |
 | Agreement score | A classmate, 50 postings, about 45 minutes | `python3 -m eval.review --double --blind`, then `python3 -m eval.agreement` |
-| Student model | Kaggle, about 45 minutes | below |
 | Fresher-heavy ranking test | 8 to 10 student resumes | `python3 -m experiments.ranking pool ...` |
 | Survival result | 30+ days of daily runs | automatic (Sundays) |
 

@@ -62,17 +62,20 @@ def field_f1(runs):
 
 def drop_vs_miss(runs):
     fig, ax = plt.subplots(figsize=(6.4, 4.4), dpi=160)
-    xmax = max(r["miss_rate"] for r in runs.values())
+    place = {"regex": (60, 30, "left"), "rules_v2": (40, 75, "left"), "student": (12, 0, "left"),
+             "base_zeroshot": (-12, 14, "right")}
     for m, r in runs.items():
         x, y = r["miss_rate"], r["false_drop_rate"]
-        left = x < xmax
+        dx, dy, ha = place.get(m, (12, 0, "left"))
         lo, hi = r.get("false_drop_ci95") or [y, y]
         ax.errorbar([x], [y], yerr=[[y - lo], [hi - y]], fmt="o", color=COLOR[m], markersize=9,
                     markeredgecolor="white", markeredgewidth=2, elinewidth=1.2, capsize=3)
-        ax.annotate(f"{NAMES[m]}\n{y:.0%} hidden, {x:.0%} missed", (x, y), xytext=(-12 if left else 12, 0), textcoords="offset points",
-                    ha="right" if left else "left", va="center", color=TEXT, fontsize=8.5)
+        ax.annotate(f"{NAMES[m]}\n{y:.0%} hidden, {x:.0%} missed", (x, y), xytext=(dx, dy), textcoords="offset points",
+                    ha=ha, va="center", color=TEXT, fontsize=8.5,
+                    arrowprops=dict(arrowstyle="-", color=MUTED, linewidth=0.8, shrinkA=2, shrinkB=6)
+                    if abs(dx) > 20 else None)
     ax.set_xlim(0, max(0.5, max(r["miss_rate"] for r in runs.values()) + 0.15))
-    ax.set_ylim(0, 0.5)
+    ax.set_ylim(0, max(0.5, max(r["false_drop_rate"] for r in runs.values()) + 0.15))
     ax.xaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1))
     ax.yaxis.set_major_formatter(matplotlib.ticker.PercentFormatter(1))
     ax.set_xlabel("Ineligible jobs let through (miss rate)", color=MUTED, fontsize=9)
@@ -90,7 +93,7 @@ def drop_vs_miss(runs):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     runs = latest_runs()
-    field_f1(runs)
+    field_f1({m: r for m, r in runs.items() if r.get("macro_f1_benchmarked")})
     drop_vs_miss(runs)
     print("wrote", ", ".join(str(p.relative_to(ROOT.parent)) for p in sorted(OUT.glob("*.png"))), "for", ", ".join(runs))
 

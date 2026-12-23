@@ -1,0 +1,6 @@
+Gold: 300 postings (all labels), split test
+model                        false-drop   miss  macro F1  ground
+base_zeroshot                     0.000  1.000     0.000   0.000
+regex                             0.119  0.302     0.235   0.966
+rules_v2                          0.143  0.205     0.619   0.965
+student                           0.738  0.085     0.289   0.706
