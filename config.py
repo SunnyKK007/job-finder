@@ -42,8 +42,9 @@ BOARDS = {
         "alan", "doctolib", "sierra", "pennylane", "marshmallow", "qonto", "wayve", "parloa", "enpal", "faculty",
         "owkin", "iambic-therapeutics", "cradlebio", "latentlabs", "basecamp-research", "relationrx", "lindus",
     ],
-    "smartrecruiters": ["swiggy", "freshworks", "ixigo", "mindtickle", "BoschGroup", "NielsenIQ", "deliveryhero",
-                        "Experian", "grab", "genomicsengland"],
+    # "id@in" reads only India postings: Bosch alone has about 600 there, mostly engineering roles.
+    "smartrecruiters": ["swiggy", "freshworks", "ixigo", "mindtickle", "BoschGroup@in", "NielsenIQ", "deliveryhero",
+                        "Experian", "grab", "genomicsengland", "Continental@in", "AveryDennison@in", "AbbVie@in"],
     "workable": ["mercari", "sakana-ai", "smartnews", "paidy", "lunit"],
     "gem": ["promptql"],
     # Workday: (tenant, wd number, site, display name). Searched by keyword, see WORKDAY_SEARCHES.
@@ -113,7 +114,7 @@ COMPANY_NAMES = {
     "getyourguide": "GetYourGuide", "hellofresh": "HelloFresh", "openai": "OpenAI", "deepl": "DeepL",
     "inmobi": "InMobi", "observeai": "Observe.AI", "highradius": "HighRadius", "fampay": "FamPay",
     "pocketfm": "Pocket FM", "spotdraft": "SpotDraft", "sakana-ai": "Sakana AI",
-    "smartnews": "SmartNews", "promptql": "PromptQL", "ixigo": "ixigo", "swiggy": "Swiggy",
+    "smartnews": "SmartNews", "AveryDennison": "Avery Dennison", "BoschGroup": "Bosch", "AbbVie": "AbbVie", "Continental": "Continental", "promptql": "PromptQL", "ixigo": "ixigo", "swiggy": "Swiggy",
     "freshworks": "Freshworks", "mercari": "Mercari", "paidy": "Paidy", "mindtickle": "MindTickle",
     "doordashusa": "DoorDash", "isomorphiclabs": "Isomorphic Labs",
     "recursionpharmaceuticals": "Recursion", "altoslabs": "Altos Labs", "flohealth": "Flo Health",

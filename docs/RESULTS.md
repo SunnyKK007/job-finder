@@ -313,6 +313,21 @@ tier 3, 13% of top 20 change; BM25 -0.023 SD). Results: `experiments/fairness_re
 - Not an Indian campus-placement benchmark. The data does not support one (kill test).
 - Not a ranking or fairness result that generalises: two resumes, one ranker for fairness.
 
+## Product changes (23 Dec 2026)
+
+Changes to the daily dashboard, driven by the simulated-student feedback and the improvements research.
+
+| Change | What it does | Result on the 23 Dec run |
+|---|---|---|
+| Resume fit with `hybrid_blind` | Ranks each day's jobs against the resume with name, email, GitHub and college removed first, so college prestige cannot move a job up or down | Applied to both resumes; each card says "better than X% of today's jobs for this resume" |
+| Stretch for 1 to 3 years | Jobs asking 1 to 3 years are shown as "Stretch, apply with a referral" instead of hidden, because the filter simulation showed most wrongly hidden jobs were of this kind | 214 stretch jobs shown |
+| Duplicate merging | Merges postings with the same company and core title (location suffix removed), the same requisition id, or the same text (300+ characters); one card says "Same role in N locations" | 86 copies merged, 29 multi-location cards |
+| India SmartRecruiters entries | Bosch, Continental, Avery Dennison and AbbVie India; every role kept in history, only fitting roles shown | Bosch India: 580 roles in history |
+
+Limits:
+- Postings from different sources for the same role are merged only when they share a requisition id or identical text, so a few cross-source duplicates remain.
+- A PSU/GATE list for core branches was skipped: it does not apply to this resume's personal dashboard. It is listed as future work for other users.
+
 ## What is left, and who does it
 
 | Item | Needs | How |

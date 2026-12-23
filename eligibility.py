@@ -7,6 +7,7 @@ senior wording, and positive fresher evidence. finder.py turns this into a group
 import re
 
 GRAD_YEAR = 2027
+STRETCH_MAX_YEARS = 3  # postings asking 2 or 3 years are shown as stretch, 4+ are dropped
 
 WORD_NUM = {w: str(i) for i, w in enumerate(
     "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen".split())}
@@ -261,10 +262,13 @@ def verdict(a, title):
     if a["grad_ok"] is False:
         return "drop", f"Graduation window excludes {GRAD_YEAR}"
     lo, hi = a["req_min"], a["req_max"]
-    if lo is not None and lo >= 2:
+    if lo is not None and lo > STRETCH_MAX_YEARS:
         return "drop", f"Asks {lo}+ years"
+    if lo is not None and lo >= 2:  # freshers do apply to these (simulated students and a human spot-check both did)
+        span = f"{lo}-{hi}" if hi and hi > lo else f"{lo}+"
+        return "stretch", f"Stretch: asks {span} years"
     if lo == 1 and hi is not None and hi >= 3:
-        return "drop", f"Asks {lo}-{hi} years (mid-level)"
+        return "stretch", f"Stretch: asks {lo}-{hi} years"
     if a["pref_min"] is not None and a["pref_min"] >= 3:
         return "drop", f"Prefers {a['pref_min']}+ years"
     strong_senior = [s for s in a["senior"] if re.search(r"senior|seasoned|extensive|track record|solid|significant|several|"
@@ -272,7 +276,7 @@ def verdict(a, title):
     if a["fresher"]:
         if lo == 1:
             counts = any(re.search(r"intern|project", f) for f in a["fresher"])
-            return ("fresher", "Asks 1 year, internships count") if counts else ("stretch", "Asks 1 year")
+            return ("fresher", "Asks 1 year, internships count") if counts else ("stretch", "Stretch: asks 1 year")
         return "fresher", "Open to freshers: " + a["fresher"][0]
     if strong_senior:
         return "drop", f"Senior wording: \"{strong_senior[0]}\""

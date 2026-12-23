@@ -136,3 +136,31 @@ def test_any_years_and_master_production_are_not_requirements():
     t = "Applicant must have a bachelor's degree with any years of experience, or an associate's degree with 4 years of relevant experience, or a high school diploma and 6 years of relevant experience."
     assert E.assess("Associate", t)["req_min"] is None
     assert E.advanced_degree_required("You will own the Master Production Schedule. Bachelor's degree in Mechanical engineering.") is None
+
+
+def test_two_or_three_years_is_stretch_not_dropped():
+    import eligibility as E
+    v = lambda t: E.verdict(E.assess("Data Analyst", t), "Data Analyst")
+    assert v("We need 2+ years of Python experience.") == ("stretch", "Stretch: asks 2+ years")
+    assert v("Requires 1-3 years of experience in data analysis.")[0] == "stretch"
+    assert v("Minimum 5 years of experience.")[0] == "drop"
+
+
+def test_resume_fit_percentiles_and_score_swap(monkeypatch):
+    import resume_fit
+    import rank
+    assert resume_fit.percentiles([0.2, 0.9, 0.5]) == [0.0, 1.0, 0.5]
+    jobs = [{"resume": "x.txt", "title": "A", "text": "", "score": 50, "skill_pts": 10, "why": ["t"]}]
+    monkeypatch.setattr(resume_fit, "resume_text", lambda name: "NAME\nPython SQL")
+    monkeypatch.setattr(rank, "hybrid_blind_scores", lambda q, d: [1.0])
+    resume_fit.apply(jobs)
+    assert jobs[0]["fit_pct"] == 0 and jobs[0]["score"] == 40 and jobs[0]["why"][1].startswith("Resume fit")
+
+
+def test_title_core_drops_location_tails_only():
+    import finder as F
+    a = F.title_core("R&D Graduate programme – Data Sciences & AI – US - Cambridge, MA", "US - Cambridge Kendall SQ - MA")
+    b = F.title_core("R&D Graduate programme – Data Sciences & AI – US - Gaithersburg, MD", "US - Gaithersburg - MD")
+    assert a == b == "R&D Graduate programme - Data Sciences & AI"
+    assert F.title_core("Associate - Data Science - AI", "Pune") == "Associate - Data Science - AI"
+    assert F.REQ_ID.search("Data-Sciences---AI---US---Cambridge--MA_R-265958").group(1) == "R-265958"

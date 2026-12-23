@@ -25,7 +25,7 @@
   <select id="region"><option value="">All regions</option></select>
   <select id="status"><option value="">Any status</option><option value="__due">Follow-up due</option></select>
   <select id="min"><option value="0">Any score</option><option value="30" selected>Score 30+</option><option value="40">Score 40+</option><option value="55">Score 55+</option></select>
-  <select id="group"><option value="">All fresher-open roles</option><option value="fresher">Confirmed for freshers</option><option value="likely">Likely (entry title, no years asked)</option><option value="stretch">Stretch (asks 1 year)</option></select>
+  <select id="group"><option value="">All fresher-open roles</option><option value="fresher">Confirmed for freshers</option><option value="likely">Likely (entry title, no years asked)</option><option value="stretch">Stretch (asks 1 to 3 years)</option></select>
   <label class="chk"><input type="checkbox" id="onlyBig"> Big companies only</label>
   <label class="chk"><input type="checkbox" id="onlyNew"> New only</label>
   <label class="chk"><input type="checkbox" id="hideSkip" checked> Hide skipped</label>
@@ -79,7 +79,7 @@ function stats(){
   const c = s => jobs.filter(j => status(j) === s).length;
   const items = [
     ["New since last run", jobs.filter(j => j.new).length], ["Score 55+", jobs.filter(j => j.score >= 55).length],
-    ["Confirmed for freshers", jobs.filter(j => j.group === "fresher").length], ["Likely open", jobs.filter(j => j.group === "likely").length], ["Stretch (1 yr)", jobs.filter(j => j.group === "stretch").length],
+    ["Confirmed for freshers", jobs.filter(j => j.group === "fresher").length], ["Likely open", jobs.filter(j => j.group === "likely").length], ["Stretch (1-3 yrs)", jobs.filter(j => j.group === "stretch").length],
     ["Big companies", jobs.filter(j => j.big).length],
     ["Follow-ups due", jobs.filter(due).length, "alert"], ["Referral asked", c("Referral asked")],
     ["Applied", c("Applied") + c("Followed up")], ["Interviews", c("Interview")], ["Offers", c("Offer")]
@@ -114,7 +114,7 @@ function card(j){
     j.new ? `<span class="chip new">New</span>` : "",
     j.big ? `<span class="chip good">Big company</span>` : "",
     j.ctc ? `<span class="chip good">About ${esc(j.ctc)} (converted)</span>` : `<span class="chip">Pay not listed</span>`,
-    j.group === "fresher" ? `<span class="chip good">${esc(j.fit || "Open to freshers")}</span>` : j.group === "likely" ? `<span class="chip">Likely open: no years asked</span>` : `<span class="chip warn">Stretch: ${esc(j.fit || "asks 1 year")}</span>`,
+    j.group === "fresher" ? `<span class="chip good">${esc(j.fit || "Open to freshers")}</span>` : j.group === "likely" ? `<span class="chip">Likely open: no years asked</span>` : `<span class="chip warn">${esc((j.fit || "").startsWith("Stretch") ? j.fit : "Stretch: " + (j.fit || "asks 1 year"))}</span>`,
     `<span class="chip accent">${esc(j.track)}</span>`,
     ...j.regions.map(x => `<span class="chip">${esc(x)}</span>`),
     j.remote ? `<span class="chip">Remote</span>` : "",
@@ -134,7 +134,7 @@ function card(j){
     <div class="score" style="--p:${j.score};--ring:${color(j.score)}"><i>${j.score}</i></div>
     <div>
       <div class="t"><a href="${esc(safeUrl(j.url))}" target="_blank" rel="noopener noreferrer">${esc(j.title)}</a></div>
-      <div class="co">${esc(j.company)} · ${esc(j.location)}</div>
+      <div class="co">${esc(j.company)} · ${j.n_locations > 1 ? `Same role in ${j.n_locations} locations: ` : ""}${esc(j.location)}</div>
       <div class="chips">${chips}</div>
       ${j.trust ? `<div class="trust">${esc(j.trust)}</div>` : ""}
       ${(j.reqs || []).length ? `<ul class="reqs">${j.reqs.map(q => `<li class="req ${q.verdict}" title="${esc(q.quote)}"><b>${esc(q.label)}</b> ${esc(q.value)}${q.strictness === "preferred" ? " <small>preferred</small>" : ""}${q.quote ? `<q>${esc(q.quote)}</q>` : ""}</li>`).join("")}</ul>` : ""}

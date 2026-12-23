@@ -158,12 +158,16 @@ def from_ashby(slug):
                    source="Ashby", pay=(j.get("compensation") or {}).get("compensationTierSummary", ""))
 
 
-def from_smartrecruiters(slug):
-    src = f"smartrecruiters:{slug}"
+def from_smartrecruiters(entry):
+    """entry is a company id, or "id@cc" to read only that country's postings (for example BoschGroup@in)."""
+    slug, _, country = entry.partition("@")
+    src = f"smartrecruiters:{entry}"
     offset, rows = 0, []
     while True:
-        d = http("GET", f"https://api.smartrecruiters.com/v1/companies/{slug}/postings", src,
-                 params={"limit": 100, "offset": offset})
+        params = {"limit": 100, "offset": offset}
+        if country:
+            params["country"] = country
+        d = http("GET", f"https://api.smartrecruiters.com/v1/companies/{slug}/postings", src, params=params)
         if not d:
             break
         rows += d.get("content", [])
@@ -172,7 +176,10 @@ def from_smartrecruiters(slug):
             break
     note(src, scanned=len(rows))
     for j in rows:
-        if not title_ok(j.get("name", "")) or re.search(r"\btest\b", j.get("name", "").lower()):
+        if re.search(r"\btest\b", j.get("name", "").lower()):
+            continue
+        fits = title_ok(j.get("name", ""))
+        if not fits and not country:  # country-filtered (India) entries keep every role for the history
             continue
         det = http("GET", f"https://api.smartrecruiters.com/v1/companies/{slug}/postings/{j['id']}", src) or {}
         sections = (det.get("jobAd") or {}).get("sections") or {}
@@ -181,7 +188,7 @@ def from_smartrecruiters(slug):
         yield dict(company=name(slug), title=j["name"], location=loc.get("fullLocation", ""),
                    countries=[(loc.get("country") or "").upper()], remote=bool(loc.get("remote")),
                    url=det.get("postingUrl") or f"https://jobs.smartrecruiters.com/{slug}/{j['id']}",
-                   text=text, posted=j.get("releasedDate", ""), source="SmartRecruiters")
+                   text=text, posted=j.get("releasedDate", ""), source="SmartRecruiters", history_only=not fits)
 
 
 def from_workable(slug):
@@ -512,10 +519,12 @@ def score(job, strong_title, text_l):
         why.append("Entry-level title, no experience asked: likely open to freshers")
     else:
         s -= 10
-        why.append(f"Stretch: {job['fit'].lower()}. Apply with a referral")
+        fit = job["fit"] if job["fit"].startswith("Stretch") else f"Stretch: {job['fit'].lower()}"
+        why.append(f"{fit}. Apply with a referral")
 
     hits = [k for k in C.SKILLS if re.search(r"\b(" + k + r")\b", text_l)]
-    s += min(30, sum(C.SKILLS[k] for k in hits))
+    job["skill_pts"] = min(30, sum(C.SKILLS[k] for k in hits))  # replaced by resume fit when a resume is found
+    s += job["skill_pts"]
     job["skills"] = [skill_label(k) for k in hits]
     if hits:
         why.append("Skills match: " + ", ".join(job["skills"][:6]))
@@ -556,6 +565,28 @@ def score(job, strong_title, text_l):
     return max(0, min(100, s)), why
 
 
+LOC_WORDS = re.compile(r"\b(us|usa|uk|india|remote|hybrid|onsite|on-site|emea|apac|europe|germany|france|spain|"
+                       r"sweden|poland|ireland|canada|japan|singapore|netherlands|switzerland|belgium)\b", re.I)
+
+
+def title_core(title, location):
+    """The title without trailing location parts, so "Graduate - Data & AI - US - Cambridge, MA" and the same role
+    in Gothenburg share a key. A dash-separated tail is dropped when its words are place words or appear in the
+    posting's location."""
+    loc = set(re.findall(r"[a-z]{2,}", (location or "").lower()))
+    parts = re.split(r"\s+[-–|]\s+", title)
+    while len(parts) > 1:
+        words = re.findall(r"[a-z]{2,}", parts[-1].lower())
+        if words and all(w in loc or LOC_WORDS.fullmatch(w) for w in words):
+            parts.pop()
+        else:
+            break
+    return " - ".join(parts)
+
+
+REQ_ID = re.compile(r"(?:^|[^a-z0-9])((?:r|jr|req)[-_]?\d{5,})(?:$|[^0-9])", re.I)
+
+
 def norm(s):
     s = re.sub(r"\b(inc|llc|ltd|gmbh|bv|b\.v|se|ag|plc|pvt|private|limited|technologies|co)\b\.?", "", s.lower())
     return re.sub(r"[^a-z0-9]+", "", s)
@@ -565,7 +596,7 @@ DROPPED, DROP_LOG = Counter(), []
 
 
 def process(raw):
-    jobs, by_key, seen_urls = [], {}, set()
+    jobs, by_key, by_text, by_req, seen_urls = [], {}, {}, {}, set()
     for j in raw:
         if not j.get("url") or not re.match(r"^https?://", j["url"]) or j["url"] in seen_urls:
             continue
@@ -604,11 +635,23 @@ def process(raw):
             continue
         jp = j.pop("japanese", None) or (japanese_needed(text_l) if "Japan" in regions else None)
 
-        key = norm(j["company"]) + "|" + norm(title)
+        key = norm(j["company"]) + "|" + norm(title_core(title, j["location"]))
+        req = REQ_ID.search(j["url"].rsplit("/", 1)[-1])
+        rkey = norm(j["company"]) + "|req|" + req.group(1).lower().replace("-", "").replace("_", "") if req else None
+        if key not in by_key and rkey in by_req:  # same requisition number from another source
+            key = by_req[rkey]
+        tkey = norm(j["company"]) + "|" + str(hash(re.sub(r"\W+", " ", j["text"].lower())[:3000]))
+        if len(j["text"]) < 300:  # short or missing texts would collide across different roles
+            tkey = None
+        if key not in by_key and tkey in by_text:  # same text under a slightly different title: same role
+            key = by_text[tkey]
         if key in by_key:  # same role from another source or city: merge locations
             first = by_key[key]
-            if j["location"] and j["location"] not in first["location"]:
+            first["copies"] = first.get("copies", 1) + 1
+            city = re.split(r"[,(]", j["location"] or "")[0].strip().lower()
+            if city and city not in first["location"].lower():  # "London, UK" and "London, United Kingdom" are one place
                 first["location"] += " / " + j["location"]
+                first["n_locations"] = first.get("n_locations", 1) + 1
             first["regions"] = sorted(set(first["regions"]) | set(regions))
             continue
 
@@ -626,6 +669,10 @@ def process(raw):
             j["reqs"] = []
         j["id"] = re.sub(r"\W+", "", j["url"])[-48:]
         by_key[key] = j
+        if tkey:
+            by_text.setdefault(tkey, key)
+        if rkey:
+            by_req.setdefault(rkey, key)
         jobs.append(j)
     jobs.sort(key=lambda x: -x["score"])
     return jobs
@@ -695,6 +742,14 @@ def main():
             j["trust"] = trust.card_line(f) if f else ""
     except Exception as e:
         print(f"  Trust facts skipped: {type(e).__name__}: {e}")
+    if getattr(C, "RESUME_FIT", True):
+        try:
+            import resume_fit
+            used = resume_fit.apply(jobs)
+            jobs.sort(key=lambda x: -x["score"])
+            print(f"  Ranked by resume fit (hybrid_blind) for: {', '.join(used) or 'no resume file found, kept skill points'}")
+        except Exception as e:
+            print(f"  Resume fit skipped, kept skill points: {type(e).__name__}: {e}")
     print(f"  {len(jobs)} open to a fresher ({sum(j['group'] == 'fresher' for j in jobs)} confirmed, "
           f"{sum(j['group'] == 'likely' for j in jobs)} likely, {sum(j['group'] == 'stretch' for j in jobs)} stretch)")
     print("  Dropped as not for freshers: " + ", ".join(f"{k} {v}" for k, v in DROPPED.most_common(8)))
