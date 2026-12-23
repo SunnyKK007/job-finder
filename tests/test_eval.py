@@ -92,3 +92,32 @@ def test_up_to_years_is_a_ceiling():
     asks = E.experience_asks("Requirements: an internship, a thesis project or up to around 1 year of full-time work.")
     assert asks and asks[0][:2] == (0, 1)
     assert E.experience_asks("Requirements: at least 3 years of experience in Python.")[0][:2] == (3, None)
+
+
+def test_rules_v2_reads_fields_v1_missed():
+    from eval.baseline_rules_v2 import predict
+    text = ("Requirements: Bachelor's degree in Computer Science, Statistics or a related field, or equivalent practical "
+            "experience. Fluency in German is required. This role is based in Berlin. "
+            "You must have the right to work in Germany; we are unable to provide visa sponsorship.")
+    F = predict("Data Analyst", text)["fields"]
+    assert F["degree_level"]["value"] == ["bachelor"]
+    assert {"computer science", "statistics", "relevant"} <= set(F["degree_field"]["value"])
+    assert F["equivalent_experience_ok"]["value"] is True
+    assert F["language"]["value"] == ["german"]
+    assert F["location"]["value"]["countries"] == ["DE"]
+    assert F["work_authorization"]["value"] == {"country": "DE", "sponsorship": False}
+
+
+def test_rules_v2_office_city_is_not_a_requirement():
+    from eval.baseline_rules_v2 import predict
+    F = predict("Engineer", "Our office is in San Francisco. You will build APIs.")["fields"]
+    assert F["location"]["value"]["countries"] == ["US"] and F["location"]["strictness"] == "preferred"
+    F = predict("Engineer", "Candidates must be based in San Francisco.")["fields"]
+    assert F["location"]["strictness"] == "required"
+
+
+def test_rules_v2_ignores_non_degree_master_and_promotion():
+    from eval.baseline_rules_v2 import predict
+    F = predict("PM", "You will master our tools and own Master Data. As part of the hiring and promotion process we "
+                      "use tooling.")["fields"]
+    assert not F.get("degree_level")

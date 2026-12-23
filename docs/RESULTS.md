@@ -60,8 +60,49 @@ These rules mostly appear in once-a-year campus drive notices, which are not on 
 
 Reading: the regex rules are good at the one thing they were written for (years) and decent at language. They do not
 extract location, degree field or work authorization at all. Its low false-drop rate partly comes from that: it
-cannot hide a job for a reason it never reads. That gap is what the learned model has to close without raising the
-false-drop rate.
+cannot hide a job for a reason it never reads. Rules v2 below closes most of that gap by hand.
+
+### Baseline 2: rules v2 (test, 300 postings)
+
+`eval/baseline_rules_v2.py` keeps the v1 rules and adds hand-written rules for degree level, degree subject,
+equivalent experience, language, location, work authorization and graduation window.
+
+- **Tuned only on dev and train** (500 postings). The test split was scored twice:
+  - **v2.0** wrongly hid 40% of eligible test jobs.
+  - **v2.1** fixed the cause, which was found on train, not test: an office city or a pay-range sentence ("this
+    position within the United States") was read as a location rule. Location now counts as a requirement only
+    when the posting says so ("must be based in", "must reside in"); otherwise it is shown as preferred.
+  - No change was made after the v2.1 test score.
+
+| Metric | Regex v1 | Rules v2.1 |
+|---|---|---|
+| False-drop rate (eligible jobs hidden) | 0.119 (CI 0.040 to 0.191) | **0.143** (CI 0.067 to 0.222) |
+| Miss rate (ineligible jobs let through) | 0.302 | **0.205** |
+| Macro F1, benchmarked fields | 0.235 | **0.619** |
+| Grounding precision | 0.966 | 0.965 |
+
+| Field | Regex v1 | Rules v2.1 |
+|---|---|---|
+| Years of experience | 0.894 | 0.894 |
+| Location | 0.000 | 0.515 |
+| Degree level | 0.093 | 0.759 |
+| Degree subject | 0.000 | 0.186 |
+| Equivalent experience accepted | 0.000 | 0.781 |
+| Language | 0.658 | 0.736 |
+| Work authorization | 0.000 | 0.462 |
+
+![Per-field F1](figures/field_f1.png)
+
+![False-drop versus miss rate](figures/drop_vs_miss.png)
+
+**Reading.**
+- Rules v2 reads far more of each posting and lets through a third fewer ineligible jobs.
+- It hides about the same share of eligible jobs: 6 of 42 versus 5 of 42, with overlapping intervals. So it is
+  better at extraction, not yet safer at hiding.
+- Degree subject stays weak (0.19), because exact subject lists are hard to match with rules. That is the clearest
+  case for a learned model.
+- **The bar the student has to clear is now rules v2, not regex v1.**
+- The dashboard's requirement cards use rules v2. Cards only display requirements; they never hide a job.
 
 ### Learned model (student): waiting on a cloud GPU run
 
@@ -146,4 +187,7 @@ appears in many postings. Keyword rankers reward words in a college's name; that
    !cp -r /kaggle/input/*/* . ; [ -f student_bundle.zip ] && unzip -q -o student_bundle.zip ; sh student/run_cloud.sh
    ```
 4. Download `results.zip` from the Output panel, then here: `python3 -m student.import_results ~/Downloads/results.zip`
-   and `python3 -m eval.harness --gold eval/goldset/silver_labels.jsonl`.
+   and `python3 -m eval.harness --gold eval/goldset/silver_labels.jsonl`, then `python3 -m eval.charts` to add the
+   student and the untuned base model to both charts.
+5. Switch the cards' extractor to the student only if its false-drop rate is no worse than rules v2 and its macro F1
+   is higher.

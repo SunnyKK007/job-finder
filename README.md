@@ -82,6 +82,8 @@ learned model, and what is still open: **[docs/RESULTS.md](docs/RESULTS.md)**.
 |---|---|
 | Check AI labels (they count only after a person checks them) | `python3 -m eval.review`, open `output/review/review_test.html` |
 | Score every model | `python3 -m eval.harness --gold eval/goldset/silver_labels.jsonl` |
+| Re-run a rules baseline on a split | `python3 -m eval.run_baseline test rules_v2` |
+| Redraw the results charts | `python3 -m eval.charts` |
 | Check a WhatsApp / Telegram job message for scam signs | `python3 pastecheck.py "<message>"` |
 | Health of sources and data | `python3 monitor.py`, open `output/monitor.html` |
 | Dataset release (links and labels, no posting text) | `python3 -m eval.release` |

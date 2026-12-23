@@ -12,7 +12,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 FILES = ["snapshot.py", "eval/__init__.py", "eval/schema.py", "eval/rules.py", "eval/metrics.py", "eval/harness.py",
          "eval/calibrate.py", "eval/reference_profile.json", "eval/goldset/manifest.json",
-         "eval/goldset/silver_labels.jsonl", "eval/goldset/teacher_train.jsonl", "eval/predictions/regex.jsonl",
+         "eval/goldset/silver_labels.jsonl", "eval/goldset/teacher_train.jsonl", "eval/predictions/regex.jsonl", "eval/predictions/rules_v2.jsonl",
          "student/__init__.py", "student/common.py", "student/train.py", "student/predict.py", "student/threshold.py",
          "student/run_cloud.sh"]
 

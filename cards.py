@@ -1,20 +1,20 @@
 """Requirement cards: each requirement a posting states, with its verdict for the user's profile and the quoted line.
 
-The extractor is pluggable: the regex baseline today, the distilled student model once it beats the baseline on the
-frozen test set (see eval/harness.py).
+The extractor is pluggable: rules v2 today (eval/baseline_rules_v2.py), the distilled student model once it beats
+the rules on the frozen test set (see docs/RESULTS.md). Cards only display requirements; they never hide a job.
 """
 import re
 import json
 from pathlib import Path
 
-from eval.baseline_regex import predict as regex_predict
+from eval.baseline_rules_v2 import predict as rules_predict
 from eval.rules import judge
 
 ROOT = Path(__file__).parent
 LABELS = {"years_experience": "Experience", "degree_level": "Degree level", "degree_field": "Degree subject",
           "graduation_window": "Graduation year", "language": "Language", "location": "Location",
           "work_authorization": "Work permit", "cgpa_min": "CGPA / percentage", "batch_years": "Batch",
-          "backlogs_allowed": "Backlogs", "bond": "Service bond"}
+          "backlogs_allowed": "Backlogs", "bond": "Service bond", "equivalent_experience_ok": "Experience instead of degree"}
 
 
 def load_profile():
@@ -33,12 +33,28 @@ def describe(field, v):
         return f"{v.get('months')} months"
     if field == "graduation_window":
         return f"{v.get('from') or 'up to'}{'-' if v.get('from') else ' '}{v.get('to') or ''}".strip()
+    if field == "location":
+        where = ", ".join(v.get("countries") or [])
+        return "Remote" + (f" ({where})" if where else "") if v.get("remote") else where or "Not stated"
+    if field == "work_authorization":
+        c = v.get("country") or "the job's country"
+        s = {True: ", visa sponsorship offered", False: ", no visa sponsorship"}.get(v.get("sponsorship"), "")
+        return f"Right to work in {c}{s}"
+    if field == "equivalent_experience_ok":
+        return "Accepted" if v else "Not accepted"
+    if field == "degree_field":
+        names = [str(x).title() for x in v if x not in ("relevant", "any")]
+        if "any" in v:
+            return "Any subject"
+        return (", ".join(names) + (" or a related field" if "relevant" in v else "")) if names else "A related field"
+    if isinstance(v, dict) and "any" in v:
+        return " or ".join(str(x).title() for x in v["any"])
     if isinstance(v, list):
         return ", ".join(str(x).title() for x in v)
     return str(v)
 
 
-def requirements(title, text, profile=None, extractor=regex_predict):
+def requirements(title, text, profile=None, extractor=rules_predict):
     profile = profile or load_profile()
     label = extractor(title, text)
     verdicts = judge(label, profile)["fields"]
