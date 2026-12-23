@@ -5,6 +5,13 @@ import re
 from eval.schema import FIELDS
 
 BASE_MODEL = "Qwen/Qwen2.5-0.5B-Instruct"
+
+
+def base_path():
+    """The local copy of the base model when it is cached, so training and prediction never need the network."""
+    from pathlib import Path
+    snaps = sorted((Path.home() / ".cache/huggingface/hub/models--Qwen--Qwen2.5-0.5B-Instruct/snapshots").glob("*/"))
+    return str(snaps[-1]) if snaps else BASE_MODEL
 MAX_CHARS = 5000
 SYSTEM = ("You extract job eligibility requirements. Reply with one JSON object whose keys are only the stated "
           "requirements among: " + ", ".join(FIELDS) + ". Each value is {\"value\": ..., \"strictness\": \"required\" or "

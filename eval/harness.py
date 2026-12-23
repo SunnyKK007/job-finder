@@ -95,7 +95,7 @@ def main():
     print(f"Gold: {len(gold)} postings ({'verified only' if args.verified_only else 'all labels'}), split {args.split}")
     print(f"{'model':28} {'false-drop':>10} {'miss':>6} {'macro F1':>9} {'ground':>7}")
     for p in sorted((ROOT / "predictions").glob("*.jsonl")):
-        if p.stem.endswith(("_dev", "_train")):
+        if p.stem.endswith(("_dev", "_train", ".raw")):
             continue
         pred = read_jsonl(p)
         row = evaluate(gold, pred, profile, texts)

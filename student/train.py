@@ -11,7 +11,7 @@ from pathlib import Path
 import torch
 
 import snapshot
-from student.common import BASE_MODEL, prompt_messages, target_json
+from student.common import BASE_MODEL, base_path, prompt_messages, target_json
 
 
 def examples(labels_path, manifest, tok=None):
@@ -65,8 +65,8 @@ def main():
     dev = "mps" if torch.backends.mps.is_available() else "cpu"
     out = Path(args.out)
     state_path = out / "train_state.pt"
-    tok = AutoTokenizer.from_pretrained(BASE_MODEL)
-    base = AutoModelForCausalLM.from_pretrained(BASE_MODEL, torch_dtype=torch.float32)  # bf16 on MPS gave NaN gradients
+    tok = AutoTokenizer.from_pretrained(base_path())
+    base = AutoModelForCausalLM.from_pretrained(base_path(), torch_dtype=torch.float32)  # bf16 on MPS gave NaN gradients
     base.gradient_checkpointing_enable()
     base.enable_input_require_grads()
     resume = state_path.exists() and not args.limit
@@ -97,9 +97,10 @@ def main():
         _, i = order[st["pos"]]
         ids, labels = data[i]
         st["pos"] += 1
-        x = torch.tensor([ids], device=dev)
-        y = torch.tensor([labels], device=dev)
+        x = y = None
         try:
+            x = torch.tensor([ids], device=dev)
+            y = torch.tensor([labels], device=dev)
             # Project only the answer positions through the 151k-token output layer: the full logits do not fit in 8 GB.
             hidden = inner.model(input_ids=x).last_hidden_state[0]
             ans = (y[0] != -100).nonzero().squeeze(-1)
