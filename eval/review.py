@@ -2,6 +2,7 @@
 
     python3 -m eval.review                 # test split, writes output/review/review_test.html
     python3 -m eval.review --split dev
+    python3 -m eval.review --sample 60       # a fixed random sample of 60, to audit the AI labels
     python3 -m eval.review --blind --double   # the 50 double-label postings with no AI labels shown, for a classmate
 Open the HTML file in a browser (it works offline and sends nothing anywhere). Each posting shows the text with every
 quoted span highlighted and one row per stated field. Mark each field correct, fix it by editing the JSON, or delete it.
@@ -88,12 +89,16 @@ def main():
     ap.add_argument("--labels", default="eval/goldset/silver_labels.jsonl")
     ap.add_argument("--blind", action="store_true", help="hide AI labels (independent second annotator)")
     ap.add_argument("--double", action="store_true", help="only the 50 double-label postings")
+    ap.add_argument("--sample", type=int, default=0, help="a fixed random sample of N postings (seed 2027), for an audit")
     args = ap.parse_args()
     manifest = json.loads((ROOT / "eval/goldset/manifest.json").read_text())
     rows = manifest[args.split]
     if args.double:
         keep = set(manifest["double_ids"])
         rows = [r for r in rows if r["id"] in keep]
+    if args.sample:
+        import random
+        rows = random.Random(2027).sample(rows, min(args.sample, len(rows)))
     silver = {}
     for line in (ROOT / args.labels).read_text().splitlines():
         if line.strip():
@@ -106,7 +111,7 @@ def main():
         data.append({"id": r["id"], "title": f"{r.get('company', '')}: {r['title']}",
                      "text": snapshot.text_of(r["text_hash"]) or "", "fields": fields,
                      "notes": "" if args.blind else lab.get("notes", "")})
-    key = f"{args.split}{'_double' if args.double else ''}{'_blind' if args.blind else ''}"
+    key = f"{args.split}{'_double' if args.double else ''}{f'_sample{args.sample}' if args.sample else ''}{'_blind' if args.blind else ''}"
     page = (PAGE.replace("__DATA__", json.dumps(data).replace("</", "<\\/"))
             .replace("__FIELDS__", json.dumps(FIELDS)).replace("__KEY__", key)
             .replace("__BLIND__", "true" if args.blind else "false")

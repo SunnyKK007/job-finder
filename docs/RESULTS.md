@@ -194,6 +194,7 @@ appears in many postings. Keyword rankers reward words in a college's name; that
 
 | Item | Needs | How |
 |---|---|---|
+| Audit the AI labels on a random 60 (quicker option) | You, about 45 minutes | `python3 -m eval.review --sample 60`, open `output/review/review_test_sample60.html`, Export, then `python3 -m eval.audit <file>` |
 | Check the 300 test labels (gold) | You, about 3 to 4 hours | `python3 -m eval.review`, open `output/review/review_test.html`, Export, then `python3 -m eval.apply_review <file>` |
 | Agreement score | A classmate, 50 postings, about 45 minutes | `python3 -m eval.review --double --blind`, then `python3 -m eval.agreement` |
 | Fresher-heavy ranking test | 8 to 10 student resumes | `python3 -m experiments.ranking pool ...` |
