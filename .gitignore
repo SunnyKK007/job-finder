@@ -10,3 +10,4 @@ experiments/resume_*.txt
 
 # trained adapters and training state (large, reproducible)
 student/lora*/
+demo/data/

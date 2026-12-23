@@ -328,6 +328,17 @@ Limits:
 - Postings from different sources for the same role are merged only when they share a requisition id or identical text, so a few cross-source duplicates remain.
 - A PSU/GATE list for core branches was skipped: it does not apply to this resume's personal dashboard. It is listed as future work for other users.
 
+## Public demo (built 23 Dec 2026, not yet deployed)
+
+`demo/` is a static page: today's jobs ranked against a visitor's resume inside their browser, with no server and no signup.
+- **Same ranker as the dashboard:** `hybrid_blind`. BM25 and fusion are JavaScript ports, checked against Python by
+  `node tests/demo_parity.mjs` (exact match on three synthetic resumes). The resume is embedded in the browser with the same
+  MiniLM model: embedding scores within 0.013 of Python, and the same top 10 jobs for all three resumes.
+- **Privacy:** pasted or uploaded resumes (PDF text is read in the browser) are never sent anywhere. The page downloads the
+  model (about 90 MB, once) from Hugging Face's CDN.
+- **Data:** 665 jobs today (159 in India), refreshed after each daily run. The page ships BM25 term counts and embeddings, not
+  posting text; requirement quotes are short excerpts with a link to the original posting.
+
 ## What is left, and who does it
 
 | Item | Needs | How |

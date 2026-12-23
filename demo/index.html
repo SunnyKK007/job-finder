@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Finder demo: entry-level jobs ranked for your resume</title>
+<meta name="description" content="Today's entry-level jobs from company career pages, ranked against your resume inside your browser. Your resume never leaves your device.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f7f6f2;--card:#fff;--ink:#1c1e24;--muted:#62656e;--line:#e4e2da;--accent:#2a50c8;--accent-soft:#e8edfb;
+--good:#1f7a4d;--good-soft:#e3f2ea;--warn:#8a5a00;--warn-soft:#fbf0d9;--neutral-soft:#efeee9;--on-accent:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#121318;--card:#1b1d24;--ink:#e9e9ee;--muted:#9a9daa;--line:#2b2e38;--accent:#8ea8ff;
+--accent-soft:#232c4a;--good:#6fd3a0;--good-soft:#18352a;--warn:#e9bf6a;--warn-soft:#3a2f17;--neutral-soft:#24262e;--on-accent:#10131c}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 Inter,system-ui,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
+h1{font-size:clamp(26px,4vw,36px);line-height:1.15;margin:0 0 10px;letter-spacing:-.02em}
+.lede{color:var(--muted);max-width:680px;margin:0 0 6px}
+.privacy{display:inline-block;margin-top:10px;font-size:13px;color:var(--good);background:var(--good-soft);padding:4px 10px;border-radius:99px}
+.grid{display:grid;grid-template-columns:340px 1fr;gap:28px;margin-top:30px;align-items:start}
+@media (max-width:860px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;position:sticky;top:16px}
+@media (max-width:860px){.panel{position:static}}
+label.h{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
+textarea{width:100%;height:170px;resize:vertical;border:1px solid var(--line);border-radius:10px;padding:10px;font:13px/1.45 inherit;
+background:var(--bg);color:var(--ink)}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:0;border-radius:10px;padding:10px 14px;font:600 14px inherit;cursor:pointer;background:var(--accent);color:var(--on-accent)}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+.file{font-size:13px;color:var(--muted)}
+.file input{display:none}
+.file span{text-decoration:underline;cursor:pointer;color:var(--accent)}
+.status{font-size:12.5px;color:var(--muted);margin-top:10px;min-height:18px}
+.filters{margin-top:18px;border-top:1px solid var(--line);padding-top:14px;display:grid;gap:12px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:transparent;color:var(--muted);padding:7px 4px;font:500 13px inherit;cursor:pointer}
+.seg button.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+input[type=search]{width:100%;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font:14px inherit;background:var(--bg);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.stat b{display:block;font-size:22px;letter-spacing:-.01em}
+.stat span{font-size:12px;color:var(--muted)}
+.job{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;margin-bottom:12px}
+.job h3{margin:0;font-size:16px;line-height:1.3}
+.job h3 a{color:inherit;text-decoration:none}
+.job h3 a:hover{text-decoration:underline}
+.meta{color:var(--muted);font-size:13px;margin-top:3px}
+.top{display:flex;justify-content:space-between;gap:14px;align-items:flex-start}
+.match{text-align:right;flex:none}
+.match b{font-size:17px;display:block;line-height:1}
+.match span{font-size:11.5px;color:var(--muted)}
+.bar{height:5px;background:var(--neutral-soft);border-radius:4px;margin-top:6px;width:86px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--accent);border-radius:4px}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--neutral-soft);color:var(--ink)}
+.chip.fresher{background:var(--good-soft);color:var(--good)}
+.chip.stretch{background:var(--warn-soft);color:var(--warn)}
+.chip.req{cursor:help}
+.chip.req.pref{opacity:.75}
+details{margin-top:8px;font-size:13px;color:var(--muted)}
+details summary{cursor:pointer}
+details li{margin:4px 0}
+q{font-style:italic}
+.more{display:block;margin:6px auto 0}
+.empty{color:var(--muted);padding:30px 0;text-align:center}
+footer{margin-top:50px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:18px}
+footer a{color:var(--accent)}
+.how{margin-top:12px;font-size:13px;color:var(--muted)}
+.how summary{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Which of today's entry-level jobs fit your resume?</h1>
+  <p class="lede">Job Finder collects entry-level roles every day from more than 200 company career pages, keeps the ones open to
+    freshers or within reach, and ranks them against your resume. Each requirement it shows comes with the sentence it was read from.</p>
+  <span class="privacy">Your resume never leaves your browser. Matching runs on your device.</span>
+
+  <div class="grid">
+    <aside class="panel">
+      <label class="h" for="resume">Your resume</label>
+      <textarea id="resume" placeholder="Paste your resume text here, or upload a PDF below."></textarea>
+      <div class="row" style="justify-content:space-between;margin-top:10px">
+        <label class="file"><input type="file" id="pdf" accept="application/pdf"><span>Upload PDF</span></label>
+        <button class="btn ghost" id="sample" type="button">Try a sample resume</button>
+      </div>
+      <button class="btn" id="go" type="button" style="width:100%;margin-top:12px">Rank jobs for me</button>
+      <div class="status" id="status"></div>
+
+      <div class="filters">
+        <div><label class="h">Where</label>
+          <div class="seg" id="f-where"><button data-v="all" class="on">All</button><button data-v="india">India</button><button data-v="abroad">Abroad</button></div></div>
+        <div><label class="h">Experience asked</label>
+          <div class="seg" id="f-group"><button data-v="all" class="on">All</button><button data-v="fresher">Freshers</button><button data-v="stretch">Stretch</button></div></div>
+        <div><label class="h" for="q">Search</label><input type="search" id="q" placeholder="Title or company"></div>
+      </div>
+
+      <details class="how"><summary>How the ranking works</summary>
+        <p>"Stretch" jobs ask for a minimum of 1 to 3 years. Freshers often apply to these anyway, so they are shown, not hidden.</p>
+        <p>Two signals are combined with reciprocal rank fusion: BM25 keyword overlap, and similarity from a small sentence-embedding
+          model (all-MiniLM-L6-v2) that runs in your browser. Your name, email, GitHub link and college are removed before ranking,
+          because an audit found the embedding model ranked the same resume lower when only the college became less famous.</p>
+        <p>"Top 5%" means the job ranks in the best 5% of today's jobs for your resume. It compares jobs with each other; it is not a probability of getting hired.</p>
+      </details>
+    </aside>
+
+    <main>
+      <div class="stats" id="stats"></div>
+      <div id="list"></div>
+      <button class="btn ghost more" id="more" type="button" hidden>Show more</button>
+    </main>
+  </div>
+
+  <footer>
+    Job Finder is a research project by <a href="https://sunny-kant-kumar.vercel.app" target="_blank" rel="noopener">Sunny Kant Kumar</a>.
+    Jobs link to the original company postings; requirement quotes are short excerpts from them. Data from <span id="updated"></span>.
+    Requirements are read automatically and can be wrong, so check the posting before applying.
+  </footer>
+</div>
+
+<script type="module">
+import { tokens, blind, bm25Scores, rrf, percentiles } from "./match.js";
+
+const SAMPLE = `Arjun Mehta
+arjun.mehta@example.com | github.com/arjunm | Example Institute of Technology
+B.Tech in Computer Science, graduating 2026, CGPA 8.4
+Skills: Python, PyTorch, scikit-learn, SQL, pandas, Docker, FastAPI, Git, LangChain
+Projects: Built a retrieval-augmented question answering app over course notes with FastAPI and a vector database.
+Trained a CNN image classifier in PyTorch and deployed it as a REST API with Docker.
+Internship: Data science intern, built dashboards in SQL and Python and automated weekly reporting.`;
+
+const $ = s => document.querySelector(s);
+const state = { where: "all", group: "all", q: "", shown: 30, scores: null, pct: null };
+let DATA, EMB, embedder = null, embedderLoading = null;
+
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+async function load() {
+  const [j, e] = await Promise.all([fetch("data/jobs.json").then(r => r.json()), fetch("data/emb.bin").then(r => r.arrayBuffer())]);
+  DATA = j; EMB = new Float32Array(e);
+  $("#updated").textContent = new Date(DATA.updated).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric" });
+  render();
+}
+
+function loadEmbedder() {
+  if (!embedderLoading) embedderLoading = (async () => {
+    const T = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3.7.1");
+    const id = "Xenova/all-MiniLM-L6-v2";
+    const [tok, model] = await Promise.all([T.AutoTokenizer.from_pretrained(id), T.AutoModel.from_pretrained(id, { dtype: "fp32" })]);
+    embedder = async text => {
+      const inp = tok(text, { truncation: true, max_length: 256 });  // sentence-transformers uses 256 tokens for this model
+      const out = await model(inp);
+      return T.mean_pooling(out.last_hidden_state, inp.attention_mask).normalize(2, -1).data;
+    };
+    return embedder;
+  })();
+  return embedderLoading;
+}
+
+async function rank() {
+  const raw = $("#resume").value.trim();
+  if (raw.length < 40) { $("#status").textContent = "Paste a little more of your resume first."; return; }
+  const query = blind(raw);
+  $("#go").disabled = true;
+  const bm = bm25Scores(tokens(query), DATA);
+  state.scores = bm; state.pct = percentiles(bm); state.shown = 30; render();
+  $("#status").textContent = "Keyword match ready. Loading the in-browser language model for a better match (about 90 MB, once)...";
+  try {
+    const embed = await loadEmbedder();
+    const q = await embed(query.slice(0, 2000));
+    const d = DATA.dim, n = DATA.jobs.length, es = new Array(n);
+    for (let i = 0; i < n; i++) { let s = 0; for (let k = 0; k < d; k++) s += EMB[i * d + k] * q[k]; es[i] = s; }
+    state.scores = rrf(bm, es); state.pct = percentiles(state.scores);
+    $("#status").textContent = "Ranked with keyword and semantic match. Nothing was uploaded.";
+    window.__lastScores = { bm, es, fused: state.scores };
+  } catch (err) {
+    console.error(err);
+    $("#status").textContent = "The language model could not load, so this ranking uses keyword match only.";
+  }
+  $("#go").disabled = false; render();
+}
+
+function visible() {
+  const q = state.q.toLowerCase();
+  let idx = DATA.jobs.map((_, i) => i).filter(i => {
+    const j = DATA.jobs[i];
+    if (state.where === "india" && !j.india) return false;
+    if (state.where === "abroad" && j.india) return false;
+    if (state.group === "fresher" && j.group === "stretch") return false;
+    if (state.group === "stretch" && j.group !== "stretch") return false;
+    if (q && !(`${j.title} ${j.company}`.toLowerCase().includes(q))) return false;
+    return true;
+  });
+  if (state.scores) idx.sort((a, b) => state.scores[b] - state.scores[a]);
+  else idx.sort((a, b) => String(DATA.jobs[b].posted || "").localeCompare(String(DATA.jobs[a].posted || "")));
+  return idx;
+}
+
+function card(i) {
+  const j = DATA.jobs[i];
+  const grp = j.group === "stretch" ? `<span class="chip stretch">${esc(j.fit)}</span>`
+    : `<span class="chip fresher">${esc(j.group === "fresher" ? j.fit : "Likely open to freshers")}</span>`;
+  const reqs = j.reqs.map(r => `<span class="chip req ${r.strictness === "preferred" ? "pref" : ""}" title="${esc(r.quote)}">${esc(r.label)}: ${esc(r.value.length > 48 ? r.value.slice(0, 46) + "..." : r.value)}${r.strictness === "preferred" ? " (preferred)" : ""}</span>`).join("");
+  const quotes = j.reqs.filter(r => r.quote).map(r => `<li><b>${esc(r.label)}</b>: <q>${esc(r.quote)}</q></li>`).join("");
+  const m = state.pct ? 100 * state.pct[i] : null;
+  return `<article class="job"><div class="top"><div>
+      <h3><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3>
+      <div class="meta">${esc(j.company)} · ${esc(j.location || "Location not stated")}${j.posted ? " · posted " + esc(String(j.posted).slice(0, 10)) : ""}</div></div>
+      ${m === null ? "" : `<div class="match"><b>Top ${Math.max(1, Math.ceil(100 - m))}%</b><span>for your resume</span><div class="bar"><i style="width:${m}%"></i></div></div>`}</div>
+    <div class="chips">${grp}${reqs}</div>
+    ${j.note ? `<div class="meta">${esc(j.note)}</div>` : ""}
+    ${quotes ? `<details><summary>Where each requirement was read</summary><ul>${quotes}</ul></details>` : ""}
+  </article>`;
+}
+
+function render() {
+  if (!DATA) return;
+  const idx = visible();
+  const all = DATA.jobs, india = all.filter(j => j.india).length, fresher = all.filter(j => j.group !== "stretch").length;
+  $("#stats").innerHTML = [[all.length, "jobs today"], [india, "in India"], [fresher, "open to freshers"], [all.length - fresher, "stretch (1 to 3 years asked)"]]
+    .map(([b, s]) => `<div class="stat"><b>${b}</b><span>${s}</span></div>`).join("");
+  $("#list").innerHTML = idx.length ? idx.slice(0, state.shown).map(card).join("") : `<div class="empty">No jobs match these filters.</div>`;
+  $("#more").hidden = idx.length <= state.shown;
+}
+
+for (const [id, key] of [["#f-where", "where"], ["#f-group", "group"]])
+  $(id).addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    $(id).querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    state[key] = b.dataset.v; state.shown = 30; render();
+  });
+$("#q").addEventListener("input", e => { state.q = e.target.value; state.shown = 30; render(); });
+$("#more").addEventListener("click", () => { state.shown += 30; render(); });
+$("#go").addEventListener("click", rank);
+$("#sample").addEventListener("click", () => { $("#resume").value = SAMPLE; rank(); });
+$("#pdf").addEventListener("change", async e => {
+  const f = e.target.files[0]; if (!f) return;
+  $("#status").textContent = "Reading the PDF on your device...";
+  try {
+    const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs");
+    pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs";
+    const doc = await pdfjs.getDocument({ data: await f.arrayBuffer() }).promise;
+    const pages = [];
+    for (let p = 1; p <= doc.numPages; p++) {
+      const c = await (await doc.getPage(p)).getTextContent();
+      pages.push(c.items.map(it => it.str + (it.hasEOL ? "\n" : " ")).join(""));
+    }
+    $("#resume").value = pages.join("\n").trim();
+    rank();
+  } catch (err) { console.error(err); $("#status").textContent = "Could not read that PDF. Paste the text instead."; }
+});
+load();
+</script>
+</body>
+</html>
