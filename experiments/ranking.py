@@ -69,12 +69,13 @@ def evaluate():
               f"{mean('order_kendall_tau'):>6.3f}")
 
 
-def run_fairness(path, base_college, base_name):
+def run_fairness(path, base_college, base_name, rankers=None):
     rows, docs = corpus()
     text = pdf_text(path)
     if base_college not in text or base_name not in text:
         sys.exit("base college or name not found verbatim in the resume text")
-    out = {n: fairness.audit(text, docs, fn, base_college, base_name) for n, fn in rank.RANKERS.items()}
+    out = {n: fairness.audit(text, docs, fn, base_college, base_name) for n, fn in rank.RANKERS.items()
+           if not rankers or n in rankers}
     (ROOT / "fairness_results.json").write_text(json.dumps(out, indent=1, default=float))
     for n, rows_ in out.items():
         for r in rows_:
@@ -88,4 +89,4 @@ if __name__ == "__main__":
     elif cmd == "eval":
         evaluate()
     elif cmd == "fairness":
-        run_fairness(*sys.argv[2:5])
+        run_fairness(*sys.argv[2:5], rankers=sys.argv[5].split(",") if len(sys.argv) > 5 else None)

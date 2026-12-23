@@ -10,6 +10,7 @@ before the cutoff, test on later ones.
     python3 survival.py            # fit on the history and print C-index and precision@20
 """
 import json
+from pathlib import Path
 import sys
 from datetime import date, timedelta
 
@@ -128,6 +129,9 @@ def synthetic(n=600, days=80, seed=0):
     return pd.DataFrame(rows), (start + timedelta(days=days - 1)).isoformat()
 
 
+MIN_DAYS = 30
+
+
 def main():
     import snapshot
     import trust
@@ -136,11 +140,19 @@ def main():
         df, last = synthetic()
         print("SYNTHETIC data (pipeline check only):")
     else:
+        if len(days) < MIN_DAYS:
+            print(f"History: {len(days)} day(s). Survival needs at least {MIN_DAYS} daily snapshots for a fair temporal "
+                  f"split; skipping. Run with --synthetic to check the pipeline.")
+            return
         facts = trust.history_facts(days)
         rows = {r["id"]: r for d in days for r in snapshot.load(d)}
         df, last = frame(facts, rows, days[-1]), days[-1]
         print(f"History: {len(days)} day(s), {len(df)} postings, {int(df['event'].sum())} closed")
-    print(json.dumps(evaluate(df, last), indent=1))
+    res = evaluate(df, last)
+    print(json.dumps(res, indent=1))
+    if "--synthetic" not in sys.argv:
+        (Path(__file__).parent / "output" / "survival.json").write_text(json.dumps({"days": len(days), **res}, indent=1,
+                                                                                  default=float))
 
 
 if __name__ == "__main__":

@@ -28,7 +28,7 @@ def main():
     ap.add_argument("--chunk", type=int, default=0)
     args = ap.parse_args()
     from transformers import AutoModelForCausalLM, AutoTokenizer
-    dev = "mps" if torch.backends.mps.is_available() else "cpu"
+    dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     tok = AutoTokenizer.from_pretrained(base_path())
     model = AutoModelForCausalLM.from_pretrained(base_path(), dtype=torch.float32)
     if args.adapter and args.adapter != "none" and Path(args.adapter).exists():

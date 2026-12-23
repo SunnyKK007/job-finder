@@ -29,10 +29,11 @@ def text_hash(text):
 
 
 def save(raw, day=None):
-    """Write today's snapshot. Returns (postings written, new texts stored). A second run on the
-    same day replaces that day's metadata file, so the history keeps one snapshot per day."""
+    """Write today's snapshot. Returns (postings written, new texts stored). A second run on the same day merges
+    into that day's file (newer rows win), so a partial rerun can never shrink the day's history."""
     day = day or date.today().isoformat()
     HIST.mkdir(parents=True, exist_ok=True)
+    old = {r["id"]: r for r in load(day)} if (HIST / f"{day}.jsonl.gz").exists() else {}
     rows, new_texts, seen = [], 0, set()
     for j in raw:
         url = (j.get("url") or "").strip()
@@ -54,6 +55,8 @@ def save(raw, day=None):
             "updated": j.get("updated", ""), "pay": j.get("pay", ""),
             "remote": bool(j.get("remote")), "text_hash": th, "text_len": len(text),
         })
+    ids = {r["id"] for r in rows}
+    rows += [r for i, r in old.items() if i not in ids]
     tmp = HIST / f".{day}.jsonl.gz.tmp"
     with gzip.open(tmp, "wt", encoding="utf-8") as f:
         for r in rows:

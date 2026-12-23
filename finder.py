@@ -675,6 +675,12 @@ def main():
     print("Fetching jobs...")
     raw = fetch_all()
     print(f"  {len(raw)} jobs fetched")
+    bad = [k for k, v in HEALTH.items() if v["errors"] or not (v["scanned"] if v["scanned"] is not None else v["jobs"])]
+    if HEALTH and len(bad) > 0.5 * len(HEALTH):
+        # Most sources failed (no internet, VPN, rate limit): keep yesterday's dashboard and history untouched.
+        print(f"  {len(bad)} of {len(HEALTH)} sources failed. Looks like a network problem: dashboard and history "
+              f"left as they were. Run again when online.")
+        sys.exit(1)
     try:  # the history must never break the daily run
         n, new = snapshot.save(raw)
         print(f"  History: {n} postings saved for today, {new} new texts")

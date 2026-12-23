@@ -8,6 +8,9 @@ mkdir -p output
   /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 intern_finder.py
 } >> output/run.log 2>&1
 rc=$?
+# Health report every day; posting-survival model once a week (needs 30+ days of history, skips itself until then).
+/Library/Frameworks/Python.framework/Versions/3.11/bin/python3 monitor.py >> output/run.log 2>&1
+[ "$(date +%u)" = 7 ] && /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 survival.py >> output/run.log 2>&1
 
 # Keep the log short.
 tail -n 400 output/run.log > output/run.log.tmp && mv output/run.log.tmp output/run.log

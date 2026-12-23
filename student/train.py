@@ -62,7 +62,7 @@ def main():
     args = ap.parse_args()
     from transformers import AutoModelForCausalLM, AutoTokenizer
     from peft import LoraConfig, PeftModel, get_peft_model
-    dev = "mps" if torch.backends.mps.is_available() else "cpu"
+    dev = "cuda" if torch.cuda.is_available() else "mps" if torch.backends.mps.is_available() else "cpu"
     out = Path(args.out)
     state_path = out / "train_state.pt"
     tok = AutoTokenizer.from_pretrained(base_path())
