@@ -304,7 +304,7 @@ tier 3, 13% of top 20 change; BM25 -0.023 SD). Results: `experiments/fairness_re
 | Item | Needs | How |
 |---|---|---|
 | Check more test labels by hand | You, optional | `python3 -m eval.review --sample 60` (60 random) or `python3 -m eval.review` (all 300), Export, then `python3 -m eval.audit <file>` and `python3 -m eval.apply_review <file>` |
-| Spot-check the simulated students | You, about 10 minutes | Rate the same postings for 2 of the synthetic students and compare with the agents (agreement turns "simulated" into "checked") |
+| Spot-check the simulated students | You, about 10 minutes | `python3 -m experiments.spotcheck build`, open `output/review/spotcheck.html`, rate 20 postings as the student (keys 2/1/0), Export, then `python3 -m experiments.spotcheck compare ~/Downloads/spotcheck_ratings.jsonl` |
 | Real users | Real students | Not replaced by the agents: nothing here shows that real students find Job Finder useful |
 | More India and core-branch sources | Code | Round 1 and round 2 both found too few Indian and non-software fresher jobs |
 | Duplicate postings across ids | Code | Students saw the same Celonis and MSD roles more than once |
