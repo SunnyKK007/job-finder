@@ -15,9 +15,9 @@ from eval.harness import evaluate, read_jsonl
 ROOT = Path(__file__).resolve().parent.parent
 EVAL = ROOT / "eval"
 PUBLISHED = {  # docs/RESULTS.md, silver labels, test split
-    "regex": {"false_drop_rate": 0.119, "miss_rate": 0.302, "macro_f1_benchmarked": 0.235},
-    "rules_v2": {"false_drop_rate": 0.143, "miss_rate": 0.205, "macro_f1_benchmarked": 0.619},
-    "student": {"false_drop_rate": 0.738, "miss_rate": 0.085, "macro_f1_benchmarked": 0.289},
+    "regex": {"false_drop_rate": 0.119, "miss_rate": 0.302, "macro_f1_benchmarked": 0.232},
+    "rules_v2": {"false_drop_rate": 0.143, "miss_rate": 0.205, "macro_f1_benchmarked": 0.625},
+    "student": {"false_drop_rate": 0.738, "miss_rate": 0.085, "macro_f1_benchmarked": 0.290},
 }
 
 

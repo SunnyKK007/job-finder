@@ -42,6 +42,16 @@ These rules mostly appear in once-a-year campus drive notices, which are not on 
   were correct, 98.5% (95% Wilson interval 91.9% to 99.7%)**. The one error was a years-of-experience line that was
   not a requirement. The overall eligible/ineligible verdict was unchanged on 23 of 23 (interval 85.7% to 100%).
 - The report is `eval/goldset/human_audit_report.txt`; the 23 checked postings are in `gold_labels.jsonl`.
+- **AI cross-check of all 300 test labels:** six agents each checked 50 postings against the guideline and flagged
+  12 clear errors. A separate agent judged each flag and accepted all 12:
+  - 9 degree subjects written as "related" instead of the guideline's "relevant", which the rules never match;
+  - a missing required language (Cantonese next to Mandarin);
+  - a location taken from a conditional pay note;
+  - a work permit inferred from a security-clearance line.
+- 6 more labels had the same "related" wording and got the same fix. All 18 changes are logged in
+  `eval/goldset/crosscheck_log.jsonl`. Changed labels stay marked as AI-written (`+crosscheck`), not human-checked.
+- The fixes did not change any model's false-drop or miss rate; macro F1 moved by under 0.01. Numbers below are
+  after the cross-check.
 - Numbers below are against the silver labels.
 
 ### Baseline: the existing regex rules (test, 300 postings)
@@ -50,13 +60,13 @@ These rules mostly appear in once-a-year campus drive notices, which are not on 
 |---|---|
 | False-drop rate | **0.119** (95% CI 0.040 to 0.191), on 42 postings the reference candidate could apply to |
 | Miss rate | 0.302 (of 258 truly ineligible) |
-| Macro F1, benchmarked fields | 0.235 |
+| Macro F1, benchmarked fields | 0.232 |
 | Grounding precision | 0.966 |
 
 | Field | F1 | Postings stating it |
 |---|---|---|
 | Years of experience | 0.894 (CI 0.866 to 0.923) | 205 |
-| Language | 0.658 (CI 0.558 to 0.755) | 51 |
+| Language | 0.633 | 51 |
 | Degree level | 0.093 | 134 |
 | Degree field | 0.000 | 109 |
 | Location | 0.000 | 188 |
@@ -83,18 +93,18 @@ equivalent experience, language, location, work authorization and graduation win
 |---|---|---|
 | False-drop rate (eligible jobs hidden) | 0.119 (CI 0.040 to 0.191) | **0.143** (CI 0.067 to 0.222) |
 | Miss rate (ineligible jobs let through) | 0.302 | **0.205** |
-| Macro F1, benchmarked fields | 0.235 | **0.619** |
+| Macro F1, benchmarked fields | 0.232 | **0.625** |
 | Grounding precision | 0.966 | 0.965 |
 
 | Field | Regex v1 | Rules v2.1 |
 |---|---|---|
 | Years of experience | 0.894 | 0.894 |
-| Location | 0.000 | 0.515 |
+| Location | 0.000 | 0.511 |
 | Degree level | 0.093 | 0.759 |
-| Degree subject | 0.000 | 0.186 |
+| Degree subject | 0.000 | 0.251 |
 | Equivalent experience accepted | 0.000 | 0.781 |
-| Language | 0.658 | 0.736 |
-| Work authorization | 0.000 | 0.462 |
+| Language | 0.633 | 0.713 |
+| Work authorization | 0.000 | 0.467 |
 
 ![Per-field F1](figures/field_f1.png)
 
@@ -104,7 +114,7 @@ equivalent experience, language, location, work authorization and graduation win
 - Rules v2 reads far more of each posting and lets through a third fewer ineligible jobs.
 - It hides about the same share of eligible jobs: 6 of 42 versus 5 of 42, with overlapping intervals. So it is
   better at extraction, not yet safer at hiding.
-- Degree subject stays weak (0.19), because exact subject lists are hard to match with rules. That is the clearest
+- Degree subject stays weak (0.25), because exact subject lists are hard to match with rules. That is the clearest
   case for a learned model.
 - **The bar the student has to clear is now rules v2, not regex v1.**
 - The dashboard's requirement cards use rules v2. Cards only display requirements; they never hide a job.
@@ -119,15 +129,15 @@ equivalent experience, language, location, work authorization and graduation win
 
 | Test, 300 postings | Eligible jobs wrongly hidden | Ineligible let through | Macro F1 | Quotes found in posting |
 |---|---|---|---|---|
-| Regex v1 | 0.119 | 0.302 | 0.235 | 0.966 |
-| **Rules v2.1** | **0.143** | 0.205 | **0.619** | 0.965 |
-| Student (LoRA) | 0.738 (CI 0.64 to 0.84) | **0.085** | 0.289 | 0.706 |
-| Student + rules-v2 location policy | 0.476 | 0.275 | 0.289 | 0.706 |
+| Regex v1 | 0.119 | 0.302 | 0.232 | 0.966 |
+| **Rules v2.1** | **0.143** | 0.205 | **0.625** | 0.965 |
+| Student (LoRA) | 0.738 (CI 0.64 to 0.84) | **0.085** | 0.290 | 0.706 |
+| Student + rules-v2 location policy | 0.476 | 0.275 | 0.290 | 0.706 |
 | Base model, no training | 0.000 | 1.000 | 0.000 | 0.000 |
 
 **Reading.**
 - **The rules win.** The student is below rules v2 on every field (years 0.77 vs 0.89, degree level 0.51 vs 0.76,
-  language 0.10 vs 0.74, work authorization 0.04 vs 0.46), and it hides most eligible jobs.
+  language 0.10 vs 0.71, work authorization 0.04 vs 0.47), and it hides most eligible jobs.
 - **Why it hides so much:** on dev, 10 of its 11 wrong hides came from location. It learned to mark an office city as
   a requirement, the same mistake rules v2.0 made. Applying the rules-v2 policy ("required only if the posting says
   must be based in") was chosen on dev and lowers the rate to 0.476 on test, still far above the rules.

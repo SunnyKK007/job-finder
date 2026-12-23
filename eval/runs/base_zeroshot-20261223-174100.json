@@ -1,0 +1,168 @@
+{
+ "model": "base_zeroshot",
+ "params": {
+  "gold": "silver_labels.jsonl",
+  "split": "test",
+  "verified_only": false
+ },
+ "n": 300,
+ "fields": {
+  "years_experience": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 205,
+   "support": 205,
+   "benchmarked": true,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "internships_count": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 4,
+   "support": 4,
+   "benchmarked": false
+  },
+  "degree_level": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 134,
+   "support": 134,
+   "benchmarked": true,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "degree_field": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 109,
+   "support": 109,
+   "benchmarked": true,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "equivalent_experience_ok": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 61,
+   "support": 61,
+   "benchmarked": true,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "graduation_window": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 10,
+   "support": 10,
+   "benchmarked": false
+  },
+  "language": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 51,
+   "support": 51,
+   "benchmarked": true,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "location": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 187,
+   "support": 187,
+   "benchmarked": true,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "work_authorization": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 46,
+   "support": 46,
+   "benchmarked": true,
+   "ci95": [
+    0.0,
+    0.0
+   ]
+  },
+  "cgpa_min": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 1,
+   "support": 1,
+   "benchmarked": false
+  },
+  "batch_years": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "support": 0,
+   "benchmarked": false
+  },
+  "backlogs_allowed": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "support": 0,
+   "benchmarked": false
+  },
+  "bond": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 0,
+   "support": 0,
+   "benchmarked": false
+  },
+  "fresher_signal": {
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 34,
+   "support": 34,
+   "benchmarked": false
+  }
+ },
+ "false_drop_rate": 0.0,
+ "miss_rate": 1.0,
+ "n_truly_keep": 42,
+ "n_truly_ineligible": 258,
+ "false_drop_ci95": [
+  0.0,
+  0.0
+ ],
+ "grounding_precision": null,
+ "spans": 0,
+ "macro_f1_benchmarked": 0.0,
+ "india_fields_support": {
+  "cgpa_min": 1,
+  "batch_years": 0,
+  "backlogs_allowed": 0,
+  "bond": 0
+ }
+}
