@@ -11,9 +11,38 @@ SYSTEM = ("You extract job eligibility requirements. Reply with one JSON object 
           "\"preferred\", \"span\": exact quote from the posting}. Reply {} if none are stated.")
 
 
-def prompt_messages(title, text):
+POSTING_TOKENS = 720  # posting budget; with the system prompt and answer this stays under 1024 tokens (8 GB Mac)
+KEY = re.compile(r"(?i)\b(year|yrs|experience|degree|bachelor|master|ph\.?d|mba|diploma|b\.?tech|b\.?e\b|m\.?tech|graduat|"
+                 r"cgpa|gpa|percent|%|backlog|bond|service agreement|batch|fresher|entry[- ]level|intern|language|fluent|"
+                 r"english|german|french|spanish|japanese|hindi|native|proficien|located|based in|remote|hybrid|onsite|"
+                 r"on-site|office|relocat|visa|sponsor|authori[sz]|citizen|clearance|eligib|right to work|equivalent|"
+                 r"qualif|requir|must|preferred|nice to have|bonus|plus|months?|remotely|anywhere|timezone|time zone|country|"
+                 r"countries|find jobs|jobs in|jahre|erfahrung|studium|abschluss|ausbildung|kenntnisse|deutsch|englisch|"
+                 r"sprache|standort|arbeitsort|homeoffice|vor ort|ans|ann[ée]es|exp[ée]rience|dipl[oô]me|langue)")
+
+
+def focus(text, tok=None, budget=POSTING_TOKENS):
+    """Keep the lines of a posting that can state an eligibility requirement, in their original order, within a token
+    budget. Company blurbs and benefits are dropped first; the full text is kept when it already fits."""
+    text = text or ""
+    count = (lambda t: len(tok(t, add_special_tokens=False)["input_ids"])) if tok else (lambda t: len(t) // 4)
+    if count(text) <= budget:
+        return text
+    lines = [l for l in re.split(r"\n+|(?<=[.;])\s+(?=[A-Z])", text) if l.strip()]
+    keep, used = [], 0
+    for l in lines:
+        if not KEY.search(l):
+            continue
+        c = count(l)
+        if used + c > budget:
+            continue
+        keep.append(l.strip()); used += c
+    return "\n".join(keep)
+
+
+def prompt_messages(title, text, tok=None):
     return [{"role": "system", "content": SYSTEM},
-            {"role": "user", "content": f"Title: {title}\n\nPosting:\n{(text or '')[:MAX_CHARS]}"}]
+            {"role": "user", "content": f"Title: {title}\n\nPosting:\n{focus(text, tok)}"}]
 
 
 def target_json(label):

@@ -35,10 +35,10 @@ def main():
     t0, n_ok = time.time(), 0
     with out_path.open("w") as fh:
         for k, r in enumerate(rows):
-            ids = tok.apply_chat_template(prompt_messages(r["title"], snapshot.text_of(r["text_hash"]) or ""),
+            ids = tok.apply_chat_template(prompt_messages(r["title"], snapshot.text_of(r["text_hash"]) or "", tok),
                                           add_generation_prompt=True, return_tensors="pt").to(dev)
             with torch.no_grad():
-                gen = model.generate(ids, max_new_tokens=400, do_sample=False, pad_token_id=tok.eos_token_id)
+                gen = model.generate(ids, attention_mask=torch.ones_like(ids), max_new_tokens=400, do_sample=False, temperature=None, top_p=None, top_k=None, pad_token_id=tok.eos_token_id)
             lab = parse(tok.decode(gen[0, ids.shape[1]:], skip_special_tokens=True))
             n_ok += lab.pop("parsed")
             lab["id"] = r["id"]
