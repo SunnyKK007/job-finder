@@ -1,0 +1,11 @@
+20 postings rated by both
+same rating (0/1/2): 11/20; same 'any fit' vs 'not for me': 15/20; weighted kappa 0.43
+  you 2, agent 1: synth_01_cs_ai_tier1 / a061b94e7b8531c4
+  you 2, agent 1: synth_06_data_analyst_bsc / 12be9d9ce2a3e0e9
+  you 2, agent 0: synth_06_data_analyst_bsc / 9917876b71b8f256
+  you 2, agent 1: synth_01_cs_ai_tier1 / f47b576b881e1425
+  you 1, agent 0: synth_01_cs_ai_tier1 / e1ef17282e0023a7
+  you 1, agent 0: synth_06_data_analyst_bsc / 66cbffafc716ebcf
+  you 2, agent 1: synth_06_data_analyst_bsc / b886b9fccf96f354
+  you 2, agent 0: synth_01_cs_ai_tier1 / e537fdcb52e4914c
+  you 1, agent 0: synth_06_data_analyst_bsc / 1fdb6545ee2ebd2b

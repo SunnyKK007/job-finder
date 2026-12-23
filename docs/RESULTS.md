@@ -195,6 +195,20 @@ students find Job Finder useful.**
   (the same Celonis and MSD roles listed more than once). Core branches (mechanical, electrical, chemical) found very
   few roles: the sources are thin on non-software fresher jobs.
 
+**Human spot-check of the simulated students.** I rated 20 of the round-2 postings myself (10 each as the CS/AI
+student and the statistics student), without seeing the agents' ratings (`experiments/human_spotcheck_ratings.jsonl`).
+- Same rating on 11 of 20; same "some fit" versus "not for me" on 15 of 20; weighted kappa 0.43 (moderate).
+- **Every one of the 9 disagreements went the same way: I rated the job higher than the agent.** I would have applied
+  to 9 of the 20, the agents to 3. The agents' reasons show why: they take stated requirements literally ("asks for
+  1+ years", "MBA students only", "3-5 years of C++") and mark the job down, where a real fresher often applies anyway.
+- So the agents are **too strict as raters of "would apply"**: their 2s are reliable, but they undercount stretch
+  applications. Their 0s for wrong-field jobs mostly matched mine.
+- **Does it change which ranker wins?** Re-scoring with a more generous rater (every agent "maybe" counted as "would
+  apply") gives the same order except that BM25 (0.504) and hybrid (0.487) swap at the top, which were already tied:
+  hybrid_blind 0.429, embeddings 0.320, embeddings_blind 0.252, cross-encoder 0.140. The ranker comparison holds; the
+  absolute numbers depend on how strict the rater is.
+- This is one person and 20 postings, so it is a check on the agents, not a user study.
+
 Rankers on round 2 (10 students, 36 to 43 rated postings each, top 15 of each ranker pooled):
 
 | Ranker | NDCG@10 | Poor matches in top 10 | Better than embeddings for |
@@ -304,11 +318,12 @@ tier 3, 13% of top 20 change; BM25 -0.023 SD). Results: `experiments/fairness_re
 | Item | Needs | How |
 |---|---|---|
 | Check more test labels by hand | You, optional | `python3 -m eval.review --sample 60` (60 random) or `python3 -m eval.review` (all 300), Export, then `python3 -m eval.audit <file>` and `python3 -m eval.apply_review <file>` |
-| Spot-check the simulated students | You, about 10 minutes | `python3 -m experiments.spotcheck build`, open `output/review/spotcheck.html`, rate 20 postings as the student (keys 2/1/0), Export, then `python3 -m experiments.spotcheck compare ~/Downloads/spotcheck_ratings.jsonl` |
 | Real users | Real students | Not replaced by the agents: nothing here shows that real students find Job Finder useful |
 | More India and core-branch sources | Code | Round 1 and round 2 both found too few Indian and non-software fresher jobs |
 | Duplicate postings across ids | Code | Students saw the same Celonis and MSD roles more than once |
 | Survival result | 30+ days of daily runs | automatic (Sundays) |
+
+Done (spot-check): one person rated 20 postings against the simulated students; see "Human spot-check" above.
 
 Done by agents instead of people (all labelled as AI in the files): the blind second labeller (`llm:claude-blind`),
 ten simulated students (`llm:student-persona`, `experiments/relevance_fresher_*.jsonl`,
