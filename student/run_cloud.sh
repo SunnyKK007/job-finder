@@ -9,8 +9,10 @@ mkdir -p eval/predictions eval/runs
 python3 -m student.train --labels eval/goldset/teacher_train.jsonl --out student/lora --epochs 2 --max-len 1024
 python3 -m student.predict --split dev --adapter student/lora --name student_dev
 python3 -m student.predict --split test --adapter student/lora --name student
+python3 -m student.predict --split dev --adapter none --name base_zeroshot_dev
 python3 -m student.predict --split test --adapter none --name base_zeroshot
 python3 -m student.threshold --prefix student
+python3 -m student.threshold --prefix base_zeroshot
 python3 -m eval.calibrate student eval/goldset/silver_labels.jsonl || true
 python3 -m eval.harness --gold eval/goldset/silver_labels.jsonl | tee eval/runs/summary.txt
 python3 - <<'PY'

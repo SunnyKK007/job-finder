@@ -68,6 +68,24 @@ Set a status on each job (Saved, Referral asked, Applied, Interview, ...). The d
 
 LinkedIn, Naukri, Wellfound and YC Work at a Startup block automated access; check them by hand. Flipkart's APM page and Google's APM posting have no feed.
 
+## Eligibility engine: measured (December 2026)
+
+Each job card now lists the requirements the posting states (experience, degree, graduation window, language,
+location, work authorization, and CGPA / batch / backlogs / bond when present), each with the quote it came from and
+whether it fits your profile, plus where the posting comes from and how long it has been open.
+
+The extraction is measured on a frozen benchmark of 800 postings (300 test, split by company). The headline is the
+**false-drop rate**: how often a job you could apply for gets hidden. Current numbers, method, the Kaggle steps for the
+learned model, and what is still open: **[docs/RESULTS.md](docs/RESULTS.md)**.
+
+| | |
+|---|---|
+| Check AI labels (they count only after a person checks them) | `python3 -m eval.review`, open `output/review/review_test.html` |
+| Score every model | `python3 -m eval.harness --gold eval/goldset/silver_labels.jsonl` |
+| Check a WhatsApp / Telegram job message for scam signs | `python3 pastecheck.py "<message>"` |
+| Health of sources and data | `python3 monitor.py`, open `output/monitor.html` |
+| Dataset release (links and labels, no posting text) | `python3 -m eval.release` |
+
 ## Fresher filter (December 2026)
 
 Every posting is read in full and checked by `eligibility.py`. A job is **dropped** if it:

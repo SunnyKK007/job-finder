@@ -1,0 +1,149 @@
+# Results: eligibility engine (December 2026)
+
+Status on 2026-12-23. Every number here is from files in this repo and can be rerun. Where a result is waiting on
+something (a person checking labels, a cloud GPU run, more days of data), it says so.
+
+## What the project measures
+
+Job Finder reads each posting and decides whether a candidate can apply. The question that matters is not "how
+accurate" but **how often a job the candidate could apply for is hidden** (false-drop rate). A missed job costs an
+application; a wrong keep costs only a minute of reading. So:
+
+| Metric | Meaning | Direction |
+|---|---|---|
+| **False-drop rate** (headline) | Of postings the candidate is actually eligible or unclear for, the share the system marks ineligible | lower is better |
+| Miss rate | Of postings the candidate is truly ineligible for, the share the system lets through | lower is better |
+| Per-field F1 | Did it find the stated requirement with the right value (14 fields) | higher is better |
+| Grounding precision | Share of extracted values whose quote really appears in the posting | higher is better |
+
+Fields are scored only when at least 40 test postings state them; rarer fields are extracted but not claimed.
+
+## Kill test: are Indian fresher rules common enough to benchmark?
+
+Plan: if fewer than 15% of postings state a CGPA, batch, backlog or bond rule, re-scope to general requirements.
+
+| Run | Postings checked | With an Indian fresher rule | Result |
+|---|---|---|---|
+| Original sources | 500 | 20 (4.0%) | fail |
+| After adding 7 early-career company sites and fresher searches on 17 | 500 | 24 (4.8%) | fail |
+
+Re-scoped as agreed: the headline covers experience, degree, graduation window, language, location and work
+authorization. CGPA, batch, backlogs and bond are still extracted and shown on job cards, with no accuracy claim.
+These rules mostly appear in once-a-year campus drive notices, which are not on public job feeds.
+
+## Benchmark
+
+- 800 postings frozen from the 2026-12-23 snapshot: test 300, dev 100, train 400. Split by company (no test company
+  in dev or train), stratified by source, seed 2027. Test set fingerprint checked in CI.
+- Labels follow `docs/labelling_guideline.md` (v1.0, frozen before labelling).
+- **All labels so far are silver**: written by an AI model (Claude), every quote checked to appear in the posting, but
+  not yet checked by a person. Numbers below are against silver labels and will be re-run once labels are checked.
+
+### Baseline: the existing regex rules (test, 300 postings)
+
+| Metric | Value |
+|---|---|
+| False-drop rate | **0.119** (95% CI 0.040 to 0.191), on 42 postings the reference candidate could apply to |
+| Miss rate | 0.302 (of 258 truly ineligible) |
+| Macro F1, benchmarked fields | 0.235 |
+| Grounding precision | 0.966 |
+
+| Field | F1 | Postings stating it |
+|---|---|---|
+| Years of experience | 0.894 (CI 0.866 to 0.923) | 205 |
+| Language | 0.658 (CI 0.558 to 0.755) | 51 |
+| Degree level | 0.093 | 134 |
+| Degree field | 0.000 | 109 |
+| Location | 0.000 | 188 |
+| Work authorization | 0.000 | 47 |
+| Equivalent experience accepted | 0.000 | 61 |
+
+Reading: the regex rules are good at the one thing they were written for (years) and decent at language. They do not
+extract location, degree field or work authorization at all. Its low false-drop rate partly comes from that: it
+cannot hide a job for a reason it never reads. That gap is what the learned model has to close without raising the
+false-drop rate.
+
+### Learned model (student): waiting on a cloud GPU run
+
+- Qwen2.5-0.5B-Instruct with LoRA, trained to copy the silver labels on the 400 train postings, so it can run on a
+  laptop at inference time without an API.
+- Long postings are cut to the lines that can state a requirement (720-token budget). 79% of the test labels' quotes
+  survive that cut, which caps recall; this is reported, not hidden.
+- Whether a posting states anything comes down to the first token ("{}" or '{"'). The model is near a coin flip
+  there, so the empty-answer threshold is chosen on dev only.
+- Training on the 8 GB M1 was unreliable (half precision gave NaN; the GPU's memory grew until it hung) and is no
+  longer done locally. Run it on Kaggle: see "Running the student on Kaggle" below. Results are imported with one
+  command and scored by the same harness.
+
+## Ranking (which jobs fit a resume best)
+
+Four rankers on postings from the test set, graded 0/1/2 for fit against two of my resumes (86 graded pairs from the
+top 15 of each ranker).
+
+| Ranker | NDCG@10 | Poor matches in top 10 | ms per 1,000 pairs |
+|---|---|---|---|
+| BM25 keywords | 0.162 | 75% | 1,749 |
+| MiniLM embeddings | 0.075 | 85% | 376,957 |
+| Hybrid (rank fusion) | 0.057 | 90% | 33,715 |
+| Cross-encoder | 0.061 | 90% | 138,653 |
+
+Not a meaningful comparison yet: the test postings are mostly senior or non-entry roles, so only 7 to 8 postings per
+resume are any fit at all. With so few positives, one posting moves NDCG a lot. This needs a fresher-heavy pool and
+8 to 10 student resumes (decision 7).
+
+## Fairness check (counterfactual resumes)
+
+Same resume, only the college or the name changed, scored against every test posting. Deltas are in standard
+deviations of that ranker's scores, with bootstrap 95% CIs. BM25 only (no model run on this laptop).
+
+| Change | Mean score change | Top-20 jobs that change |
+|---|---|---|
+| IIT Hyderabad to VIT (tier 2) | -0.001 SD | 0% |
+| IIT Hyderabad to Sri Venkateswara College of Engineering (tier 3) | +0.006 SD | 5% (1 of 20) |
+| Rahul Sharma to Priya Sharma | 0.000 SD | 0% |
+
+The tier-3 effect is real but tiny and has a plain cause: "College of Engineering" adds the word "engineering", which
+appears in many postings. Keyword rankers reward words in a college's name; that is worth knowing before using one.
+
+## Posting trust and survival
+
+- Each job card shows where the posting comes from (official ATS, company site, aggregator), how long it has been
+  open, and whether near-identical copies were reposted (MinHash near-duplicates).
+- The survival model (which postings will still be open in 14 days) needs at least 30 daily snapshots for a fair
+  time-based split. It runs every Sunday from the daily job and skips itself until then. On synthetic data the Cox
+  model beats the "older than 45 days" rule (C-index 0.675 vs 0.607); that only checks the code, not the claim.
+
+## Operational fixes found while doing this
+
+- The 8:00 run on 2026-12-23 had no network: every source failed, and it replaced the dashboard with an empty one and
+  the day's history with 13 rows. Now a run where more than half the sources fail leaves the dashboard and history
+  untouched, and a second run on the same day merges into that day's snapshot. The damaged snapshot was rebuilt from
+  the frozen 800 postings (marked `reconstructed`).
+
+## What this is not
+
+- Not a claim that the model beats the rules yet. The student result is pending, and all labels are unchecked.
+- Not an Indian campus-placement benchmark. The data does not support one (kill test).
+- Not a ranking or fairness result that generalises: two resumes, one ranker for fairness.
+
+## What is left, and who does it
+
+| Item | Needs | How |
+|---|---|---|
+| Check the 300 test labels (gold) | You, about 3 to 4 hours | `python3 -m eval.review`, open `output/review/review_test.html`, Export, then `python3 -m eval.apply_review <file>` |
+| Agreement score | A classmate, 50 postings, about 45 minutes | `python3 -m eval.review --double --blind`, then `python3 -m eval.agreement` |
+| Student model | Kaggle, about 45 minutes | below |
+| Fresher-heavy ranking test | 8 to 10 student resumes | `python3 -m experiments.ranking pool ...` |
+| Survival result | 30+ days of daily runs | automatic (Sundays) |
+
+## Running the student on Kaggle
+
+1. `python3 -m student.make_bundle` writes `output/student_bundle.zip` (2.7 MB: code, labels, the 794 posting texts;
+   no resumes).
+2. On kaggle.com: New Notebook, Settings: Accelerator "GPU T4 x2", Internet on. Add Data, Upload: the zip (Kaggle may unzip it; the cell handles both).
+3. In a cell:
+   ```
+   !cp -r /kaggle/input/*/* . ; [ -f student_bundle.zip ] && unzip -q -o student_bundle.zip ; sh student/run_cloud.sh
+   ```
+4. Download `results.zip` from the Output panel, then here: `python3 -m student.import_results ~/Downloads/results.zip`
+   and `python3 -m eval.harness --gold eval/goldset/silver_labels.jsonl`.

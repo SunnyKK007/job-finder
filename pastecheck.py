@@ -5,6 +5,7 @@ triggered it, and nothing here is a learned model (Decision 2: a model only if 1
 """
 import re
 import sys
+from pathlib import Path
 from urllib.parse import urlparse
 
 FEE = r"(registration|security|training|processing|verification|joining|refundable|document|onboarding|kit|laptop)\s*(fee|fees|charge|charges|deposit|amount)|pay\s*(rs\.?|inr|₹)\s*\d|deposit of|₹\s*\d+[^.\n]{0,40}(fee|deposit|pay)"
@@ -62,7 +63,13 @@ def verdict(flags):
 
 
 if __name__ == "__main__":
-    text = open(sys.argv[1]).read() if len(sys.argv) > 1 else sys.stdin.read()
+    arg = " ".join(sys.argv[1:])
+    if not arg:
+        text = sys.stdin.read()
+    elif len(sys.argv) == 2 and Path(arg).is_file():
+        text = Path(arg).read_text()
+    else:
+        text = arg
     fl = check(text)
     print(verdict(fl))
     for sev, name, q in fl:

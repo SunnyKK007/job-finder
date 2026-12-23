@@ -1,5 +1,5 @@
 {
- "model": "student",
+ "model": "regex",
  "params": {
   "gold": "silver_labels.jsonl",
   "split": "test",
@@ -8,15 +8,15 @@
  "n": 300,
  "fields": {
   "years_experience": {
-   "f1": 0.1607,
-   "tp": 18,
-   "fp": 1,
-   "fn": 187,
+   "f1": 0.8941,
+   "tp": 173,
+   "fp": 9,
+   "fn": 32,
    "support": 205,
    "benchmarked": true,
    "ci95": [
-    0.1069,
-    0.2083
+    0.8664,
+    0.9231
    ]
   },
   "internships_count": {
@@ -28,15 +28,15 @@
    "benchmarked": false
   },
   "degree_level": {
-   "f1": 0.0292,
-   "tp": 2,
-   "fp": 1,
-   "fn": 132,
+   "f1": 0.0933,
+   "tp": 7,
+   "fp": 9,
+   "fn": 127,
    "support": 134,
    "benchmarked": true,
    "ci95": [
-    0.0,
-    0.0494
+    0.044,
+    0.1395
    ]
   },
   "degree_field": {
@@ -66,33 +66,33 @@
   "graduation_window": {
    "f1": 0.0,
    "tp": 0,
-   "fp": 0,
+   "fp": 2,
    "fn": 10,
    "support": 10,
    "benchmarked": false
   },
   "language": {
-   "f1": 0.0377,
-   "tp": 1,
-   "fp": 1,
-   "fn": 50,
+   "f1": 0.6582,
+   "tp": 26,
+   "fp": 2,
+   "fn": 25,
    "support": 51,
    "benchmarked": true,
    "ci95": [
-    0.0,
-    0.0714
+    0.5581,
+    0.7547
    ]
   },
   "location": {
-   "f1": 0.1068,
-   "tp": 11,
-   "fp": 7,
-   "fn": 177,
+   "f1": 0.0,
+   "tp": 0,
+   "fp": 0,
+   "fn": 188,
    "support": 188,
    "benchmarked": true,
    "ci95": [
-    0.063,
-    0.1481
+    0.0,
+    0.0
    ]
   },
   "work_authorization": {
@@ -108,10 +108,10 @@
    ]
   },
   "cgpa_min": {
-   "f1": 0.0,
-   "tp": 0,
+   "f1": 1.0,
+   "tp": 1,
    "fp": 0,
-   "fn": 1,
+   "fn": 0,
    "support": 1,
    "benchmarked": false
   },
@@ -140,25 +140,25 @@
    "benchmarked": false
   },
   "fresher_signal": {
-   "f1": 0.0,
-   "tp": 0,
-   "fp": 0,
-   "fn": 34,
+   "f1": 0.6296,
+   "tp": 17,
+   "fp": 3,
+   "fn": 17,
    "support": 34,
    "benchmarked": false
   }
  },
- "false_drop_rate": 0.0238,
- "miss_rate": 0.9186,
+ "false_drop_rate": 0.119,
+ "miss_rate": 0.3023,
  "n_truly_keep": 42,
  "n_truly_ineligible": 258,
  "false_drop_ci95": [
-  0.0,
-  0.0455
+  0.04,
+  0.1905
  ],
- "grounding_precision": 0.7619,
- "spans": 42,
- "macro_f1_benchmarked": 0.0478,
+ "grounding_precision": 0.9655,
+ "spans": 203,
+ "macro_f1_benchmarked": 0.2351,
  "india_fields_support": {
   "cgpa_min": 1,
   "batch_years": 0,
