@@ -112,6 +112,11 @@ equivalent experience, language, location, work authorization and graduation win
   survive that cut, which caps recall; this is reported, not hidden.
 - Whether a posting states anything comes down to the first token ("{}" or '{"'). The model is near a coin flip
   there, so the empty-answer threshold is chosen on dev only.
+- **First Kaggle run (2026-12-23) is void.** Kaggle unpacked the bundle's compressed posting texts on upload; the
+  lookup only knew the compressed names and silently returned empty text. The model therefore trained and predicted
+  on job titles alone: only 1 of 185 quotes it wrote on dev appeared in the posting, and on test it hid every
+  eligible job (macro F1 0.095). The lookup now reads unpacked copies too, and training and prediction stop if more
+  than 2% of texts are missing. Those predictions were not imported.
 - Training on the 8 GB M1 was unreliable (half precision gave NaN; the GPU's memory grew until it hung) and is no
   longer done locally. Run it on Kaggle: see "Running the student on Kaggle" below. Results are imported with one
   command and scored by the same harness.
