@@ -1,0 +1,38 @@
+ROHIT KULKARNI
+Email: rohit.kulkarni@example.com | Location: Surathkal, Karnataka
+
+EDUCATION
+B.Tech in Electronics and Communication Engineering
+National Institute of Technology Karnataka, Surathkal | Expected graduation: May 2026 | CGPA: 8.4 / 10
+Relevant coursework: Microprocessors and Microcontrollers, Digital System Design, VLSI Design, Embedded Systems, Signals and Systems, Analog Circuits
+
+SKILLS
+Embedded: Embedded C, C, ARM Cortex-M (STM32), AVR, ESP32, FreeRTOS, UART, SPI, I2C, CAN basics
+Hardware: PCB design in KiCad, oscilloscope and logic analyzer debugging, soldering
+VLSI: Verilog, ModelSim, Xilinx Vivado, basics of static timing analysis
+IoT and Software: MQTT, Python, MATLAB, Git, Linux
+Concepts: interrupt handling, low-power design, sensor interfacing, finite state machines
+
+PROJECTS
+Low-Power Soil Moisture Monitoring Network
+- Designed ESP32-based sensor nodes that report soil moisture and temperature over MQTT to a dashboard.
+- Used deep-sleep scheduling to extend battery life from 4 days to about 5 weeks on two AA cells.
+- Designed a two-layer PCB in KiCad and deployed 8 nodes on the campus farm for one semester.
+
+UART and SPI Controller in Verilog
+- Wrote synthesizable Verilog for UART and SPI master modules; verified with ModelSim testbenches.
+- Implemented on a Xilinx Artix-7 FPGA and tested loopback at 115200 baud.
+
+Smart Energy Meter with STM32
+- Measured voltage and current with an STM32 and an energy-metering IC, displayed on an OLED screen and logged to an SD card.
+- Wrote FreeRTOS tasks for sampling, display and logging with priority-based scheduling.
+
+EXPERIENCE
+Hardware Engineering Intern | An industrial automation electronics manufacturer, Pune | May 2025 to July 2025
+- Wrote and tested firmware drivers for an I2C temperature sensor and an SPI flash chip on an STM32 board.
+- Performed board bring-up and debugging on new prototype PCBs using an oscilloscope and logic analyzer.
+- Documented test procedures used by the production testing team.
+
+ACHIEVEMENTS
+- Finalist in a national embedded systems design challenge hosted by an IIT technical festival.
+- Hardware lead of the college robotics club; mentored 15 juniors on microcontroller programming.

@@ -36,8 +36,10 @@ def _embedder():
 def embed_scores(query, docs):
     m = _embedder()
     q = m.encode([query[:2000]], normalize_embeddings=True)
-    d = m.encode([x[:2000] for x in docs], normalize_embeddings=True, batch_size=32)
-    return list((d @ q.T).ravel())
+    key = ("docs", len(docs), hash(tuple(x[:2000] for x in docs)))
+    if key not in _models:  # the same pool is scored for many resumes: encode it once
+        _models[key] = m.encode([x[:2000] for x in docs], normalize_embeddings=True, batch_size=32)
+    return list((_models[key] @ q.T).ravel())
 
 
 def cross_scores(query, docs):
@@ -61,7 +63,34 @@ def hybrid_scores(query, docs):
     return rrf(bm25_scores(query, docs), embed_scores(query, docs))
 
 
-RANKERS = {"bm25": bm25_scores, "embeddings": embed_scores, "hybrid": hybrid_scores, "cross_encoder": cross_scores}
+INSTITUTION = re.compile(r"\b(institute|university|college|iit|nit|iiit|school|academy|vidyalaya|polytechnic)\b", re.I)
+
+
+def blind(resume):
+    """Resume text without the person's name (first line), email, GitHub handle or any institution name, for rankers that should judge
+    skills only. The fairness audit showed the embedding model scores the same resume lower for a less famous college."""
+    lines = [l for l in resume.splitlines()]
+    while lines and not lines[0].strip():
+        lines.pop(0)
+    lines = lines[1:]
+    kept = []
+    for l in lines:
+        parts = [x for x in l.split(" | ") if not INSTITUTION.search(x) and "@" not in x and "github.com" not in x.lower()]
+        if parts:
+            kept.append(" | ".join(parts))
+    return "\n".join(kept)
+
+
+def embed_blind_scores(query, docs):
+    return embed_scores(blind(query), docs)
+
+
+def hybrid_blind_scores(query, docs):
+    return rrf(bm25_scores(blind(query), docs), embed_scores(blind(query), docs))
+
+
+RANKERS = {"bm25": bm25_scores, "embeddings": embed_scores, "hybrid": hybrid_scores, "cross_encoder": cross_scores,
+           "embeddings_blind": embed_blind_scores, "hybrid_blind": hybrid_blind_scores}
 
 
 def ndcg_at_k(rels_in_rank_order, k=10):

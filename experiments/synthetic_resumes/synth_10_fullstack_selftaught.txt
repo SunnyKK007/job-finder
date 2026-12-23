@@ -1,0 +1,41 @@
+FATIMA SHAIKH
+Email: fatima.shaikh@example.com | Location: Hyderabad, Telangana | GitHub: github.com/fatima-shaikh-example | Portfolio: fatimashaikh-example.dev
+
+EDUCATION
+B.Sc in Computer Science
+A degree college affiliated to Osmania University, Hyderabad | Expected graduation: May 2026 | CGPA: 7.2 / 10
+Relevant coursework: Data Structures, Database Systems, Web Programming, Operating Systems
+
+SKILLS
+Frontend: React, Next.js, TypeScript, JavaScript, Tailwind CSS, HTML, CSS
+Backend: Node.js, Express, REST APIs, GraphQL (basics), Prisma
+Databases: MongoDB, PostgreSQL, Firebase
+Tools: Git, GitHub Actions, Vercel, Render, Docker (basics), Jest, Playwright (basics)
+Concepts: responsive design, authentication (OAuth, JWT), accessibility basics, CI/CD
+
+PROJECTS
+Clinic Appointment Booking Platform (Freelance)
+- Built a Next.js and Node.js app for a small local clinic with online booking, automated email reminders and an admin calendar.
+- Used PostgreSQL with Prisma; handles about 600 bookings a month since launch.
+
+Real-Time Collaborative Task Board
+- Created a Trello-style board with React, Express and Socket.IO supporting live updates across users.
+- Added optimistic UI updates and role-based access; wrote Jest tests covering 70% of the backend.
+
+Portfolio Sites for Small Businesses (Freelance)
+- Delivered 6 responsive websites for local shops and a tuition centre using React and Tailwind, deployed on Vercel.
+- Improved Lighthouse performance scores from around 55 to above 90 through image optimization and code splitting.
+
+EXPERIENCE
+Freelance Web Developer | Self-employed, part-time | Jan 2024 to Present
+- Handled requirement gathering, design, development and deployment for 8 client projects.
+- Managed client communication, timelines and post-launch fixes.
+
+Open-Source Contributions
+- Merged 12 pull requests to open-source JavaScript projects, including accessibility fixes in a React UI component library and documentation improvements for a Node.js CLI tool.
+- Participated in Hacktoberfest 2024 and 2025.
+
+ACHIEVEMENTS
+- Self-taught through online courses and documentation; completed a full-stack web development certificate.
+- Top 10 team at a 36-hour city-level hackathon with a civic-issue reporting app.
+- Runs a small weekly coding study group for juniors in college.

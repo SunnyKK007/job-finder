@@ -1,0 +1,38 @@
+PRIYA NAIR
+Email: priya.nair@example.com | Location: Coimbatore, Tamil Nadu | GitHub: github.com/priya-nair-example
+
+EDUCATION
+B.E. in Computer Science and Engineering
+Sri Venkatesa College of Engineering and Technology (affiliated to Anna University) | Expected graduation: May 2026 | CGPA: 7.6 / 10
+Relevant coursework: Database Management Systems, Object Oriented Programming, Computer Networks, Software Engineering, Web Technologies
+
+SKILLS
+Languages: Java, SQL, JavaScript, HTML, CSS
+Backend: Spring Boot, Spring Data JPA, Spring Security, Hibernate, REST APIs, JUnit, Mockito
+Databases: MySQL, PostgreSQL, basic Redis
+Tools: Git, Maven, Postman, IntelliJ IDEA, Docker (basics), Linux command line
+Concepts: MVC architecture, JWT authentication, database normalization, unit testing
+
+PROJECTS
+College Placement Portal
+- Built a Spring Boot and MySQL application for students to register for campus drives and track application status.
+- Implemented role-based access for students, coordinators and admins using Spring Security with JWT.
+- Wrote 60+ JUnit tests; deployed on a college server and used by around 400 final-year students during one placement season.
+
+Library Management REST API
+- Designed REST endpoints for book issue, return and fine calculation with PostgreSQL and Spring Data JPA.
+- Added pagination, search filters and input validation; documented the API with Swagger.
+
+Expense Splitter Web App
+- Made a small full-stack app with a Spring Boot backend and plain JavaScript frontend to split shared expenses among friends.
+- Used scheduled jobs to send email reminders for pending dues.
+
+EXPERIENCE
+No formal internship yet.
+- Completed a 6-week online Java full-stack training program with a final capstone project.
+- Volunteer web coordinator for the department symposium: maintained the event registration page for 1,200 participants.
+
+ACHIEVEMENTS
+- Solved 350+ problems on LeetCode and HackerRank (Java); 5-star Java badge on HackerRank.
+- Second place in an inter-college coding contest conducted by the IT department.
+- Oracle Certified Associate, Java SE (preparing for Professional level).

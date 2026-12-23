@@ -1,0 +1,37 @@
+KARAN VERMA
+Email: karan.verma@example.com | Location: Delhi
+
+EDUCATION
+B.Sc (Honours) in Statistics
+Hindu College, University of Delhi | Expected graduation: June 2026 | CGPA: 8.2 / 10
+Relevant coursework: Probability Theory, Statistical Inference, Regression Analysis, Sampling Techniques, Time Series, Design of Experiments
+
+SKILLS
+Data: SQL (PostgreSQL, MySQL), advanced Excel (pivot tables, VLOOKUP/XLOOKUP, Power Query), Power BI (DAX, data modelling), Tableau (basics)
+Programming: Python (pandas, NumPy, matplotlib, seaborn, statsmodels), R (basics)
+Analysis: hypothesis testing, A/B testing, cohort analysis, regression, forecasting
+Other: Google Sheets, Jira (basics), clear written reporting
+
+PROJECTS
+E-commerce Sales Dashboard
+- Cleaned and modelled 1 lakh rows of public retail order data in Power BI with a star schema.
+- Built a dashboard tracking revenue, repeat-purchase rate and category trends with drill-down by region.
+- Found that 18% of customers generated 62% of revenue; recommended a loyalty-focused campaign.
+
+Customer Churn Analysis for a Telecom Dataset
+- Used SQL for feature extraction and Python logistic regression to identify churn drivers.
+- Model achieved 0.81 ROC-AUC; contract type and support-call count were the strongest predictors.
+
+Air Quality Time Series Forecasting
+- Forecast daily PM2.5 for Delhi using public monitoring data with SARIMA; MAPE of 14% on a held-out month.
+
+EXPERIENCE
+Data Analytics Intern | A Gurugram-based consumer lending company | May 2025 to July 2025
+- Wrote SQL queries to build weekly reports on loan applications, approvals and disbursal funnel drop-offs.
+- Automated a manual Excel report with Python and Power BI, cutting preparation time from 4 hours to 30 minutes per week.
+- Ran an analysis on application form drop-offs that led the product team to shorten one form step.
+
+ACHIEVEMENTS
+- Microsoft Power BI Data Analyst certification (PL-300).
+- Winner of an inter-college data analysis case competition.
+- Volunteer tutor for school students in mathematics through a college NSS initiative.

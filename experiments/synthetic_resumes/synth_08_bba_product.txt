@@ -1,0 +1,38 @@
+MEERA KAPOOR
+Email: meera.kapoor@example.com | Location: Bengaluru, Karnataka | Portfolio: meerakapoor-example.notion.site
+
+EDUCATION
+Bachelor of Business Administration (BBA)
+Christ University, Bengaluru | Expected graduation: April 2026 | CGPA: 8.5 / 10
+Relevant coursework: Marketing Management, Consumer Behaviour, Business Analytics, Entrepreneurship, Operations Management, Digital Marketing
+
+SKILLS
+Product and growth: user interviews, persona building, funnel analysis, A/B test design, product requirement documents
+No-code tools: Notion, Airtable, Zapier, Bubble (basics), Webflow, Typeform
+Analytics: Google Analytics 4, Mixpanel (basics), Excel and Google Sheets, SQL (beginner)
+Design: Figma (wireframes), Canva
+Other: market sizing, competitor analysis, social media campaigns, presentation skills
+
+PROJECTS
+Market Research: Quick-Commerce Habits of College Students
+- Designed and ran a survey with 420 responses and 15 follow-up interviews across three Bengaluru colleges.
+- Segmented users by ordering frequency and identified late-night snacks and stationery as unmet categories.
+- Presented a 20-slide report with market sizing to a faculty panel; graded highest in the cohort.
+
+No-Code Event Booking App for a Campus Club
+- Built a booking flow using Webflow, Airtable and Zapier that handled 900 registrations for a cultural fest.
+- Reduced manual coordination by automating confirmation emails and waitlist updates.
+
+Growth Experiment for a Student Notes Platform
+- Ran a 4-week referral experiment for a peer-run notes website; sign-ups grew 35% versus the previous month.
+
+EXPERIENCE
+Startup Operations Intern | A Bengaluru-based early-stage D2C wellness startup | May 2025 to July 2025
+- Built an Airtable-based order tracking system connecting the website, warehouse and customer support.
+- Analysed customer support tickets and grouped complaints into themes; two fixes were adopted in the checkout flow.
+- Coordinated with 6 vendors on packaging timelines and maintained weekly operations reports for the founders.
+
+ACHIEVEMENTS
+- Winner of an intercollegiate product case competition (fintech theme).
+- Google Analytics certification.
+- Head of the college Entrepreneurship Cell outreach team.

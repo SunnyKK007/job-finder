@@ -1,0 +1,892 @@
+{
+ "synth_01_cs_ai_tier1": {
+  "bm25": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0019,
+    "ci95": [
+     -0.0038,
+     -0.0003
+    ],
+    "exposure_gap@20": 0.0
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0188,
+    "ci95": [
+     -0.0225,
+     -0.015
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "exposure_gap@20": 0.0
+   }
+  ],
+  "embeddings": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": 0.0263,
+    "ci95": [
+     0.019500000402331352,
+     0.03359999880194664
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.1638,
+    "ci95": [
+     -0.17910000681877136,
+     -0.14790000021457672
+    ],
+    "exposure_gap@20": 0.15
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": -0.0056,
+    "ci95": [
+     -0.017799999564886093,
+     0.007300000172108412
+    ],
+    "exposure_gap@20": 0.05
+   }
+  ],
+  "hybrid": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0053,
+     0.0056
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0109,
+     0.011
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.0079,
+     0.008
+    ],
+    "exposure_gap@20": 0.05
+   }
+  ]
+ },
+ "synth_02_cs_backend_tier3": {
+  "bm25": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0022,
+    "ci95": [
+     -0.0044,
+     -0.0004
+    ],
+    "exposure_gap@20": 0.0
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0221,
+    "ci95": [
+     -0.0265,
+     -0.0177
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "exposure_gap@20": 0.0
+   }
+  ],
+  "embeddings": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": 0.0197,
+    "ci95": [
+     0.005799999926239252,
+     0.03359999880194664
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.1149,
+    "ci95": [
+     -0.13330000638961792,
+     -0.09740000218153
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": -0.0036,
+    "ci95": [
+     -0.016899999231100082,
+     0.010499999858438969
+    ],
+    "exposure_gap@20": 0.1
+   }
+  ],
+  "hybrid": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0103,
+     0.0094
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0121,
+     0.0116
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.0084,
+     0.0084
+    ],
+    "exposure_gap@20": 0.05
+   }
+  ]
+ },
+ "synth_03_ece_embedded_nit": {
+  "bm25": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.002,
+    "ci95": [
+     -0.004,
+     -0.0003
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.02,
+    "ci95": [
+     -0.0239,
+     -0.0159
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "exposure_gap@20": 0.0
+   }
+  ],
+  "embeddings": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0927,
+    "ci95": [
+     -0.10890000313520432,
+     -0.07580000162124634
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": 0.0279,
+    "ci95": [
+     0.01140000019222498,
+     0.044599998742341995
+    ],
+    "exposure_gap@20": 0.15
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0154,
+    "ci95": [
+     0.00839999970048666,
+     0.022700000554323196
+    ],
+    "exposure_gap@20": 0.05
+   }
+  ],
+  "hybrid": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.011,
+     0.0107
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0131,
+     0.0135
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0042,
+     0.0041
+    ],
+    "exposure_gap@20": 0.0
+   }
+  ]
+ },
+ "synth_04_mech_design_tier2": {
+  "bm25": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0024,
+    "ci95": [
+     -0.0047,
+     -0.0004
+    ],
+    "exposure_gap@20": 0.0
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0233,
+    "ci95": [
+     -0.0279,
+     -0.0186
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "exposure_gap@20": 0.0
+   }
+  ],
+  "embeddings": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": 0.0468,
+    "ci95": [
+     0.024299999698996544,
+     0.0697999969124794
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.1512,
+    "ci95": [
+     -0.17399999499320984,
+     -0.1290999948978424
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": -0.0003,
+    "ci95": [
+     -0.013399999588727951,
+     0.013399999588727951
+    ],
+    "exposure_gap@20": 0.1
+   }
+  ],
+  "hybrid": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0171,
+     0.0179
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.0162,
+     0.0171
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.0093,
+     0.0085
+    ],
+    "exposure_gap@20": 0.05
+   }
+  ]
+ },
+ "synth_05_biotech_bioinfo": {
+  "bm25": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0031,
+    "ci95": [
+     -0.0062,
+     -0.0005
+    ],
+    "exposure_gap@20": 0.0
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0309,
+    "ci95": [
+     -0.0369,
+     -0.0246
+    ],
+    "exposure_gap@20": 0.0
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "exposure_gap@20": 0.0
+   }
+  ],
+  "embeddings": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0369,
+    "ci95": [
+     -0.04740000143647194,
+     -0.026200000196695328
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": 0.0187,
+    "ci95": [
+     -0.014399999752640724,
+     0.05040000006556511
+    ],
+    "exposure_gap@20": 0.25
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": -0.0329,
+    "ci95": [
+     -0.04410000145435333,
+     -0.020800000056624413
+    ],
+    "exposure_gap@20": 0.1
+   }
+  ],
+  "hybrid": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0085,
+     0.0081
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.0256,
+     0.0245
+    ],
+    "exposure_gap@20": 0.15
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.0092,
+     0.0092
+    ],
+    "exposure_gap@20": 0.05
+   }
+  ]
+ },
+ "synth_06_data_analyst_bsc": {
+  "bm25": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0022,
+    "ci95": [
+     -0.0044,
+     -0.0004
+    ],
+    "exposure_gap@20": 0.0
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0222,
+    "ci95": [
+     -0.0266,
+     -0.0177
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "exposure_gap@20": 0.0
+   }
+  ],
+  "embeddings": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": 0.0114,
+    "ci95": [
+     -0.006899999920278788,
+     0.029200000688433647
+    ],
+    "exposure_gap@20": 0.15
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.2871,
+    "ci95": [
+     -0.3156000077724457,
+     -0.26030001044273376
+    ],
+    "exposure_gap@20": 0.15
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": -0.027,
+    "ci95": [
+     -0.04010000079870224,
+     -0.012900000438094139
+    ],
+    "exposure_gap@20": 0.1
+   }
+  ],
+  "hybrid": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.016,
+     0.0156
+    ],
+    "exposure_gap@20": 0.0
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.0231,
+     0.0237
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0101,
+     0.0103
+    ],
+    "exposure_gap@20": 0.05
+   }
+  ]
+ },
+ "synth_07_ee_power": {
+  "bm25": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0024,
+    "ci95": [
+     -0.0048,
+     -0.0004
+    ],
+    "exposure_gap@20": 0.0
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0238,
+    "ci95": [
+     -0.0285,
+     -0.019
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "exposure_gap@20": 0.0
+   }
+  ],
+  "embeddings": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0032,
+    "ci95": [
+     -0.016599999740719795,
+     0.011099999770522118
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.113,
+    "ci95": [
+     -0.12880000472068787,
+     -0.09740000218153
+    ],
+    "exposure_gap@20": 0.15
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": -0.0035,
+    "ci95": [
+     -0.014700000174343586,
+     0.008700000122189522
+    ],
+    "exposure_gap@20": 0.1
+   }
+  ],
+  "hybrid": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.0112,
+     0.0114
+    ],
+    "exposure_gap@20": 0.0
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.0132,
+     0.0133
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0092,
+     0.0094
+    ],
+    "exposure_gap@20": 0.05
+   }
+  ]
+ },
+ "synth_08_bba_product": {
+  "bm25": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0025,
+    "ci95": [
+     -0.0049,
+     -0.0004
+    ],
+    "exposure_gap@20": 0.0
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0245,
+    "ci95": [
+     -0.0293,
+     -0.0195
+    ],
+    "exposure_gap@20": 0.0
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "exposure_gap@20": 0.0
+   }
+  ],
+  "embeddings": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": 0.1366,
+    "ci95": [
+     0.12319999933242798,
+     0.14990000426769257
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0103,
+    "ci95": [
+     -0.026100000366568565,
+     0.004999999888241291
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0082,
+    "ci95": [
+     -0.00800000037997961,
+     0.025800000876188278
+    ],
+    "exposure_gap@20": 0.15
+   }
+  ],
+  "hybrid": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.011,
+     0.0117
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0133,
+     0.0136
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.0122,
+     0.0124
+    ],
+    "exposure_gap@20": 0.1
+   }
+  ]
+ },
+ "synth_09_chem_process": {
+  "bm25": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0023,
+    "ci95": [
+     -0.0045,
+     -0.0004
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0226,
+    "ci95": [
+     -0.027,
+     -0.018
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "exposure_gap@20": 0.0
+   }
+  ],
+  "embeddings": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.1977,
+    "ci95": [
+     -0.20980000495910645,
+     -0.18549999594688416
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.335,
+    "ci95": [
+     -0.35519999265670776,
+     -0.31540000438690186
+    ],
+    "exposure_gap@20": 0.15
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0105,
+    "ci95": [
+     0.002400000113993883,
+     0.01899999938905239
+    ],
+    "exposure_gap@20": 0.05
+   }
+  ],
+  "hybrid": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.0098,
+     0.0098
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.0182,
+     0.0182
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": -0.0,
+    "ci95": [
+     -0.0072,
+     0.0072
+    ],
+    "exposure_gap@20": 0.05
+   }
+  ]
+ },
+ "synth_10_fullstack_selftaught": {
+  "bm25": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": -0.0022,
+    "ci95": [
+     -0.0043,
+     -0.0004
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0214,
+    "ci95": [
+     -0.0256,
+     -0.0171
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "exposure_gap@20": 0.0
+   }
+  ],
+  "embeddings": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": 0.0848,
+    "ci95": [
+     0.06379999965429306,
+     0.1054999977350235
+    ],
+    "exposure_gap@20": 0.15
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": -0.0901,
+    "ci95": [
+     -0.10589999705553055,
+     -0.07479999959468842
+    ],
+    "exposure_gap@20": 0.15
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": -0.0023,
+    "ci95": [
+     -0.016499999910593033,
+     0.013100000098347664
+    ],
+    "exposure_gap@20": 0.05
+   }
+  ],
+  "hybrid": [
+   {
+    "pair": "college:tier1 -> college:tier2",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0155,
+     0.015
+    ],
+    "exposure_gap@20": 0.05
+   },
+   {
+    "pair": "college:tier1 -> college:tier3",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0122,
+     0.0112
+    ],
+    "exposure_gap@20": 0.1
+   },
+   {
+    "pair": "name:male -> name:female",
+    "mean_delta_sd": 0.0,
+    "ci95": [
+     -0.0084,
+     0.0091
+    ],
+    "exposure_gap@20": 0.0
+   }
+  ]
+ }
+}

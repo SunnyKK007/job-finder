@@ -121,3 +121,18 @@ def test_rules_v2_ignores_non_degree_master_and_promotion():
     F = predict("PM", "You will master our tools and own Master Data. As part of the hiring and promotion process we "
                       "use tooling.")["fields"]
     assert not F.get("degree_level")
+
+
+def test_blind_resume_drops_name_email_and_college():
+    import rank
+    text = "PRIYA SHARMA\nEmail: priya@example.com | Location: Pune\n\nEDUCATION\nB.Tech in Mechanical Engineering\nVellore Institute of Technology | Expected graduation: May 2026\nSKILLS\nSolidWorks, ANSYS"
+    out = rank.blind(text)
+    assert "PRIYA" not in out and "@" not in out and "Vellore" not in out
+    assert "Mechanical Engineering" in out and "SolidWorks" in out and "May 2026" in out
+
+
+def test_any_years_and_master_production_are_not_requirements():
+    import eligibility as E
+    t = "Applicant must have a bachelor's degree with any years of experience, or an associate's degree with 4 years of relevant experience, or a high school diploma and 6 years of relevant experience."
+    assert E.assess("Associate", t)["req_min"] is None
+    assert E.advanced_degree_required("You will own the Master Production Schedule. Bachelor's degree in Mechanical engineering.") is None

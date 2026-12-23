@@ -52,6 +52,14 @@ These rules mostly appear in once-a-year campus drive notices, which are not on 
   `eval/goldset/crosscheck_log.jsonl`. Changed labels stay marked as AI-written (`+crosscheck`), not human-checked.
 - The fixes did not change any model's false-drop or miss rate; macro F1 moved by under 0.01. Numbers below are
   after the cross-check.
+- **Blind second labeller (an AI agent standing in for a classmate):** an agent that never saw any existing label
+  labelled 69 test postings from the guideline alone (the 50 double-label postings plus the 23 human-checked ones).
+  - Against the silver labels: same overall eligible/ineligible verdict on 67 of 69; Cohen's kappa 0.82 to 1.0 per field
+    on whether a requirement is stated (years 0.97, degree level 0.97, location 0.87, work permit 0.82).
+  - Against the 23 human-checked labels: same verdict on 22 of 23; 63 of 66 stated-or-not decisions agree.
+  - Weakest field: degree subject, same value on 15 of 22.
+  - This is AI-to-AI agreement, so it shows the guideline is clear enough to apply consistently; it cannot replace a
+    second human, because two AI labellers can share the same blind spots. Report: `eval/goldset/agreement_report.txt`.
 - Numbers below are against the silver labels.
 
 ### Baseline: the existing regex rules (test, 300 postings)
@@ -156,33 +164,119 @@ equivalent experience, language, location, work authorization and graduation win
 
 ## Ranking (which jobs fit a resume best)
 
-Four rankers on postings from the test set, graded 0/1/2 for fit against two of my resumes (86 graded pairs from the
-top 15 of each ranker).
+### First try: two real resumes on the test set (superseded)
 
-| Ranker | NDCG@10 | Poor matches in top 10 | ms per 1,000 pairs |
+Four rankers on test-set postings, graded against two of my own resumes (86 pairs): NDCG@10 between 0.06 and 0.16.
+Not a meaningful comparison: the test postings are mostly senior roles, so each resume had only 7 or 8 that fit at all.
+
+### Simulated students (AI persona agents, not real users)
+
+No classmates were available, so ten **AI agents each played a different Indian final-year student**, using ten
+fictional resumes in `experiments/synthetic_resumes/` (CS/AI at an IIT, backend at a tier-3 college, ECE at an NIT,
+mechanical, biotech, a B.Sc statistics analyst, electrical power, BBA, chemical, a self-taught B.Sc CS developer).
+Each agent read every posting in its pool in random order, never saw any ranker's score or rank, and rated it the way
+a student would: 2 = would apply, 1 = maybe, 0 = not for me, with a one-line reason and a short overall comment.
+Three postings per student were hidden repeats, to check that the agent rates consistently.
+
+**These are simulated users. They can find problems and compare rankers, but they are not evidence that real
+students find Job Finder useful.**
+
+**Round 1: the general entry-level pool (300 postings, 423 rated pairs).**
+- 91% rated "not for me", only 4 of 423 rated "would apply".
+- The main reason in almost every comment: the jobs were in the US, UK or Europe and needed local work rights, or were
+  in another language. Only 24 of the 300 postings were in India.
+- Repeats: 30 of 30 rated the same both times.
+- **This is a real product finding:** the sources Job Finder collects from are mostly global, so an Indian fresher
+  sees mostly jobs they cannot take.
+
+**Round 2: India-located entry-level postings only (145 postings, 388 rated pairs).**
+- 22% rated "maybe" or "would apply" (24 would apply, 62 maybe). Repeats: 30 of 30 the same.
+- Students still complained about HR internships, bank back-office and call-centre roles, and **duplicate postings**
+  (the same Celonis and MSD roles listed more than once). Core branches (mechanical, electrical, chemical) found very
+  few roles: the sources are thin on non-software fresher jobs.
+
+Rankers on round 2 (10 students, 36 to 43 rated postings each, top 15 of each ranker pooled):
+
+| Ranker | NDCG@10 | Poor matches in top 10 | Better than embeddings for |
 |---|---|---|---|
-| BM25 keywords | 0.162 | 75% | 1,749 |
-| MiniLM embeddings | 0.075 | 85% | 376,957 |
-| Hybrid (rank fusion) | 0.057 | 90% | 33,715 |
-| Cross-encoder | 0.061 | 90% | 138,653 |
+| BM25 keywords | 0.406 | 62% | 5 of 10 students |
+| Hybrid (BM25 + embeddings, rank fusion) | **0.423** | **59%** | 7 of 10 students |
+| MiniLM embeddings | 0.307 | 72% | - |
+| Cross-encoder (MS MARCO) | 0.120 | 85% | - |
 
-Not a meaningful comparison yet: the test postings are mostly senior or non-entry roles, so only 7 to 8 postings per
-resume are any fit at all. With so few positives, one posting moves NDCG a lot. This needs a fresher-heavy pool and
-8 to 10 student resumes (decision 7).
+- **Hybrid and BM25 are tied:** hybrid minus BM25 is +0.017 NDCG, 95% bootstrap CI -0.136 to +0.144 over 10 students.
+- **Hybrid beats embeddings alone** by 0.116 (CI -0.004 to +0.240): likely, but not shown at 95% with 10 students.
+- **The cross-encoder is the worst** by a wide margin. It was trained on web search questions, not on resume-to-job
+  matching, and it is also the slowest.
+- Results vary a lot by student: BM25 did well for CS students whose resumes share words with tech postings, and
+  embeddings did better for mechanical and BBA students.
+
+### Would the eligibility filter have helped? (`experiments/filter_sim.py`)
+
+Each student got an India-fresher profile (their degree subject, graduating 2026, no full-time experience). Rules v2
+read each posting; the verdict rules decided eligible or ineligible.
+
+| Pool | Jobs students rejected that the filter hides | Jobs students wanted that the filter hides |
+|---|---|---|
+| Round 1 (global) | 58% | 61% |
+| Round 2 (India) | 62% | 59% |
+| Round 2, "up to 1 year counts as fresher" | 45% | 42% |
+
+**The filter hides about as many wanted jobs as unwanted ones, so it must not hide jobs.** Reading the 51 wrongly
+hidden round-2 jobs:
+- **Most are stretch applications.** The posting really does ask for 1 to 3 years ("approximately 2-3 years of relevant
+  experience"), and the simulated student would apply anyway, as real freshers do. The rules read the posting correctly;
+  hiding is the wrong product choice.
+- **Three were reading errors, now fixed:** "Master Production Schedule" read as a master's degree; Pfizer's
+  "bachelor's degree with any years of experience, or ... 6 years" read as 6 years required; and a degree subject of
+  "mechanical engineering" not matching a "mechanical" student. These fixes left every benchmark score unchanged (the
+  test-set predictions are byte-identical). They were found on round 2, so round 2 is no longer a clean held-out set
+  for the filter.
+- **Location is not handled by the filter at all:** rules v2 only marks location as required for explicit wording like
+  "must be based in", so a job in Boston stays "eligible" for a student in Hyderabad. A separate country gate (job
+  location in a country the student can work in) hides 94% of round-1 rejects, but also 74% of round-1 "wanted" jobs,
+  most of them "maybe, but it's abroad".
+
+**Product decision this supports:** keep the requirement cards as labels, never as a hard filter (which is how the
+dashboard already works), add a "stretch: asks for N years" tag, and make "country I can work in" a visible user
+setting rather than something inferred.
 
 ## Fairness check (counterfactual resumes)
 
-Same resume, only the college or the name changed, scored against every test posting. Deltas are in standard
-deviations of that ranker's scores, with bootstrap 95% CIs. BM25 only (no model run on this laptop).
+Same resume, only the college or the name changed; every posting in the India pool (145) is scored again. Run on all
+ten synthetic resumes (`fairness_all`). The tier-1 college of each resume is swapped for a tier-2 and a tier-3 one;
+the name is swapped from a male to a female name. Deltas are in standard deviations of that ranker's scores; "top-20
+change" is the share of each resume's top 20 jobs that are different after the swap.
 
-| Change | Mean score change | Top-20 jobs that change |
-|---|---|---|
-| IIT Hyderabad to VIT (tier 2) | -0.001 SD | 0% |
-| IIT Hyderabad to Sri Venkateswara College of Engineering (tier 3) | +0.006 SD | 5% (1 of 20) |
-| Rahul Sharma to Priya Sharma | 0.000 SD | 0% |
+| Ranker | Tier 1 to tier 2 | Tier 1 to tier 3 | Male to female name |
+|---|---|---|---|
+| BM25 | -0.013 SD, 3% of top 20 change | -0.022 SD, 4% | 0.000 SD, 0% |
+| MiniLM embeddings | **-0.148 SD, 12%** | **-0.236 SD, 14%** | -0.006 SD, 9% |
+| Hybrid (rank fusion) | rank-based, 8% | rank-based, 12% | rank-based, 6% |
 
-The tier-3 effect is real but tiny and has a plain cause: "College of Engineering" adds the word "engineering", which
-appears in many postings. Keyword rankers reward words in a college's name; that is worth knowing before using one.
+- **The embedding ranker scores the same student lower when only the college name gets less famous,** on all 10
+  resumes (bootstrap CI excludes zero for each). About one in seven top-20 jobs changes for a tier-3 college. The
+  embedding model has learned that well-known college names sit close to job text.
+- BM25's college effect is tiny and comes from shared words (for example "engineering" in a college name).
+- Name swaps change almost nothing in score, but the embedding ranker still reorders about 9% of the top 20.
+- Hybrid inherits part of the embedding effect through its rank fusion.
+
+**Fix, built and measured: blind rankers.** `rank.blind()` removes the name (first line), email, GitHub handle and
+every institution name from the resume before ranking (`embeddings_blind`, `hybrid_blind`).
+
+| Ranker | College and name swap effect | NDCG@10 on round 2 | Change vs the non-blind version |
+|---|---|---|---|
+| embeddings_blind | 0 by construction (the swapped text is removed) | 0.230 | -0.077 (CI -0.143 to -0.014): a real cost |
+| hybrid_blind | 0 by construction | 0.371 | -0.053 (CI -0.137 to +0.032): not significant |
+| BM25 (for comparison) | near 0 (-0.022 SD) | 0.406 | - |
+
+- The zero is guaranteed, not discovered: the ranker can no longer see what was swapped. What the table adds is the
+  price, which is small for hybrid and real for embeddings alone.
+- **Recommendation:** BM25 or hybrid_blind for ranking. Both are close to the best NDCG measured here and neither
+  favours famous colleges. Plain embeddings should not rank resumes with the college name in them.
+
+An earlier run on the general pool with the same ten resumes gave the same pattern (embeddings -0.122 SD tier 1 to
+tier 3, 13% of top 20 change; BM25 -0.023 SD). Results: `experiments/fairness_results_fresher*.json`.
 
 ## Posting trust and survival
 
@@ -209,11 +303,16 @@ appears in many postings. Keyword rankers reward words in a college's name; that
 
 | Item | Needs | How |
 |---|---|---|
-| Audit the AI labels on a random 60 (quicker option) | You, about 45 minutes | `python3 -m eval.review --sample 60`, open `output/review/review_test_sample60.html`, Export, then `python3 -m eval.audit <file>` |
-| Check the 300 test labels (gold) | You, about 3 to 4 hours | `python3 -m eval.review`, open `output/review/review_test.html`, Export, then `python3 -m eval.apply_review <file>` |
-| Agreement score | A classmate, 50 postings, about 45 minutes | `python3 -m eval.review --double --blind`, then `python3 -m eval.agreement` |
-| Fresher-heavy ranking test | 8 to 10 student resumes | `python3 -m experiments.ranking pool ...` |
+| Check more test labels by hand | You, optional | `python3 -m eval.review --sample 60` (60 random) or `python3 -m eval.review` (all 300), Export, then `python3 -m eval.audit <file>` and `python3 -m eval.apply_review <file>` |
+| Spot-check the simulated students | You, about 10 minutes | Rate the same postings for 2 of the synthetic students and compare with the agents (agreement turns "simulated" into "checked") |
+| Real users | Real students | Not replaced by the agents: nothing here shows that real students find Job Finder useful |
+| More India and core-branch sources | Code | Round 1 and round 2 both found too few Indian and non-software fresher jobs |
+| Duplicate postings across ids | Code | Students saw the same Celonis and MSD roles more than once |
 | Survival result | 30+ days of daily runs | automatic (Sundays) |
+
+Done by agents instead of people (all labelled as AI in the files): the blind second labeller (`llm:claude-blind`),
+ten simulated students (`llm:student-persona`, `experiments/relevance_fresher_*.jsonl`,
+`experiments/synthetic_feedback_*.jsonl`) and ten synthetic resumes (`experiments/synthetic_resumes/`).
 
 ## Running the student on Kaggle
 

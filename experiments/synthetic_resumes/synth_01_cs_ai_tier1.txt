@@ -1,0 +1,40 @@
+ARJUN MEHRA
+Email: arjun.mehra@example.com | Location: Kanpur, Uttar Pradesh | GitHub: github.com/arjun-mehra-example
+
+EDUCATION
+B.Tech in Computer Science and Engineering
+Indian Institute of Technology Kanpur | Expected graduation: May 2026 | CGPA: 9.1 / 10
+Relevant coursework: Machine Learning, Deep Learning, Natural Language Processing, Data Structures and Algorithms, Operating Systems, Probability and Statistics
+
+SKILLS
+Languages: Python, C++, SQL, Bash
+ML/AI: PyTorch, Hugging Face Transformers, scikit-learn, LangChain, vLLM, LoRA/QLoRA fine-tuning, RAG pipelines, FAISS
+Tools: Git, Docker, Linux, Weights & Biases, FastAPI, AWS EC2 and S3
+Concepts: transformer architectures, embeddings, evaluation of LLMs, distributed training basics
+
+PROJECTS
+Retrieval-Augmented QA for Hindi-English Legal Documents
+- Built a RAG system over 12,000 court judgments using multilingual embeddings and FAISS, with a reranker stage.
+- Improved answer exact-match from 41% to 58% over a baseline by adding hybrid BM25 + dense retrieval.
+- Served the model with FastAPI and vLLM; median latency 900 ms on a single A10 GPU.
+
+Parameter-Efficient Fine-Tuning of a 7B Model for Code Review Comments
+- Fine-tuned an open 7B model with QLoRA on 40,000 pull-request comment pairs.
+- Designed an LLM-as-judge evaluation plus human rating on 300 samples; judged helpfulness rose by 22%.
+
+Course Project: Speech Command Recognition on Edge Devices
+- Trained a small CNN on 35 keyword classes; quantized to INT8 for a Raspberry Pi with under 2% accuracy loss.
+
+EXPERIENCE
+Machine Learning Intern | A Bengaluru-based conversational AI startup | May 2025 to July 2025
+- Built an intent-classification model for customer support chats in five Indian languages, reaching 91% macro-F1.
+- Wrote a data-cleaning pipeline that removed duplicate and noisy samples from 1.2 million chat logs.
+- Added offline evaluation dashboards in Weights & Biases used by the team for weekly model reviews.
+
+Undergraduate Research Assistant | NLP Lab, Department of CSE | Aug 2024 to Present
+- Studying hallucination detection in long-context summarization; co-author on a workshop paper under review.
+
+ACHIEVEMENTS
+- Teaching Assistant for Introduction to Machine Learning (250 students), 2025.
+- Top 3% in a national-level Kaggle-style NLP hackathon organized by a technical fest.
+- Department rank 6 in a batch of 120.

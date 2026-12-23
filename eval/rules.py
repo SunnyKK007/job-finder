@@ -47,8 +47,8 @@ def field_verdict(field, req, profile, label):
     if field == "degree_field":
         want = {f.lower() for f in req}
         mine = profile.get("degree_field", "").lower()
-        if "any" in want or mine in want:
-            return "met"
+        if "any" in want or mine in want or (mine and any(mine in w or w in mine for w in want if len(w) > 3)):
+            return "met"  # "mechanical" matches "mechanical engineering"
         if "relevant" in want:
             return "unknown"
         if mine in CS_LIKE and want & CS_LIKE:

@@ -1,0 +1,38 @@
+ANANYA IYER
+Email: ananya.iyer@example.com | Location: Chennai, Tamil Nadu | GitHub: github.com/ananya-iyer-example
+
+EDUCATION
+B.Tech in Biotechnology
+SRM Institute of Science and Technology, Chennai | Expected graduation: May 2027 | CGPA: 8.7 / 10
+Relevant coursework: Molecular Biology, Genetic Engineering, Bioinformatics, Biostatistics, Immunology, Genomics
+
+SKILLS
+Programming: Python (pandas, NumPy, Biopython, matplotlib), R (basics, DESeq2), Bash
+Bioinformatics: FastQC, Trimmomatic, BWA, STAR, SAMtools, GATK basics, BLAST, Snakemake, NCBI and Ensembl databases
+Wet lab: PCR, gel electrophoresis, DNA extraction, bacterial culture, ELISA
+Tools: Git, Linux, Jupyter, Conda
+Concepts: RNA-seq analysis, variant calling, sequence alignment, multiple hypothesis correction
+
+PROJECTS
+Reproducible RNA-seq Pipeline for Differential Gene Expression
+- Built a Snakemake pipeline (FastQC, Trimmomatic, STAR, featureCounts, DESeq2) on a public RNA-seq dataset with 12 samples.
+- Identified 340 differentially expressed genes under drought stress in rice; produced volcano plots and GO enrichment.
+- Packaged with Conda environments so the full run reproduces with one command.
+
+Variant Calling on Bacterial Genomes
+- Aligned short reads from 20 clinical E. coli isolates with BWA and called SNPs with a GATK-style workflow.
+- Flagged known antibiotic-resistance mutations by cross-referencing a public resistance gene database.
+
+Lab Research Project: Antimicrobial Activity of Plant Extracts
+- Worked in the department microbiology lab on extracts from three medicinal plants against two bacterial strains.
+- Ran disc diffusion and MIC assays in triplicate; analysed results in Python with ANOVA.
+
+EXPERIENCE
+Summer Research Intern | Department Genomics Lab (faculty-guided project) | May 2025 to July 2025
+- Wrote Python scripts to automate quality reports for 60 sequencing runs, saving about 5 hours per week for the lab.
+- Assisted in DNA extraction and library QC for a microbial diversity study.
+
+ACHIEVEMENTS
+- Poster presentation at a national bioinformatics student symposium.
+- Completed an online specialization in genomic data science.
+- Secretary of the department Biotech Club.

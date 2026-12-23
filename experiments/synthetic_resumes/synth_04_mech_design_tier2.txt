@@ -1,0 +1,39 @@
+SNEHA DESHMUKH
+Email: sneha.deshmukh@example.com | Location: Pune, Maharashtra
+
+EDUCATION
+B.Tech in Mechanical Engineering
+Government College of Engineering, Pune (state government institute) | Expected graduation: May 2026 | CGPA: 8.0 / 10
+Relevant coursework: Machine Design, Strength of Materials, Thermodynamics, Manufacturing Processes, Finite Element Analysis, CAD/CAM
+
+SKILLS
+Design: SolidWorks, AutoCAD, CATIA (basics), GD&T, engineering drawing
+Analysis: ANSYS Mechanical (static structural, modal, thermal), ANSYS Fluent (basics)
+Manufacturing: CNC programming (G-code basics), lean manufacturing, 5S, sheet metal design
+Other: MATLAB, MS Excel, Minitab (basics)
+Concepts: design for manufacturing, tolerance stack-up, failure analysis
+
+PROJECTS
+Design and Analysis of a Lightweight Go-Kart Chassis
+- Modelled a tubular chassis in SolidWorks for a student go-kart team; ran static and modal analysis in ANSYS.
+- Reduced chassis weight by 14% while keeping the factor of safety above 2.0 under front-impact loading.
+- Prepared fabrication drawings with GD&T; the team finished 9th of 40 teams at a national karting event.
+
+Thermal Analysis of a Heat Sink for an LED Street Light
+- Compared three fin geometries in ANSYS steady-state thermal analysis.
+- Selected design lowered peak junction temperature by 11 degrees C at equal material volume.
+
+Fixture Design for a Drilling Operation (Mini Project)
+- Designed a jig to hold a cast bracket for drilling four holes; reduced setup time in a lab trial from 6 to 2 minutes.
+
+EXPERIENCE
+Manufacturing Intern | An automotive components plant, Chakan, Pune | June 2025 to July 2025
+- Studied a machining line for brake components and mapped cycle times at each station.
+- Proposed a revised tool-change sequence that cut changeover time by about 18% in a trial run.
+- Supported quality checks with vernier, micrometer and height gauge; logged defects and prepared a Pareto analysis.
+- Took part in 5S audits on the shop floor.
+
+ACHIEVEMENTS
+- Certified SolidWorks Associate (CSWA).
+- Paper on chassis optimization presented at a state-level student conference.
+- Design head of the college SAE-style student team.

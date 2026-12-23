@@ -1,0 +1,38 @@
+VIKRAM SINGH RATHORE
+Email: vikram.rathore@example.com | Location: Jaipur, Rajasthan
+
+EDUCATION
+B.Tech in Electrical Engineering
+Malaviya National Institute of Technology, Jaipur | Expected graduation: May 2026 | CGPA: 7.4 / 10
+Relevant coursework: Power Systems, Power Electronics, Electrical Machines, Control Systems, Switchgear and Protection, Renewable Energy Systems
+
+SKILLS
+Simulation: MATLAB, Simulink, Simscape Electrical, ETAP (basics), PSCAD (basics)
+Automation: PLC programming basics (ladder logic, Siemens TIA Portal), SCADA fundamentals
+Electrical: load flow analysis, short-circuit studies, relay coordination, transformer testing
+Other: AutoCAD Electrical, MS Excel, Python (basics)
+Concepts: grid integration of solar PV, power quality, protection schemes
+
+PROJECTS
+Grid-Connected Solar PV System with MPPT
+- Modelled a 10 kW grid-tied PV system in Simulink with a boost converter and inverter.
+- Implemented perturb-and-observe MPPT; tracked maximum power with 97% efficiency under varying irradiance.
+- Studied harmonic distortion at the point of common coupling and kept THD under 5% with an LCL filter.
+
+Load Flow and Fault Analysis of an IEEE 14-Bus System
+- Ran Newton-Raphson load flow and symmetrical fault analysis in MATLAB.
+- Compared results with ETAP and wrote a report on bus voltage violations and suggested capacitor placement.
+
+PLC-Based Water Level Controller (Mini Project)
+- Programmed ladder logic for a two-tank level control system on a lab PLC trainer kit with alarm and manual override.
+
+EXPERIENCE
+Summer Intern | A state electricity transmission utility, 220 kV substation, Rajasthan | June 2025 to July 2025
+- Learned substation layout, busbar schemes and operation of circuit breakers, isolators and current transformers.
+- Observed transformer oil testing and relay testing; prepared a report on distance protection settings.
+- Assisted engineers with daily load logs and helped compile monthly outage records in Excel.
+
+ACHIEVEMENTS
+- Scored in the top 10% of the college in a GATE Electrical Engineering mock test series.
+- Member of the IEEE student branch; organized a workshop on electric vehicle charging.
+- Captain of the department cricket team.

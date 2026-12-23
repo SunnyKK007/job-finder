@@ -1,0 +1,35 @@
+Blind agent (llm:claude-blind) vs silver labels, 69 test postings
+69 postings labelled by both
+field                       kappa  value agree
+years_experience            0.969        43/43
+internships_count             1.0          1/1
+degree_level                0.971        33/33
+degree_field                  1.0        15/22
+equivalent_experience_ok      1.0          7/7
+graduation_window             1.0          2/2
+language                      1.0        13/13
+location                     0.87        44/44
+work_authorization          0.818          4/5
+cgpa_min                      1.0            -
+batch_years                   1.0            -
+backlogs_allowed              1.0            -
+bond                          1.0            -
+fresher_signal                1.0        10/10
+
+Blind agent vs human-checked labels, 23 test postings
+23 postings labelled by both
+field                       kappa  value agree
+years_experience            0.823        12/12
+internships_count             1.0          1/1
+degree_level                  1.0        12/12
+degree_field                  1.0          5/6
+equivalent_experience_ok      1.0          1/1
+graduation_window             1.0            -
+language                      1.0          6/6
+location                      0.0        22/22
+work_authorization            1.0          0/1
+cgpa_min                      1.0            -
+batch_years                   1.0            -
+backlogs_allowed              1.0            -
+bond                          1.0            -
+fresher_signal                1.0          2/2

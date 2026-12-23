@@ -1,0 +1,38 @@
+ADITYA PATEL
+Email: aditya.patel@example.com | Location: Vadodara, Gujarat
+
+EDUCATION
+B.Tech in Chemical Engineering
+Institute of Chemical Technology, Mumbai | Expected graduation: May 2027 | CGPA: 7.9 / 10
+Relevant coursework: Mass Transfer, Heat Transfer, Chemical Reaction Engineering, Process Control, Process Equipment Design, Process Safety
+
+SKILLS
+Simulation: Aspen Plus, Aspen HYSYS, DWSIM, MATLAB
+Process: P&ID reading, mass and energy balances, distillation column design, heat exchanger sizing
+Safety: HAZOP basics, process safety management concepts, permit-to-work, MSDS interpretation
+Other: AutoCAD (P&ID), MS Excel, Python (basics)
+Concepts: pinch analysis, PID control tuning, reaction kinetics
+
+PROJECTS
+Simulation and Optimization of a Methanol Synthesis Loop
+- Modelled a methanol plant section in Aspen Plus with reactor, flash separator and recycle stream.
+- Ran sensitivity analysis on pressure and recycle ratio; improved per-pass conversion while cutting compressor duty by 8%.
+
+Design of a Distillation Column for Ethanol-Water Separation
+- Used McCabe-Thiele and Aspen RadFrac to size a column with 22 theoretical stages.
+- Compared reflux ratios against energy cost and selected an operating point with a cost table.
+
+Heat Integration Using Pinch Analysis (Course Project)
+- Applied pinch analysis to a four-stream problem; found a 23% reduction in hot utility demand.
+
+EXPERIENCE
+Plant Intern | A petrochemical complex near Vadodara | May 2025 to July 2025
+- Studied the operation of a distillation unit and helped track key parameters from the DCS.
+- Prepared mass balance checks for one unit using daily plant data and flagged a recurring flow meter mismatch.
+- Attended HAZOP review meetings and safety inductions; prepared a report on permit-to-work and confined space entry procedures.
+- Worked shift rotations with operators to learn startup and shutdown procedures.
+
+ACHIEVEMENTS
+- Completed a NPTEL course in Process Safety with Elite grade.
+- Second place in a national-level plant design competition at a chemical engineering festival.
+- Member of the student chapter of the Indian Institute of Chemical Engineers.

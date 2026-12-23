@@ -185,7 +185,7 @@ def advanced_degree_required(text):
             m = None
         if m and (leads or re.search(r"\b(required|must|minimum|need|hold|holding|completed|have a|with a)\b", seg)):
             return "PhD"
-        m = re.search(r"\b(master'?s?|m\.?\s?sc|m\.?\s?tech|m\.?\s?s\.?|m\.?\s?e\.|mba|advanced degree|graduate degree|post[- ]?graduate degree)(?=\W)", seg)
+        m = re.search(r"\b(master(?:'s|’s|s| degree| of| in)|m\.?\s?sc|m\.?\s?tech|m\.?\s?s\.?|m\.?\s?e\.|mba|advanced degree|graduate degree|post[- ]?graduate degree)(?=\W)", seg)
         if m and (leads or re.search(r"\b(degree|required|must|minimum|hold|completed)\b", seg)) and \
                 not re.search(r"pursuing|studying|enrolled|student", seg):
             return "MBA" if "mba" in m.group(0) else "Master's"
@@ -232,7 +232,11 @@ def fresher_evidence(title, text):
     return hits
 
 
+ANY_YEARS = re.compile(r"(degree with any (?:number of )?years of (?:relevant )?experience)[^.•\n]*", re.I)
+
+
 def assess(title, text):
+    text = ANY_YEARS.sub(r"\1", text)  # tiered "bachelor's with any years, or diploma with 6 years": a degree holder needs none
     asks = experience_asks(text)
     lo, hi = required_years(asks)
     pref = max((a[0] for a in asks if a[2] == "preferred"), default=None)
