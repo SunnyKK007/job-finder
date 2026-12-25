@@ -332,7 +332,7 @@ Limits:
 
 `demo/` is a static page: today's jobs ranked against a visitor's resume inside their browser, with no server and no signup.
 - **Same ranker as the dashboard:** `hybrid_blind`. BM25 and fusion are JavaScript ports, checked against Python by
-  `node tests/demo_parity.mjs` (exact match on three synthetic resumes). The resume is embedded in the browser with the same
+  `node tests/demo_parity.mjs` and `tests/test_demo_parity.py` (exact match on three synthetic resumes, BM25 checked against the current data). The resume is embedded in the browser with the same
   MiniLM model: embedding scores within 0.013 of Python, and the same top 10 jobs for all three resumes.
 - **Privacy:** pasted or uploaded resumes (PDF text is read in the browser) are never sent anywhere. The page downloads the
   model (about 90 MB, once) from Hugging Face's CDN.
@@ -369,3 +369,12 @@ ten simulated students (`llm:student-persona`, `experiments/relevance_fresher_*.
    student and the untuned base model to both charts.
 5. Switch the cards' extractor to the student only if its false-drop rate is no worse than rules v2 and its macro F1
    is higher.
+
+## Refresh on demand (25 Dec 2026)
+
+- The dashboard shows how old its list is ("Updated 3 h ago", green dot; amber after 20 hours) and has a **Refresh** button.
+  The button asks the local server (`tools/serve.py`) to start `run_daily.sh`; a lock in `output/.run.lock` keeps the 8:00 run
+  and a manual run from overlapping. While a run is going the page shows progress and reloads itself when the new list is ready.
+  Only the dashboard's own page can start a run (custom header plus Origin check), and the server listens on 127.0.0.1 only.
+- The public demo cannot run the collector (it is a static page). It shows when its data was built and, when the data file
+  changes while the page is open, offers "New jobs available".

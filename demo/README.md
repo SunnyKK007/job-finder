@@ -10,7 +10,8 @@ resume never leaves the device.
   the Python ranker uses.
 
 Checks:
-- `node tests/demo_parity.mjs`: blind(), BM25 and fusion match Python exactly on three synthetic resumes.
+- `node tests/demo_parity.mjs`: blind() and fusion match Python exactly on three synthetic resumes.
+- `tests/test_demo_parity.py` (pytest): the browser's BM25 matches rank_bm25 on the current demo data.
 - In-browser check (23 Dec 2026): embedding scores within 0.013 of Python and the same top 10 jobs for all three resumes.
 
 Run locally: `python3 -m http.server 5184 --directory demo`, then open http://localhost:5184.

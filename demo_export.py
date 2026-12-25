@@ -93,7 +93,7 @@ def main():
                     | {"len": n, "tf": [[vocab[t], k] for t, k in sorted(c.items(), key=lambda x: vocab[x[0]])]})
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "emb.bin").write_bytes(emb.tobytes())
-    json.dump({"updated": dt.date.today().isoformat(), "model": rank.EMBED_MODEL, "dim": int(emb.shape[1]),
+    json.dump({"updated": dt.datetime.now().isoformat(timespec="minutes"), "model": rank.EMBED_MODEL, "dim": int(emb.shape[1]),
                "vocab": list(vocab), "df": [df[t] for t in vocab], "jobs": meta},
               open(OUT / "jobs.json", "w"), separators=(",", ":"))
     print(f"demo: {len(meta)} jobs ({sum(m['india'] for m in meta)} in India), vocab {len(vocab)}, "

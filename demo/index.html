@@ -47,6 +47,10 @@ button{font:inherit;color:inherit}
 .brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:15px;letter-spacing:-.015em}
 .mark{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--prog)));
   display:grid;place-items:center;color:var(--on-accent);font:700 12px var(--font)}
+.sync{display:flex;align-items:center;gap:8px}
+.sync .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px var(--good-soft)}
+.sync .dot.old{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+.newjobs{height:30px;padding:0 12px;font-size:12.5px}
 .tag{font-size:11.5px;font-weight:550;color:var(--accent-text);background:var(--accent-soft);padding:2px 8px;border-radius:99px}
 .grow{flex:1}
 .updated{color:var(--t3);font-size:12.5px}
@@ -195,7 +199,8 @@ footer{color:var(--t3);font-size:12.5px;border-top:1px solid var(--line);padding
 <header class="top"><div class="shell">
   <div class="brand"><span class="mark">J</span>Job Finder</div><span class="tag">Demo</span>
   <div class="grow"></div>
-  <span class="updated" id="updated"></span>
+  <button class="btn primary newjobs" id="newJobs" type="button" hidden>New jobs available</button>
+  <span class="sync"><span class="dot" id="syncDot" aria-hidden="true"></span><span class="updated" id="updated"></span></span>
   <button class="icon-btn" id="theme" title="Switch theme" aria-label="Switch theme">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 </div></header>
@@ -275,11 +280,32 @@ function status(html, kind) {
 }
 function progress(p) { $("#prog").classList.toggle("on", p != null && p < 1); $("#prog i").style.width = `${Math.round(100 * (p || 0))}%`; }
 
+let dataStamp = null;
+function ago(d) {
+  const m = Math.round((Date.now() - d) / 60000);
+  if (m < 60) return m < 1 ? "just now" : `${m} min ago`;
+  if (m < 48 * 60) return `${Math.round(m / 60)} h ago`;
+  return d.toLocaleDateString("en-IN", { day: "numeric", month: "short" });
+}
+function showFreshness() {
+  const d = new Date(DATA.updated);
+  $("#updated").textContent = "Updated " + ago(d); $("#updated").title = d.toLocaleString("en-IN");
+  $("#syncDot").className = "dot" + ((Date.now() - d) / 3.6e6 > 30 ? " old" : "");
+}
+// The data is rebuilt once a day; when the file changes while the page is open, offer the new list.
+async function checkForNewJobs() {
+  try {
+    const r = await fetch("data/jobs.json", { method: "HEAD", cache: "no-store" });
+    const stamp = r.headers.get("ETag") || r.headers.get("Last-Modified");
+    if (dataStamp && stamp && stamp !== dataStamp) $("#newJobs").hidden = false;
+  } catch (e) {}
+}
 async function load() {
-  const [j, e] = await Promise.all([fetch("data/jobs.json").then(r => r.json()), fetch("data/emb.bin").then(r => r.arrayBuffer())]);
-  DATA = j; EMB = new Float32Array(e);
+  const [jr, e] = await Promise.all([fetch("data/jobs.json", { cache: "no-store" }), fetch("data/emb.bin", { cache: "no-store" }).then(r => r.arrayBuffer())]);
+  dataStamp = jr.headers.get("ETag") || jr.headers.get("Last-Modified");
+  DATA = await jr.json(); EMB = new Float32Array(e);
   DATA.jobs.forEach((x, i) => x._i = i);
-  $("#updated").textContent = "Jobs from " + new Date(DATA.updated).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+  showFreshness();
   const all = DATA.jobs, india = all.filter(x => x.india).length, fresher = all.filter(x => x.group !== "stretch").length;
   $("#kpis").innerHTML = [[all.length, "jobs today"], [india, "in India"], [fresher, "open to freshers"], [all.length - fresher, "stretch roles"]]
     .map(([b, s]) => `<div class="kpi"><b data-v="${b}">${reduce.matches ? b : 0}</b><span>${s}</span></div>`).join("");
@@ -405,6 +431,12 @@ $("#list").addEventListener("click", e => {
 $("#detail").addEventListener("click", e => { if (e.target.closest("#back")) $("#detail").classList.remove("open"); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") $("#detail").classList.remove("open"); });
 $("#go").addEventListener("click", rank);
+$("#newJobs").addEventListener("click", async () => {
+  $("#newJobs").hidden = true; Object.assign(state, { shown: PAGE, scores: null, pct: null, sel: null }); await load();
+  if ($("#resume").value.trim()) rank();
+});
+document.addEventListener("visibilitychange", () => { if (!document.hidden) { checkForNewJobs(); if (DATA) showFreshness(); } });
+setInterval(() => { checkForNewJobs(); if (DATA) showFreshness(); }, 10 * 60 * 1000);
 $("#sample").addEventListener("click", () => { $("#resume").value = SAMPLE; rank(); });
 $("#theme").onclick = e => {
   const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark";

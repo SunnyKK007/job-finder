@@ -48,7 +48,7 @@ button{font:inherit;color:inherit}
 /* top bar */
 .top{position:sticky;top:0;z-index:30;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.6) blur(12px);
   border-bottom:1px solid var(--line)}
-.top .shell{display:flex;align-items:center;gap:18px;height:56px}
+.top .shell{display:flex;align-items:center;gap:18px;height:56px;position:relative}
 .brand{display:flex;align-items:center;gap:9px;font-weight:650;font-size:15px;letter-spacing:-.015em;color:var(--t1)}
 .mark{width:22px;height:22px;border-radius:6px;background:linear-gradient(135deg,var(--accent),color-mix(in srgb,var(--accent) 55%,var(--prog)));
   display:grid;place-items:center;color:var(--on-accent);font:700 12px var(--font)}
@@ -58,6 +58,24 @@ button{font:inherit;color:inherit}
 .nav a.on{color:var(--t1);background:var(--subtle)}
 .top .grow{flex:1}
 .updated{color:var(--t3);font-size:12.5px}
+.sync{display:flex;align-items:center;gap:8px}
+.sync .dot{width:7px;height:7px;border-radius:50%;background:var(--good);box-shadow:0 0 0 3px var(--good-soft)}
+.sync .dot.old{background:var(--warn);box-shadow:0 0 0 3px var(--warn-soft)}
+.sync .dot.live{background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft,var(--subtle))}
+.icon-btn.refresh svg{width:14px;height:14px}
+.icon-btn.refresh[disabled]{cursor:default;color:var(--t2);background:var(--subtle)}
+.icon-btn.refresh[disabled] svg{animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.runbar{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(var(--p,0));
+  transition:transform .8s var(--ease-out),opacity .3s ease;opacity:0}
+.runbar.on{opacity:1}
+.notice{display:flex;align-items:center;gap:12px;margin:16px 0 0;padding:11px 14px;border-radius:var(--r-sm);border:1px solid var(--line);
+  background:var(--surface);font-size:13.5px;color:var(--t2)}
+.notice b{color:var(--t1);font-weight:600}
+.notice .grow{flex:1}
+.notice.old{background:var(--warn-soft);border-color:color-mix(in srgb,var(--warn) 25%,transparent)}
+.notice.live{background:color-mix(in srgb,var(--accent) 7%,var(--surface));border-color:color-mix(in srgb,var(--accent) 25%,transparent)}
+.notice .btn{height:30px;padding:0 12px;font-size:13px}
 .icon-btn{display:inline-flex;align-items:center;justify-content:center;height:32px;min-width:32px;padding:0 9px;border-radius:var(--r-sm);border:1px solid var(--line);
   background:var(--surface);color:var(--t2);cursor:pointer;font-size:12.5px;gap:6px;transition:background .15s ease,color .15s ease}
 .icon-btn:hover{background:var(--hover);color:var(--t1)}
@@ -252,6 +270,8 @@ dialog td:last-child{text-align:right}
 @media (max-width:900px){
   .shell{padding:0 16px}
   .updated{display:none}
+  .icon-btn.refresh span{display:none}
+  .notice{flex-wrap:wrap}
   .kpis{grid-template-columns:repeat(2,1fr)}
   .split{grid-template-columns:1fr}
   .row{grid-template-columns:44px minmax(0,1fr);gap:12px}
@@ -293,15 +313,18 @@ dialog td:last-child{text-align:right}
   <div class="brand"><span class="mark">J</span>Job Finder</div>
   <nav class="nav"><a class="on" href="dashboard.html">Jobs</a><a href="internships.html">Internships</a></nav>
   <div class="grow"></div>
-  <span class="updated" id="updated"></span>
+  <div class="sync"><span class="dot" id="syncDot" aria-hidden="true"></span><span class="updated" id="updated"></span>
+    <button class="icon-btn refresh" id="refreshBtn" hidden title="Collect fresh jobs now" aria-label="Refresh jobs">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><span id="refreshLabel">Refresh</span>
+    </button></div>
   <button class="icon-btn" id="helpBtn" title="Keyboard shortcuts" aria-label="Keyboard shortcuts">?</button>
   <button class="icon-btn" id="theme" title="Switch theme" aria-label="Switch theme">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
   </button>
-</div></header>
+<i class="runbar" id="runbar" aria-hidden="true"></i></div></header>
 
 <div class="shell">
-  <section class="head"><h1>Today's jobs</h1><p id="sub"></p></section>
+  <section class="head"><h1>Today's jobs</h1><p id="sub"></p><div class="notice" id="notice" role="status" hidden></div></section>
   <div class="kpis" id="kpis"></div>
 
   <nav class="tabs" id="tabs" aria-label="Pipeline"></nav>
@@ -668,8 +691,63 @@ $("importFile").onchange = async e => {
 };
 
 /* static parts */
+/* freshness and the Refresh button (the button only appears when tools/serve.py is serving the page) */
 const when = new Date(DATA.updated.replace(" ", "T"));
-$("updated").textContent = `Updated ${isNaN(when) ? DATA.updated : when.toLocaleString("en-IN", {day: "numeric", month: "short", hour: "numeric", minute: "2-digit"})}`;
+const STALE_H = 20, RUN_GUESS = +localStorage.getItem("jf-run-secs") || 1080;
+let runState = null, pollTimer = null;
+function ago(d) {
+  const m = Math.round((Date.now() - d) / 60000);
+  if (isNaN(m)) return DATA.updated;
+  if (m < 1) return "just now";
+  if (m < 60) return `${m} min ago`;
+  if (m < 48 * 60) return `${Math.round(m / 60)} h ago`;
+  return d.toLocaleDateString("en-IN", {day: "numeric", month: "short"});
+}
+function showFreshness() {
+  const hours = (Date.now() - when) / 3.6e6, live = runState && runState.running;
+  $("updated").textContent = `Updated ${ago(when)}`;
+  $("updated").title = when.toLocaleString("en-IN");
+  $("syncDot").className = "dot" + (live ? " live" : hours > STALE_H ? " old" : "");
+  const n = $("notice"), canRefresh = !$("refreshBtn").hidden;
+  if (live) {
+    const secs = Math.max(0, runState.now - (+runState.started || runState.now));
+    const left = Math.max(1, Math.round((RUN_GUESS - secs) / 60));
+    n.className = "notice live"; n.hidden = false;
+    n.innerHTML = `<span><b>Collecting fresh jobs</b> from 200+ career pages: ${Math.floor(secs / 60)} min in, about ${left} min left. Keep working; the list updates itself when it is done.</span>`;
+    $("runbar").classList.add("on"); $("runbar").style.setProperty("--p", Math.min(0.95, secs / RUN_GUESS).toFixed(3));
+  } else if (hours > STALE_H && canRefresh) {
+    n.className = "notice old"; n.hidden = false;
+    n.innerHTML = `<span>These jobs were collected <b>${ago(when)}</b>. New postings may be missing.</span><span class="grow"></span><button class="btn primary" id="noticeRefresh">Refresh now</button>`;
+    $("noticeRefresh").onclick = startRefresh;
+  } else n.hidden = true;
+  if (!live) $("runbar").classList.remove("on");
+  $("refreshBtn").disabled = !!live;
+  $("refreshLabel").textContent = live ? "Refreshing" : "Refresh";
+}
+async function poll() {
+  clearTimeout(pollTimer);
+  let st;
+  try { st = await (await fetch("api/status", {cache: "no-store"})).json(); } catch (e) { return; }
+  const was = runState && runState.running, started = runState && +runState.started;
+  $("refreshBtn").hidden = false; runState = st;
+  if (st.running) pollTimer = setTimeout(poll, 5000);
+  else if (was) {
+    if (started) localStorage.setItem("jf-run-secs", String(st.now - started));
+    if (st.updated && st.updated !== DATA.updated) { toast("Fresh jobs are in. Loading them...", false); setTimeout(() => location.reload(), 1200); }
+    else toast("Refresh finished, but too many sources failed, so the last good list stays.", false);
+  }
+  showFreshness();
+}
+async function startRefresh() {
+  $("refreshBtn").disabled = true;
+  try {
+    const r = await fetch("api/refresh", {method: "POST", headers: {"X-Job-Finder": "1"}});
+    runState = await r.json();
+  } catch (e) { toast("Could not start a refresh. Is the local server running?", false); }
+  showFreshness(); poll();
+}
+$("refreshBtn").onclick = startRefresh;
+showFreshness(); poll(); setInterval(showFreshness, 60000);
 $("sub").textContent = `${jobs.length} roles open to freshers or within reach, ranked for your resume. Nothing is applied or sent automatically.`;
 [...new Set(jobs.map(j => j.track))].sort().forEach(t => $("track").add(new Option(t, t)));
 [...new Set(jobs.flatMap(j => j.regions))].sort().forEach(r => $("region").add(new Option(r, r)));

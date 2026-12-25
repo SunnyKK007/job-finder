@@ -2,6 +2,10 @@
 # Daily job-finder run (started by launchd at 8:00). Logs to output/run.log.
 cd "$(dirname "$0")" || exit 1
 mkdir -p output
+# One run at a time: the 8:00 launchd run and the dashboard's Refresh button share this lock.
+mkdir output/.run.lock 2>/dev/null || { echo "$(date '+%H:%M') a run is already going" >> output/run.log; exit 0; }
+date +%s > output/.run.lock/started
+trap 'rm -rf output/.run.lock' EXIT
 {
   echo "=== $(date '+%Y-%m-%d %H:%M') ==="
   /Library/Frameworks/Python.framework/Versions/3.11/bin/python3 finder.py
